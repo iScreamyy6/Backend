@@ -1,6 +1,6 @@
 # PRESENTACIÓN OFICIAL DE PROYECTO INTEGRADO (DIAPOSITIVAS)
 ## SISTEMA DE GESTIÓN DE RESULTADOS (SGR) — ILUSTRE MUNICIPALIDAD DE LA SERENA
-### EVALUACIÓN 3 UNIDAD 3 — DEFENSA DE 15 MINUTOS (FORMATO HORIZONTAL)
+### EVALUACIÓN 3 UNIDAD 3 — DEFENSA DE 15 MINUTOS (FORMATO HORIZONTAL CON PANTALLAZOS REALES)
 
 ---
 
@@ -10,7 +10,7 @@
 ```
 +---------------------------------------------------------------------------------------------------------+
 | UNIVERSIDAD TECNOLÓGICA DE CHILE INACAP — SEDE LA SERENA                                                |
-| ÁREA INFORMÁTICA, CIBERSEGURIDAD Y TELECOMUNICACIONES                                                   |
+| ÁREA INFORMÁTICA, CIBERSEGURIDAD Y TELECOMUNICACIONES | INGENIERÍA EN INFORMÁTICA                        |
 +---------------------------------------------------------------------------------------------------------+
 |                                                                                                         |
 |       SISTEMA DE GESTIÓN DE RESULTADOS (SGR)                                                            |
@@ -32,278 +32,235 @@
 
 ---
 
-## DIAPOSITIVA 2 | CONTEXTO MUNICIPAL Y PROBLEMÁTICA TERRITORIAL
+## DIAPOSITIVA 2 | PROBLEMÁTICA TERRITORIAL Y DESAFÍO MUNICIPAL
 **Categoría:** Diagnóstico del Negocio | **Tiempo:** 01:00 - 02:00 | **Expositor:** Emanuel Román
 
 ### Contenido de la Diapositiva:
-- **Territorio y Población:**
-  - Más de 250.000 habitantes distribuidos en 6 delegaciones urbanas y rurales (La Antena, Las Compañías, Centro Histórico, La Pampa, Avenida del Mar, Rural Cordillera).
+- **Dispersión Geográfica de La Serena:**
+  - Más de 250.000 habitantes distribuidos en un territorio comunal heterogéneo atendido por 6 delegaciones (La Antena, Las Compañías, Centro Histórico, La Pampa, Avenida del Mar y Rural Cordillera).
 - **El Diagnóstico Crítico (Estado Anterior):**
-  - **Aislamiento Operativo:** Las delegaciones funcionaban como islas de información desconectadas.
-  - **Vulnerabilidad de Datos:** Registro manual en cuadernos de partes y planillas Excel locales, expuestos a extravío (Ley N° 19.628).
-  - **Pérdida de Compromisos:** Las demandas vecinales recogidas en terreno no tenían seguimiento ni técnicos responsables asignados.
-  - **Opacidad en Metas:** Imposibilidad de auditar las metas del Programa de Mejoramiento de la Gestión (PMG) con evidencias reales.
+  - **Aislamiento Operativo:** Delegaciones operando como islas desconectadas sin visibilidad centralizada.
+  - **Vulnerabilidad de Datos:** Registro en cuadernos y planillas Excel locales, expuestos a pérdida y fallos de privacidad (Ley N° 19.628).
+  - **Pérdida de Compromisos:** Demandas vecinales en terreno sin seguimiento ni responsables técnicos.
+  - **Metas Opacas:** Imposibilidad de medir el avance real de las metas institucionales (PMG) con evidencias.
 - **Objetivo Estratégico:** Centralizar la gestión municipal en una plataforma web y móvil empresarial construida sobre Django y MySQL, desplegada en producción en AWS.
 
-**Elemento Visual:** Diagrama territorial comunal y mapa conceptual de dispersión geográfica.
+**Pantallazo Real Incorporado:** `01_login.png` (Acceso seguro institucional que reemplaza la dispersión).
 
 ---
 
-## DIAPOSITIVA 3 | ARQUITECTURA FUNCIONAL: MÓDULOS DEL NEGOCIO
-**Categoría:** Solución Integral | **Tiempo:** 02:00 - 03:00 | **Expositor:** Benjamín Antipa
+## DIAPOSITIVA 3 | ARQUITECTURA DE LA SOLUCIÓN Y DASHBOARD COMUNAL
+**Categoría:** Solución Integral y Visión Ejecutiva | **Tiempo:** 02:00 - 03:00 | **Expositor:** Benjamín Antipa
 
 ### Contenido de la Diapositiva:
-- **Los 5 Módulos Clave del Sistema:**
-  1. **Atenciones Ciudadanas:** Registro de vecinos, tipificación por área y emisión de folios únicos (`ATC-XXXXX`).
-  2. **Tubo de Trabajo (Kanban):** Seguimiento interactivo de compromisos en terreno con detección automática de atrasos.
-  3. **Gestor Social:** Flujo especializado multi-etapa para ayudas sociales de emergencia e informes socioeconómicos.
-  4. **Metas y Ponderaciones:** Motor de cálculo que evalúa avances trimestrales con tope estricto de ponderación al 100%.
-  5. **Bandeja de Evidencias:** Repositorio auditable con flujo de dictamen supervisor (Aprobar, Devolver, Rechazar).
-- **Flujo de Valor Municipal:** Desde la ventanilla vecinal hasta el reporte consolidado para el Concejo Municipal.
+- **Centralización de la Gestión Municipal:**
+  - El SGR articula en un solo entorno productivo la atención presencial de vecinos, las inspecciones territoriales y la rendición de cuentas institucional.
+- **Componentes Visibles en Pantalla (Dashboard Real):**
+  - **Selector de Delegación Activa:** Conmutador en cabecera que permite al supervisor alternar entre su delegación local o la **Vista Consolidada Comunal (Todas)**.
+  - **Métricas Clave en Tiempo Real:** Volumen de atenciones por sector, índice de cumplimiento porcentual y compromisos activos en terreno.
+  - **Menú Lateral Jerarquizado:** Acceso restringido por rol a Mantenedores, Atenciones, Tubo de Trabajo, Metas y Evidencias.
+- **Ergonomía:** Paleta institucional municipal (`#1E3A8A`) y cumplimiento estricto de accesibilidad WCAG 2.1 AA.
 
-**Elemento Visual:** Captura real de interfaz: `Vista funcionario (Coor DISERCO).png` (Resumen de módulos y flujos operativos).
+**Pantallazo Real Incorporado:** `02_dashboard_comunal.png` (Panel principal con métricas ejecutivas y selector de delegación).
 
 ---
 
-## DIAPOSITIVA 4 | EXPERIENCIA DE USUARIO, NAVEGACIÓN Y AISLAMIENTO
-**Categoría:** UX / UI y Accesibilidad | **Tiempo:** 03:00 - 04:00 | **Expositor:** Benjamín Antipa
+## DIAPOSITIVA 4 | MANTENEDORES MAESTROS Y ESTRUCTURA TERRITORIAL
+**Categoría:** Administración y Modelamiento Territorial | **Tiempo:** 03:00 - 04:00 | **Expositor:** Benjamín Antipa
 
 ### Contenido de la Diapositiva:
-- **Identidad Corporativa y Accesibilidad:**
-  - Paleta cromática municipal: Azul Serena (`#1E3A8A`), Azul Marino (`#1A252F`), Verde Realizado (`#10B981`) y Rojo Alerta (`#AD0000`).
-  - Tipografía sans-serif *Inter* de alta legibilidad; cumplimiento de accesibilidad **WCAG 2.1 Nivel AA**.
-- **Ergonomía de Navegación:**
-  - Sidebar lateral permanente segmentado por rol.
-  - **Selector de Delegación Activa:** Conmutador en cabecera que permite al supervisor alternar entre su delegación local o activar la **Vista Consolidada Comunal (Todas)** en un clic.
-- **Diseño Responsivo (Mobile-First):**
-  - Adaptabilidad total para cuadrillas en terreno mediante smartphones y tablets con interfaz táctil optimizada.
+- **Estructuración Geográfica y Administrativa:**
+  - **Delegaciones Municipales:** Registro de sedes comunales con código, nombre y comuna.
+  - **Territorios y Sectores:** Subdivisión barrial vinculada a cada delegación mediante relaciones en cascada.
+  - **Juntas de Vecinos:** Padrón de organizaciones comunitarias con registro de directivas y vigencia jurídica.
+  - **Roles y Usuarios:** Perfiles diferenciados según atribuciones legales (Administrador, Supervisor, Funcionario).
+- **Integridad Referencial Garantizada:**
+  - Claves foráneas protegidas con `on_delete=models.PROTECT`: ningún territorio o delegación puede eliminarse si tiene atenciones o compromisos vinculados.
+  - **Exportación a Excel:** Reportería tabular instantánea para auditorías.
 
-**Elemento Visual:** Captura real de interfaz: `Resumen de la delegación.png` (Selector de delegación y paneles métricos).
+**Pantallazo Real Incorporado:** `11_mantenedor_delegaciones.png` (Mantenedor territorial de delegaciones y sectores).
 
 ---
 
-## DIAPOSITIVA 5 | VENTANILLA ÚNICA DE ATENCIONES Y VALIDACIÓN DE RUT
-**Categoría:** Lógica Operativa | **Tiempo:** 04:00 - 05:00 | **Expositor:** Benjamín Antipa
+## DIAPOSITIVA 5 | PADRÓN VECINAL Y VALIDACIÓN DE RUT (MÓDULO 11)
+**Categoría:** Identificación Ciudadana y Validaciones | **Tiempo:** 04:00 - 05:00 | **Expositor:** Benjamín Antipa
 
 ### Contenido de la Diapositiva:
-- **Captura Ágil de Requerimientos:**
-  - Registro de vecino, junta vecinal y georreferenciación territorial en menos de 90 segundos.
-  - **Cascada Asíncrona AJAX:** Al seleccionar el `Tipo de Atención`, el selector de `Subatención` se puebla dinámicamente vía `/api/subatenciones-cascade/` sin recargar la página.
-- **Validación Algorítmica de RUT Chileno (Módulo 11):**
-  - Validación dual (cliente en JavaScript y servidor en `clean_rut()`).
-  - Bloqueo inmediato ante RUTs con dígito verificador adulterado o formato inválido.
-
-**Fragmento de Código Crítico:**
-```python
-def validar_rut_chileno(rut_str):
-    rut_limpio = rut_str.replace(".", "").replace("-", "").upper()
-    cuerpo, dv = rut_limpio[:-1], rut_limpio[-1]
-    suma = sum(int(d) * m for d, m in zip(reversed(cuerpo), [2,3,4,5,6,7]*3))
+- **Padrón de Vecinos Normalizado:**
+  - Base de datos ciudadana unificada con restricción de unicidad estricta en el RUT (`unique=True`).
+  - Indexación con `db_index=True` para búsquedas instantáneas en ventanilla.
+- **Validación Algorítmica Dual (Módulo 11):**
+  - **En Cliente:** Validación inmediata en JavaScript con formateo automático de puntos y guion.
+  - **En Servidor:** Método `clean_rut()` en formularios Django que recalcula el dígito verificador:
+    ```python
+    suma = sum(int(d)*m for d,m in zip(reversed(cuerpo), [2,3,4,5,6,7]*3))
     esperado = 11 - (suma % 11)
-    dv_calculado = "K" if esperado == 10 else "0" if esperado == 11 else str(esperado)
-    if dv != dv_calculado:
-        raise ValidationError("RUT inválido según algoritmo Módulo 11.")
-```
+    dv_calc = 'K' if esperado==10 else '0' if esperado==11 else str(esperado)
+    if dv != dv_calc: raise ValidationError('RUT Inválido')
+    ```
 
-**Elemento Visual:** Captura real: `Vista funcionario (Apoyo Administrativo).png`.
-
----
-
-## DIAPOSITIVA 6 | TUBO DE TRABAJO: TABLERO KANBAN INTERACTIVO
-**Categoría:** Operación Territorial | **Tiempo:** 05:00 - 06:00 | **Expositor:** Benjamín Antipa / Álvaro Obregón
-
-### Contenido de la Diapositiva:
-- **Gestión Visual de Compromisos en Terreno:**
-  - Cuatro columnas operativas: **Por Iniciar**, **En Proceso**, **En Espera** y **Realizado**.
-  - Tarjetas interactivas con código `TUB-XXXXX`, técnico responsable, sector barrial y fecha límite.
-- **Automatizaciones Clave:**
-  - **Alerta de Atraso Automática:** Detección en tiempo real de `fecha_compromiso < hoy and estado != 'REALIZADO'`, destacando la tarjeta en rojo.
-  - **Sincronización Transaccional Bidireccional:** Al mover una tarjeta en el Kanban, la `Gestion` asociada sincroniza su estado de inmediato en MySQL.
-
-**Elemento Visual:** Captura real: `Tubo de trabajo (agenda colectiva).png` (Tablero Kanban con tarjetas y estados).
+**Pantallazo Real Incorporado:** `12_mantenedor_vecinos.png` (Padrón de vecinos con RUT, contacto y Junta de Vecinos).
 
 ---
 
-## DIAPOSITIVA 7 | MÓDULO DE GESTOR SOCIAL: PROTOCOLO MULTI-ETAPA
-**Categoría:** Atención Vulnerable | **Tiempo:** 06:00 - 07:00 | **Expositor:** Álvaro Obregón
+## DIAPOSITIVA 6 | VENTANILLA ÚNICA DE ATENCIONES CIUDADANAS (FOLIOS ATC)
+**Categoría:** Operación en Ventanilla y Captura Ágil | **Tiempo:** 05:00 - 06:00 | **Expositor:** Benjamín Antipa
 
 ### Contenido de la Diapositiva:
-- **Tramitación Rigurosa de Ayudas Sociales de Emergencia:**
-  - Asistencia a familias en situación de vulnerabilidad extrema, subsidios de agua potable y materiales de vivienda.
-- **Flujo Multi-Etapa Estandarizado:**
-  1. **Recepción:** Ingreso de solicitud vecinal y revisión de Registro Social de Hogares (RSH).
-  2. **Visita Domiciliaria:** Programación de inspección en terreno con georreferenciación.
-  3. **Informe Socioeconómico:** Evaluación del asistente social con respaldo de ingresos.
-  4. **Dictamen y Entrega:** Resolución administrativa fundada para entrega de la ayuda.
-- **Cumplimiento Legal:** Protección de antecedentes personales sensibles según la Ley N° 19.628.
+- **Atención Eficiente en Menos de 90 Segundos:**
+  - Búsqueda predictiva del vecino por RUT; si no existe, modal de registro rápido en la misma pantalla.
+- **Selectores en Cascada Asíncrona (AJAX):**
+  - Al seleccionar el *Tipo de Atención* (Social, Aseo y Ornato, Seguridad), se dispara una llamada `fetch` a `/api/subatenciones/` que repuebla dinámicamente el selector de subatenciones sin recargar la página.
+- **Emisión de Folio Institucional:**
+  - Generación automática de código unívoco `ATC-XXXXX` para comprobante vecinal.
+  - Derivación inmediata hacia cuadrillas de terreno o ficha de ayuda social.
 
-**Elemento Visual:** Captura real: `Vista funcionario (Gestor Social).png` (Ficha multi-etapa y visitas domiciliarias).
+**Pantallazo Real Incorporado:** `04_atencion_crear.png` (Formulario de nueva atención ciudadana con campos dinámicos).
 
 ---
 
-## DIAPOSITIVA 8 | BASE DE DATOS RELACIONAL Y MODELO DE DATOS (3FN)
-**Categoría:** Ingeniería de Datos | **Tiempo:** 07:00 - 08:00 | **Expositor:** Álvaro Obregón
+## DIAPOSITIVA 7 | BANDEJA CENTRALIZADA DE ATENCIONES Y SEGUIMIENTO
+**Categoría:** Trazabilidad y Monitoreo de Demandas | **Tiempo:** 06:00 - 07:00 | **Expositor:** Benjamín Antipa / Álvaro Obregón
 
 ### Contenido de la Diapositiva:
-- **Motor MySQL 8.0 y Normalización:**
-  - 18 tablas relacionales estructuradas rigurosamente en **Tercera Forma Normal (3FN)**, eliminando redundancias y dependencias transitivas.
-- **Integridad Referencial Estricta:**
-  - Relaciones foráneas maestras protegidas con `on_delete=models.PROTECT` (impide borrado accidental de historiales en auditorías).
+- **Registro Histórico y Auditoría Vecinal:**
+  - Bandeja unificada con el histórico completo de atenciones realizadas en la comuna.
+  - Búsqueda por folio, RUT de vecino, fecha y delegación ejecutante.
+- **Segmentación Operativa por Estado:**
+  - Badges con código semántico de colores: *Ingresada*, *Derivada a Terreno*, *Finalizada*.
+  - **Exportación a Planilla Excel:** Permite a los directores descargar la nómina de atenciones por rango de fechas para rendiciones al Concejo Municipal.
+- **Aislamiento Territorial:** El funcionario operativo solo visualiza las atenciones correspondientes a su delegación activa.
+
+**Pantallazo Real Incorporado:** `03_atenciones_lista.png` (Listado y filtros de atenciones ciudadanas con exportación).
+
+---
+
+## DIAPOSITIVA 8 | TUBO DE TRABAJO: AGENDA DE COMPROMISOS EN TERRENO
+**Categoría:** Despliegue Operativo y Trabajo en Terreno | **Tiempo:** 07:00 - 08:00 | **Expositor:** Álvaro Obregón
+
+### Contenido de la Diapositiva:
+- **Gestión de Compromisos Territoriales:**
+  - Canaliza los compromisos adquiridos en asambleas comunitarias, operativos de aseo y reparaciones de infraestructura barrial.
+  - Cada tarea cuenta con código unívoco `TUB-XXXXX`, técnico responsable asignado, sector vecinal y fecha límite de cumplimiento.
+- **Detección Automática de Atrasos:**
+  - Regla automática del sistema: si `fecha_compromiso < hoy and estado != 'REALIZADO'`, el sistema marca el compromiso con badge *Atrasado* en rojo.
+  - Permite a los supervisores reasignar cuadrillas antes de incumplir los plazos municipales.
+
+**Pantallazo Real Incorporado:** `05_tubo_trabajo.png` (Agenda de compromisos y tareas territoriales).
+
+---
+
+## DIAPOSITIVA 9 | TABLERO DE TRABAJO Y SINCRONIZACIÓN TRANSACCIONAL
+**Categoría:** Tablero Interactivo y Sincronización | **Tiempo:** 08:00 - 09:00 | **Expositor:** Álvaro Obregón
+
+### Contenido de la Diapositiva:
+- **Flujo Operativo de 4 Columnas:**
+  - **Por Iniciar:** Tarea agendada pendiente de salida a terreno.
+  - **En Proceso:** Cuadrilla ejecutando obras en el barrio.
+  - **En Espera:** Pausada por insumos o respuesta de terceros.
+  - **Realizado:** Obra concluida con evidencia fotográfica adjunta.
+- **Sincronización Bidireccional Transaccional:**
+  - Al cambiar el estado de un compromiso en el tablero, la entidad `Gestion` asociada actualiza su estado de inmediato en MySQL bajo `@transaction.atomic`, garantizando cero discrepancias entre áreas.
+
+**Pantallazo Real Incorporado:** `06_tubo_resumen.png` (Tablero y resumen del Tubo de Trabajo con estados).
+
+---
+
+## DIAPOSITIVA 10 | MÓDULO DE GESTOR SOCIAL: TRAMITACIÓN MULTI-ETAPA
+**Categoría:** Atención Social y Casos de Vulnerabilidad | **Tiempo:** 09:00 - 10:00 | **Expositor:** Álvaro Obregón
+
+### Contenido de la Diapositiva:
+- **Atención Rigurosa de Familias Vulnerables:**
+  - Gestión de subsidios de emergencia, mediaguas, canastas y ayudas técnicas para vecinos en situación de necesidad manifiesta.
+- **Protocolo Multi-Fase Estandarizado:**
+  1. **Recepción:** Ingreso de demanda vecinal y acreditación RSH.
+  2. **Visita Domiciliaria:** Agendamiento de inspección en terreno del asistente social con georreferenciación.
+  3. **Informe Socioeconómico:** Justificación técnica del caso.
+  4. **Dictamen y Entrega:** Resolución fundada y acta firmada.
+- **Protección de Datos:** Confidencialidad estricta conforme a Ley 19.628.
+
+**Pantallazo Real Incorporado:** `07_gestor_social.png` (Módulo de Gestor Social y fichas de ayuda comunitaria).
+
+---
+
+## DIAPOSITIVA 11 | BASE DE DATOS RELACIONAL Y MODELO MER (3FN)
+**Categoría:** Ingeniería de Datos y Normalización | **Tiempo:** 10:00 - 11:00 | **Expositor:** Emanuel Román
+
+### Contenido de la Diapositiva:
+- **Normalización Estricta en 3FN:**
+  - 18 tablas relacionales que eliminan redundancias y dependencias transitivas entre entidades geográficas, vecinales y operativas.
+- **Integridad Referencial y Restricciones:**
+  - Relaciones maestras protegidas con `PROTECT` (impide eliminación accidental de registros en auditorías).
+  - Restricciones de unicidad en RUT, códigos de gestión y combinación (funcionario, meta, trimestre).
 - **Optimización mediante Índices:**
-  - Claves indexadas con `db_index=True` en `RUT`, `folio`, `estado` y `fecha_registro`.
-- **Prevención de Inconsistencias:**
-  - El porcentaje de avance no se almacena estático; se calcula en caliente mediante agregaciones del ORM (`Count`, `Sum`), garantizando consistencia absoluta.
+  - Columnas indexadas con `db_index=True` para respuestas en milisegundos en dashboards comunales.
 
 **Elemento Visual:** Diagrama Entidad-Relación oficial: `MER.png`.
 
 ---
 
-## DIAPOSITIVA 9 | REGLAS DE NEGOCIO: ALGORITMO DE METAS Y PONDERACIÓN
-**Categoría:** Lógica Matemática | **Tiempo:** 08:00 - 09:00 | **Expositor:** Álvaro Obregón
+## DIAPOSITIVA 12 | ASIGNACIÓN DE METAS Y REGLAS DE PONDERACIÓN
+**Categoría:** Evaluación Institucional y Cálculo de Metas | **Tiempo:** 11:00 - 11:45 | **Expositor:** Álvaro Obregón
 
 ### Contenido de la Diapositiva:
-- **Regla Estricta de Asignación:**
-  - La sumatoria de ponderaciones de las metas asignadas a un funcionario debe ser exactamente igual al 100%:
-    $$\sum_{i=1}^n \text{Ponderación}_i = 100\% \quad \longrightarrow \quad \text{Bloqueo automático si } \sum > 100\%$$
-- **Distinción de Evidencias:**
-  - **Evidencia Cuantitativa Aprobada:** Incrementa el contador de la meta en +1.
-  - **Evidencia Cualitativa Aprobada:** Aporta respaldo normativo sin alterar el porcentaje numérico.
-- **Fórmula de Cumplimiento y Semáforo:**
-  $$\text{Avance Meta}_i (\%) = \min\left(100, \left(\frac{\text{Evidencias Cuantitativas Aprobadas}}{\text{Meta Cuantitativa}}\right) \times 100\right)$$
-  $$\text{Cumplimiento Funcionario} (\%) = \sum_{i=1}^n \left( \text{Avance Meta}_i \times \frac{\text{Ponderación}_i}{100} \right)$$
-  $$\text{Semáforo Comunal} = \mathbf{Verde} \ge 75\% \quad\Big|\quad \mathbf{Amarillo} \in [50\%, 74.9\%] \quad\Big|\quad \mathbf{Rojo} < 50\%$$
+- **Regla de Oro: Sumatoria de Ponderaciones <= 100%:**
+  - La suma de ponderaciones asignadas a un funcionario debe ser exactamente igual a 100%. Si un supervisor ingresa una asignación con suma acumulada > 100%, el sistema bloquea con `ValidationError`.
+- **Validaciones Obligatorias de Negocio:**
+  - **Meta Cuantitativa Positiva:** Exige un valor estrictamente mayor a 0.
+  - **Vigencia Trimestral:** Solo permite asignación en períodos activos.
+- **Fórmulas Matemáticas Oficiales:**
+  $$\text{Avance } (\%) = \min\left(100, \left(\frac{\text{Evidencias Aprobadas}}{\text{Meta}}\right) \times 100\right) \quad\Big|\quad \text{Cumplimiento} = \sum_{i=1}^n \left(\text{Avance}_i \times \frac{P_i}{100}\right)$$
 
-**Fragmento de Código de Validación:**
-```python
-def clean(self):
-    total = AsignacionMeta.objects.filter(funcionario=self.funcionario, activo=True).aggregate(s=Sum('ponderacion'))['s'] or 0
-    if total + self.ponderacion > 100:
-        raise ValidationError(f"La sumatoria total excede el 100% (suma proyectada: {total + self.ponderacion}%).")
-```
+**Pantallazo Real Incorporado:** `08_metas_asignaciones.png` (Asignación y porcentaje ponderado de metas a funcionarios).
 
 ---
 
-## DIAPOSITIVA 10 | SEGURIDAD, CONTROL DE ACCESO (RBAC) Y TOKENS
-**Categoría:** Ciberseguridad | **Tiempo:** 09:00 - 10:00 | **Expositor:** Emanuel Román
+## DIAPOSITIVA 13 | BANDEJA DE EVIDENCIAS Y DICTAMEN SUPERVISOR
+**Categoría:** Auditoría Probatoria y Dictamen Supervisor | **Tiempo:** 11:45 - 12:30 | **Expositor:** Álvaro Obregón / Emanuel Román
 
 ### Contenido de la Diapositiva:
-- **Control de Acceso Basado en Roles (RBAC):**
-  - **Administrador:** Control comunal total, configuración y mantenedores.
-  - **Supervisor:** Dictamen de evidencias y monitoreo de su delegación asignada.
-  - **Funcionario:** Operación de atenciones y visualización exclusiva de sus metas.
-- **Aislamiento Multi-Tenant por Delegación:**
-  - Procesador de contexto global (`context_processors.py`) que filtra automáticamente los QuerySets según la delegación de la sesión activa.
-- **Recuperación Criptográfica por Token (Requisito Eva 3):**
-  - Enlaces generados con `PasswordResetTokenGenerator`: codifican UID, hash de contraseña y expiración estricta a las 24 horas; invalidación unívoca tras su primer uso.
-- **Mitigación OWASP:** Hashing PBKDF2 SHA-256 (600k iteraciones), CSRF tokens, ORM parametrizado contra SQLi y autoescape contra XSS.
+- **Flujo de Auditoría de Terreno:**
+  - Toda labor realizada por cuadrillas exige subir un archivo probatorio (fotografía de obra, acta vecinal o informe técnico).
+- **Dictamen Obligatorio del Supervisor:**
+  - **Aprobar:** Valida la labor realizada e incrementa la meta cuantitativa en +1.
+  - **Devolver:** Exige subsanación con observación obligatoria; el funcionario sobreescribe el archivo sin duplicar registros.
+  - **Rechazar:** Desestima la evidencia por inconsistencia técnica.
+- **Evidencias Cualitativas:** Aportan soporte normativo sin distorsionar el cálculo numérico de la meta.
 
-**Elemento Visual:** Matriz de permisos por perfil y flujo criptográfico de recuperación.
+**Pantallazo Real Incorporado:** `10_bandeja_evidencias.png` (Bandeja de evidencias probatorias con opciones de dictamen).
 
 ---
 
-## DIAPOSITIVA 11 | DESPLIEGUE EN PRODUCCIÓN EN LA NUBE DE AWS
-**Categoría:** Arquitectura Cloud | **Tiempo:** 10:00 - 11:00 | **Expositor:** Emanuel Román
+## DIAPOSITIVA 14 | CUADRO DE MANDO EJECUTIVO, SEMÁFORO COMUNAL Y SWAGGER
+**Categoría:** Business Intelligence e Interoperabilidad | **Tiempo:** 12:30 - 13:30 | **Expositor:** Emanuel Román
 
 ### Contenido de la Diapositiva:
-- **Entorno Productivo en AWS EC2 (Cumplimiento de Condición Excluyente):**
-  - Servidor: Ubuntu Server 22.04 LTS en AWS (Región `us-east-1`).
-  - IP Elástica Pública: [http://3.213.246.194:8000/](http://3.213.246.194:8000/)
-- **Pila Tecnológica de Producción:**
-  - **Nginx:** Servidor web y reverse proxy; sirve archivos estáticos y media con compresión Gzip.
-  - **Gunicorn:** Servidor de aplicaciones WSGI administrado como demonio `systemd` (`sgr.service`) con workers asíncronos.
-  - **MySQL Server 8.0:** Base de datos relacional local asegurada con socket privado.
-  - **Seguridad Cloud:** Variables de entorno aisladas (`.env` con `python-decouple`, `DEBUG=False`), Security Groups de AWS restringidos.
+- **Semáforo Comunal Institucional:**
+  - **VERDE:** Cumplimiento ponderado $\ge 75\%$.
+  - **AMARILLO:** Cumplimiento entre $50\%$ y $74.9\%$.
+  - **ROJO:** Cumplimiento crítico inferior al $50\%$.
+- **Interoperabilidad con API RESTful:**
+  - Autenticación moderna con tokens SimpleJWT (Access + Refresh).
+  - Documentación viva Swagger UI OpenAPI 3.0 en `/api/swagger/`.
+  - **Serializadores Diferenciados:** Enmascaramiento de datos personales de vecinos para operadores según Ley N° 19.628.
 
-```
-+─────────────────────────────────────────────────────────────────────────────+
-|                          ARQUITECTURA CLOUD EN AWS                          |
-|                                                                             |
-|  [ Usuarios / Celulares ] ──HTTP──> [ AWS Security Group: Puertos 22/8000 ] |
-|                                                    │                        |
-|                                                    ▼                        |
-|                                [ Nginx Reverse Proxy (Port 8000) ]           |
-|                                      │                  │                   |
-|                        Archivos Estáticos / Media     Socket UNIX           |
-|                                      ▼                  ▼                   |
-|                                [ /var/www/static ]   [ Gunicorn WSGI ]      |
-|                                                         │                   |
-|                                                         ▼                   |
-|                                                  [ Django SGR Core ]        |
-|                                                         │                   |
-|                                                         ▼                   |
-|                                                  [ MySQL 8.0 Server ]       |
-+─────────────────────────────────────────────────────────────────────────────+
-```
+**Pantallazo Real Incorporado:** `09_semaforo_metas.png` (Resultados y Semáforo Comunal en tiempo real).
 
 ---
 
-## DIAPOSITIVA 12 | TRABAJO COLABORATIVO Y METODOLOGÍA ÁGIL
-**Categoría:** Metodología y Equipo | **Tiempo:** 11:00 - 11:45 | **Expositor:** Emanuel Román / Equipo
+## DIAPOSITIVA 15 | DESPLIEGUE EN AWS, TESTING Y CONCLUSIONES
+**Categoría:** Calidad Certificada y Cierre de la Exposición | **Tiempo:** 13:30 - 15:00 | **Expositor:** Todo el Equipo
 
 ### Contenido de la Diapositiva:
-- **Marco Ágil Scrum:** Sprints de 1 semana, planificación de entregas y ceremonias diarias.
-- **Estrategia GitFlow en GitHub:** Repositorio oficial [https://github.com/iScreamyy6/Backend](https://github.com/iScreamyy6/Backend) con rama `main` protegida y ramas `feature/*`.
-- **Distribución Equitativa del Trabajo (Trazabilidad Individual):**
-  - **Emanuel Román Serón:** Arquitectura backend, modelos MySQL, seguridad RBAC, API REST, despliegue AWS y testing automatizado.
-  - **Benjamín Antipa:** Maquetación responsiva Bootstrap 5, diseño UX/UI, Tablero Kanban, cascadas AJAX y validaciones de cliente.
-  - **Álvaro Obregón:** Lógica matemática de metas, bandeja de evidencias, modelos de datos, integridad referencial y auditoría de calidad.
-
-**Elemento Visual:** Historial de ramas GitFlow y métricas de commits semánticos en español.
-
----
-
-## DIAPOSITIVA 13 | PROTOCOLO DE PRUEBAS AUTOMATIZADAS Y DISCREPANCIAS
-**Categoría:** Calidad de Software | **Tiempo:** 11:45 - 12:45 | **Expositor:** Todo el Equipo
-
-### Contenido de la Diapositiva:
-- **Certificación de la Suite Automatizada (`test_suite.py`):**
-  - 12 pruebas críticas ejecutadas: Login, Mantenedores, CRUD Vecinos/Territorios, Cascada AJAX, Folios ATC, Bloqueo de Ponderación >100%, Tokens criptográficos de un solo uso, Dictamen de Evidencias y Aislamiento Territorial.
-  - **Resultado:** 100% de casos aprobados (0 fallos en la versión final desplegada).
-- **Discrepancias Reales Documentadas y Resueltas:**
-  - **Discrepancia 1:** `NameError: name 'Funcionario' is not defined` en `context_processors.py` (Línea 95) en el bloque de contingencia. *Solución:* Se importó `Funcionario` en la cabecera del archivo. Repetición: Aprobada al 100%.
-  - **Discrepancia 2:** Desincronización de estados entre el Kanban (`CompromisoTubo`) y las Gestiones. *Solución:* Se implementó actualización transaccional bidireccional inmediata.
-
-**Evidencia de Salida de Pruebas:**
-```text
-[OK] Ciclo Completo de Asignación de Metas verificado y 100% Funcional
-[OK] Validación 1 Aprobada: Bloqueo exitoso de sumatoria de ponderaciones superior al 100%
-[OK] Semáforo Comunal y Valor por Gestión verificado (+0.5% ponderado/gestión)
-[OK] Token criptográfico generado, validado e invalidado tras primer uso
-[OK] Bandeja de Evidencias OK: Dictamen cuantitativo incrementa meta (0 -> 1)
-[EXITO COMPLETO EVALUACIÓN #3] 100% FUNCIONAL — BASE DE DATOS LIMPIA
-```
-
----
-
-## DIAPOSITIVA 14 | CUADRO DE MANDO EJECUTIVO Y SEMÁFORO COMUNAL
-**Categoría:** Business Intelligence | **Tiempo:** 12:45 - 13:45 | **Expositor:** Álvaro Obregón
-
-### Contenido de la Diapositiva:
-- **Visualización en Tiempo Real para Autoridades:**
-  - Cuadro de mando que consolida el desempeño territorial de las 6 delegaciones municipales.
-- **Componentes del Dashboard:**
-  - **Semáforo Comunal:** Indicador visual inmediato (Verde, Amarillo, Rojo) con porcentaje ponderado.
-  - **Volumen de Atenciones:** Gráfico interactivo por tipo de requerimiento y sector barrial.
-  - **Monitoreo del Tubo de Trabajo:** Tareas activas, completadas y alertas de compromisos atrasados.
-- **Preparación de Demostración:** El sistema se encuentra 100% operativo en AWS ([http://3.213.246.194:8000/](http://3.213.246.194:8000/)), listo para la sesión de demostración práctica interactiva con la docente posterior a esta exposición.
-
-**Elemento Visual:** Captura real: `Semáforo.png` (Semáforo comunal y cuadro de mando consolidado).
-
----
-
-## DIAPOSITIVA 15 | CONCLUSIONES, MEJORA CONTINUA Y RONDA DE PREGUNTAS
-**Categoría:** Cierre y Defensa | **Tiempo:** 13:45 - 15:00 | **Expositor:** Todo el Equipo
-
-### Contenido de la Diapositiva:
-- **Logros Alcanzados:**
-  - 100% de cumplimiento de las bases técnicas, requerimientos de negocio y rúbrica de Proyecto Integrado.
-  - Modernización efectiva de la Ilustre Municipalidad de La Serena: eliminación del papel y cuadernos, trazabilidad absoluta y rendición de cuentas transparente.
-- **Hoja de Ruta (Mejora Continua Priorizada):**
-  - **P1 (Alta):** Implementación de caché Redis para optimizar el cálculo del Semáforo Comunal.
-  - **P2 (Media):** Notificaciones push y WhatsApp a vecinos sobre el estado de sus requerimientos.
-  - **P3 (Media):** Firma electrónica avanzada en resoluciones del Gestor Social.
-  - **P4 (Baja):** Aplicación móvil PWA con capacidades offline para funcionarios en sectores cordilleranos.
-- **Agradecimientos:** Apertura a la ronda de preguntas individuales y posterior demostración en vivo.
+- **Despliegue Productivo en AWS EC2 (Operativo al 100%):**
+  - Ubuntu Server 22.04 LTS en IP `3.213.246.194:8000`.
+  - Pila: Nginx (Reverse Proxy) + Gunicorn (WSGI Daemon) + MySQL 8.0.
+- **Certificación de Pruebas Automatizadas (`test_suite.py`):**
+  - 12 casos de prueba críticos (autenticación, validación ponderación >100%, tokens criptográficos, dictamen y aislamiento territorial): **100% APROBADOS (0 Fallos)**.
+- **Hoja de Ruta (Mejora Continua):**
+  - P1: Caché Redis | P2: Notificaciones WhatsApp | P3: PWA Rural.
+- **Cierre y Demostración:**
+  - El sistema se encuentra 100% operativo en AWS. Quedamos a su entera disposición para la ronda de preguntas y la demostración práctica posterior.
 
 ```
 +---------------------------------------------------------------------------------------------------------+
@@ -312,6 +269,6 @@ def clean(self):
 |       SISTEMA DE GESTIÓN DE RESULTADOS (SGR) — MUNICIPALIDAD DE LA SERENA                               |
 |       Emanuel Román Serón  |  Benjamín Antipa  |  Álvaro Obregón                                        |
 |                                                                                                         |
-|       Quedamos a su entera disposición para la ronda de preguntas y la demostración práctica en AWS    |
+|       Quedamos a su disposición para la ronda de preguntas y la demostración práctica en AWS           |
 +---------------------------------------------------------------------------------------------------------+
 ```
