@@ -262,7 +262,7 @@ def generar_pdf_presentacion():
         [Paragraph("06:00 - 08:00", st['table_cell_bold']), Paragraph("Bloque 4: Base de Datos y Cálculo de Metas", st['table_cell']), Paragraph("Álvaro Obregón", st['table_cell']), Paragraph("MySQL 3FN, sumatoria 100% y semáforo", st['table_cell'])],
         [Paragraph("08:00 - 10:00", st['table_cell_bold']), Paragraph("Bloque 5: Seguridad y Despliegue en AWS", st['table_cell']), Paragraph("Emanuel Román", st['table_cell']), Paragraph("RBAC, token de un solo uso, EC2 Ubuntu Server", st['table_cell'])],
         [Paragraph("10:00 - 11:30", st['table_cell_bold']), Paragraph("Bloque 6: Implementación y Trabajo Ágil", st['table_cell']), Paragraph("Emanuel / Equipo", st['table_cell']), Paragraph("GitFlow, Scrum y roles coordinados", st['table_cell'])],
-        [Paragraph("11:30 - 13:30", st['table_cell_bold']), Paragraph("Bloque 7: Pruebas y DEMOSTRACIÓN EN VIVO", st['table_cell']), Paragraph("Todo el Equipo", st['table_cell']), Paragraph("Navegación en directo en http://3.213.246.194:8000/", st['table_cell'])],
+        [Paragraph("11:30 - 13:30", st['table_cell_bold']), Paragraph("Bloque 7: Pruebas, Resultados y Dashboard", st['table_cell']), Paragraph("Todo el Equipo", st['table_cell']), Paragraph("Validación, KPIs y semáforo (Demo en sesión posterior)", st['table_cell'])],
         [Paragraph("13:30 - 15:00", st['table_cell_bold']), Paragraph("Bloque 8: Conclusiones, Mejoras y Cierre", st['table_cell']), Paragraph("Álvaro Obregón", st['table_cell']), Paragraph("Logros, hoja de ruta y apertura a preguntas", st['table_cell'])],
     ]
     t_tiempos = Table(data_tiempos, colWidths=[2.5*cm, 5.5*cm, 3.5*cm, 6*cm])
@@ -320,9 +320,10 @@ def generar_pdf_presentacion():
     story.append(Paragraph("<b>Puntos Clave en Diapositiva:</b> Gestión del proyecto con Scrum; repositorio central en GitHub con ramas feature/* y commits semánticos; trazabilidad de aportes individuales de Emanuel, Benjamín y Álvaro con cumplimiento de estándares PEP 8.", st['body']))
 
     story.append(Spacer(1, 0.2 * cm))
-    story.append(Paragraph("Diapositiva 7 | Bloque 7: Pruebas y Demostración en Vivo en AWS (Min 11:30 - 13:30)", st['h2']))
-    story.append(Paragraph("<b>Expositor:</b> Todo el Equipo (Navegación práctica en http://3.213.246.194:8000/)", st['body_bold']))
-    story.append(Paragraph("<b>Ruta de la Demostración:</b> 1. Login con cuenta admin y visualización del Semáforo Comunal. 2. Cambio a Delegación La Antena y verificación del aislamiento de datos. 3. Creación de Atención Ciudadana con validación en vivo de RUT y subatención en cascada. 4. Derivación al Tubo de Trabajo y cambio de estado a Realizado en el Kanban. 5. Dictamen favorable de evidencia fotográfica e incremento inmediato en el avance porcentual de la meta.", st['body']))
+    story.append(Paragraph("Diapositiva 7 | Bloque 7: Protocolo de Pruebas, Resultados y Dashboard Analítico (Min 11:30 - 13:30)", st['h2']))
+    story.append(Paragraph("<b>Expositor:</b> Todo el Equipo (Emanuel Román, Benjamín Antipa, Álvaro Obregón)", st['body_bold']))
+    story.append(Paragraph("<b>Puntos Clave en Diapositiva:</b> 100% de casos de prueba aprobados en test_suite.py (0 fallos); resolución de discrepancias en context_processors.py y sincronización bidireccional del Kanban; presentación en diapositiva de las métricas del Dashboard (Semáforo Comunal, volumen de atenciones y metas); el sistema se encuentra 100% operativo en AWS EC2 (http://3.213.246.194:8000/), listo para la sesión de demostración práctica posterior con la docente.", st['body']))
+    story.append(Paragraph("<i>Guión sugerido:</i> 'Emanuel: Sometimos el sistema a un protocolo riguroso en test_suite.py con 100% de aprobación y resolución de fallos reales. Benjamín: En el Dashboard centralizamos los KPIs en tiempo real de atenciones y compromisos. Álvaro: El semáforo clasifica el cumplimiento institucional. Y como establece la pauta, la demostración interactiva en vivo del sistema en AWS la realizaremos directamente con usted en la sesión práctica posterior.'", st['speech']))
 
     # Diapositiva 8 y Cierre
     story.append(Spacer(1, 0.2 * cm))

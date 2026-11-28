@@ -27,7 +27,7 @@
 [06:00 - 08:00] Bloque 4: Base de Datos Relacional y Fórmula de Metas     (Álvaro Obregón)
 [08:00 - 10:00] Bloque 5: Patrones de Seguridad, Roles y Despliegue AWS   (Emanuel Román)
 [10:00 - 11:30] Bloque 6: Arquitectura, Repositorio y Colaboración Ágil   (Emanuel / Equipo)
-[11:30 - 13:30] Bloque 7: Protocolo de Pruebas y DEMOSTRACIÓN EN VIVO     (Todo el Equipo)
+[11:30 - 13:30] Bloque 7: Pruebas, Resultados y Dashboard Analítico       (Todo el Equipo)
 [13:30 - 15:00] Bloque 8: Conclusiones, Mejoras Continuas y Cierre         (Álvaro Obregón)
 ```
 
@@ -157,26 +157,28 @@
 
 ---
 
-## DIAPOSITIVA 7 | BLOQUE 7: PROTOCOLO DE PRUEBAS Y DEMOSTRACIÓN EN VIVO
-**Tiempo:** Minuto 11:30 a 13:30 | **Expositor:** Todo el Equipo (Demostración Práctica)
+## DIAPOSITIVA 7 | BLOQUE 7: PROTOCOLO DE PRUEBAS, RESULTADOS Y DASHBOARD ANALÍTICO
+**Tiempo:** Minuto 11:30 a 13:30 | **Expositor:** Todo el Equipo (Emanuel, Benjamín y Álvaro)
 
 ### Contenido Visual de la Diapositiva
 - **Resultados de la Suite Automatizada (`test_suite.py`):**
   - 100% de casos de prueba aprobados (Funcionales, Seguridad, Casos de Borde e Integridad).
   - Cero fallos en la versión final desplegada.
-- **Discrepancia Resuelta Documentada:** Corrección del error de importación de `Funcionario` en `context_processors.py` (L95) y sincronización transaccional del Kanban.
-- **Ruta de la Demostración en Vivo en AWS ([http://3.213.246.194:8000/](http://3.213.246.194:8000/)):**
-  1. Login con rol Administrador -> Vista de Dashboard con Semáforo Comunal.
-  2. Cambio de Delegación activa -> Aislamiento de datos en pantalla.
-  3. Creación de Atención Ciudadana con validación de RUT -> Derivación a Tubo de Trabajo.
-  4. Tablero Kanban -> Transición de estado a "Realizado".
-  5. Bandeja de Evidencias -> Dictamen de supervisor e impacto inmediato en el porcentaje de metas.
+- **Discrepancias Reales Documentadas y Resueltas:**
+  - Corrección del error de importación de `Funcionario` en `context_processors.py` (L95).
+  - Sincronización transaccional bidireccional entre el Tablero Kanban y las Gestiones.
+- **Visualización del Dashboard y KPIs en Diapositiva:**
+  - Semáforo Comunal consolidado (cálculo en tiempo real de las 6 delegaciones).
+  - Métrica de volumen de atenciones ciudadanas y estado del Tubo de Trabajo.
+  - Avance ponderado individual y colectivo de metas institucionales.
+- **Preparación de Demostración Posterior:**
+  - Instancia AWS EC2 activa y configurada: [http://3.213.246.194:8000/](http://3.213.246.194:8000/).
+  - La demostración funcional interactiva en vivo sobre la plataforma productiva se presentará a la profesora encargada inmediatamente al finalizar la exposición, en la sesión práctica asignada.
 
-> **Guión de Demostración en Vivo (Todo el Equipo):**
-> *(Emanuel abre el navegador en `http://3.213.246.194:8000/`)*
-> **Emanuel:** *"Profesora, pasamos a la demostración sobre el sistema real en AWS. Iniciamos sesión como administrador. Observen en el panel principal el Semáforo Comunal, calculado en tiempo real sobre las 6 delegaciones."*
-> **Benjamín:** *(Toma el control)* *"Ahora ingresamos a Atenciones Ciudadanas. Si intento tipear un RUT con dígito verificador inválido, el sistema bloquea inmediatamente. Ingresamos un vecino válido, seleccionamos 'Atención Social' y la subatención se carga automáticamente por AJAX. Guardamos y el folio ATC-00117 queda creado y derivado a terreno."*
-> **Álvaro:** *(Toma el control)* *"Vamos al Tubo de Trabajo: aquí vemos el compromiso. Lo arrastramos a 'Realizado'. Ahora el funcionario adjunta su evidencia fotográfica. Como supervisor, ingreso a la Bandeja de Evidencias, reviso el archivo y dicto 'Aprobado'. En este preciso instante, la meta cuantitativa sube a 1 y el porcentaje del semáforo se actualiza en pantalla sin recargas fraudulentas."*
+> **Guión de Exposición (Todo el Equipo):**
+> **Emanuel:** *"Pasando a la validación de la solución, sometimos el sistema a un protocolo riguroso mediante nuestra suite automatizada test_suite.py, con un 100% de casos aprobados. Documentamos y corregimos fallos reales durante el desarrollo, como la importación en el procesador de contexto y la sincronización transaccional del Kanban."*
+> **Benjamín:** *"En esta diapositiva pueden observar el Dashboard Analítico implementado: centraliza los KPIs comunales en tiempo real, permitiendo a las autoridades monitorear la carga de atenciones y el avance del Tubo de Trabajo por delegación."*
+> **Álvaro:** *"El Semáforo Comunal que aprecian clasifica el estado de avance según la fórmula matemática oficial. La plataforma se encuentra totalmente desplegada y lista en AWS, y tal como está previsto en la pauta, realizaremos la demostración funcional en vivo directamente con usted, profesora Mariavictoria, en la sesión posterior a esta presentación."*
 
 ---
 
