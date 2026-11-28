@@ -234,121 +234,14 @@ def generar_pdf_informe():
 
 
 # ==============================================================================
-# 2. GENERAR PRESENTACION Y DEFENSA (PDF)
+# 2. GENERAR PRESENTACION Y DEFENSA (PDF HORIZONTAL TIPO DIAPOSITIVAS)
 # ==============================================================================
 def generar_pdf_presentacion():
-    filename = os.path.join(OUT_DIR, "PRESENTACION_DEFENSA_PROYECTO_INTEGRADO_EVA3_SGR.pdf")
-    doc = SimpleDocTemplate(filename, pagesize=letter, leftMargin=1.8*cm, rightMargin=1.8*cm, topMargin=2.2*cm, bottomMargin=2.2*cm)
-    st = get_custom_styles()
-    story = []
-
-    # Portada Presentacion
-    story.append(Spacer(1, 1.5 * cm))
-    story.append(Paragraph("INACAP LA SERENA — ASIGNATURA: PROYECTO INTEGRADO", ParagraphStyle('PInst', fontName='Helvetica-Bold', fontSize=10, leading=13, alignment=1, textColor=colors.HexColor("#6c757d"))))
-    story.append(Paragraph("EVALUACIÓN 3 UNIDAD 3 — DEFENSA FINAL DE 15 MINUTOS", ParagraphStyle('PEva', fontName='Helvetica', fontSize=9, leading=12, alignment=1, textColor=colors.HexColor("#6c757d"))))
-    story.append(Spacer(1, 1.2 * cm))
-
-    story.append(Paragraph("PRESENTACIÓN Y GUIÓN DE DEFENSA", ParagraphStyle('DocTP', fontName='Helvetica-Bold', fontSize=13, leading=16, alignment=1, textColor=colors.HexColor("#1A252F"))))
-    story.append(Paragraph("SISTEMA DE GESTIÓN DE RESULTADOS (SGR)", st['cover_t']))
-    story.append(Paragraph("Guión Estructurado por Tiempos, Diapositivas, Demostración en AWS y Banco de Preguntas", st['cover_sub']))
-    story.append(HRFlowable(width="85%", thickness=2.5, color=colors.HexColor("#AD0000"), spaceBefore=5, spaceAfter=15))
-
-    # Tabla de tiempos
-    data_tiempos = [
-        [Paragraph("Tiempo", st['table_header']), Paragraph("Bloque / Diapositiva", st['table_header']), Paragraph("Expositor Asignado", st['table_header']), Paragraph("Enfoque Clave", st['table_header'])],
-        [Paragraph("00:00 - 02:00", st['table_cell_bold']), Paragraph("Bloque 1: Equipo, Problema y Objetivo", st['table_cell']), Paragraph("Emanuel Román", st['table_cell']), Paragraph("Contexto territorial y alcance de la solución", st['table_cell'])],
-        [Paragraph("02:00 - 04:00", st['table_cell_bold']), Paragraph("Bloque 2: Solución y Módulos del Negocio", st['table_cell']), Paragraph("Benjamín Antipa", st['table_cell']), Paragraph("Atenciones, Tubo Kanban y Gestor Social", st['table_cell'])],
-        [Paragraph("04:00 - 06:00", st['table_cell_bold']), Paragraph("Bloque 3: Interfaz, UX y Validaciones", st['table_cell']), Paragraph("Benjamín Antipa", st['table_cell']), Paragraph("Módulo 11 en RUT, cascadas AJAX y accesibilidad", st['table_cell'])],
-        [Paragraph("06:00 - 08:00", st['table_cell_bold']), Paragraph("Bloque 4: Base de Datos y Cálculo de Metas", st['table_cell']), Paragraph("Álvaro Obregón", st['table_cell']), Paragraph("MySQL 3FN, sumatoria 100% y semáforo", st['table_cell'])],
-        [Paragraph("08:00 - 10:00", st['table_cell_bold']), Paragraph("Bloque 5: Seguridad y Despliegue en AWS", st['table_cell']), Paragraph("Emanuel Román", st['table_cell']), Paragraph("RBAC, token de un solo uso, EC2 Ubuntu Server", st['table_cell'])],
-        [Paragraph("10:00 - 11:30", st['table_cell_bold']), Paragraph("Bloque 6: Implementación y Trabajo Ágil", st['table_cell']), Paragraph("Emanuel / Equipo", st['table_cell']), Paragraph("GitFlow, Scrum y roles coordinados", st['table_cell'])],
-        [Paragraph("11:30 - 13:30", st['table_cell_bold']), Paragraph("Bloque 7: Pruebas, Resultados y Dashboard", st['table_cell']), Paragraph("Todo el Equipo", st['table_cell']), Paragraph("Validación, KPIs y semáforo (Demo en sesión posterior)", st['table_cell'])],
-        [Paragraph("13:30 - 15:00", st['table_cell_bold']), Paragraph("Bloque 8: Conclusiones, Mejoras y Cierre", st['table_cell']), Paragraph("Álvaro Obregón", st['table_cell']), Paragraph("Logros, hoja de ruta y apertura a preguntas", st['table_cell'])],
-    ]
-    t_tiempos = Table(data_tiempos, colWidths=[2.5*cm, 5.5*cm, 3.5*cm, 6*cm])
-    t_tiempos.setStyle(TableStyle([
-        ('BACKGROUND', (0,0), (-1,0), colors.HexColor("#1E3A8A")),
-        ('GRID', (0,0), (-1,-1), 0.5, colors.HexColor("#CBD5E1")),
-        ('ROWBACKGROUNDS', (0,1), (-1,-1), [colors.white, colors.HexColor("#F8FAFC")]),
-        ('TOPPADDING', (0,0), (-1,-1), 4),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 4),
-    ]))
-    story.append(t_tiempos)
-    story.append(PageBreak())
-
-    # Contenido de Diapositivas y Guiones
-    story.append(Paragraph("Desarrollo de Diapositivas y Guión de Exposición (15 Minutos)", st['h1']))
-
-    # Diapositiva 1
-    story.append(Paragraph("Diapositiva 1 | Bloque 1: Presentación del Equipo, Problema y Objetivo (Min 00:00 - 02:00)", st['h2']))
-    story.append(Paragraph("<b>Expositor:</b> Emanuel Román Serón", st['body_bold']))
-    story.append(Paragraph("<b>Puntos Clave en Diapositiva:</b> Ilustre Municipalidad de La Serena; 250.000 habitantes en delegaciones urbanas y rurales (La Antena, Las Compañías, Centro, La Pampa, Avenida del Mar, Rural Cordillera). Problemática: registro en cuadernos y planillas aisladas, extravío de solicitudes vecinales, falta de trazabilidad en compromisos y vulnerabilidad de datos sensibles. Objetivo: desarrollar y desplegar en AWS el Sistema de Gestión de Resultados (SGR).", st['body']))
-    story.append(Paragraph("<i>Guión sugerido:</i> 'Buenos días profesora Mariavictoria y compañeros. Presentamos el Sistema de Gestión de Resultados para las Delegaciones Municipales de La Serena. El municipio enfrentaba una fragmentación severa: cada delegación operaba de forma aislada con cuadernos y Excel. Nuestro objetivo fue unificar la atención ciudadana, el trabajo territorial y el cálculo de metas en una plataforma web y móvil empresarial construida en Django, MySQL y desplegada en producción en AWS.'", st['speech']))
-
-    # Diapositiva 2
-    story.append(Spacer(1, 0.2 * cm))
-    story.append(Paragraph("Diapositiva 2 | Bloque 2: Solución y Necesidades del Negocio (Min 02:00 - 04:00)", st['h2']))
-    story.append(Paragraph("<b>Expositor:</b> Benjamín Antipa", st['body_bold']))
-    story.append(Paragraph("<b>Puntos Clave en Diapositiva:</b> Ventanilla única de Atenciones Ciudadanas; Tablero Kanban de Tubo de Trabajo con alertas de compromisos atrasados; Módulo de Gestor Social para ayudas de emergencia y visitas domiciliarias; Motor de Metas con vinculación directa de evidencias auditables.", st['body']))
-    story.append(Paragraph("<i>Guión sugerido:</i> 'Para resolver los procesos municipales modelamos 5 ejes: primero, Atenciones Ciudadanas para registrar vecinos en segundos con georreferenciación barrial; segundo, el Tubo de Trabajo en formato Kanban que permite arrastrar compromisos asignando técnicos y fechas límites; tercero, el Gestor Social para tramitaciones de alta sensibilidad; y cuarto, el motor de Metas Institucionales donde cada gestión realizada tributa a los indicadores oficiales del municipio.'", st['speech']))
-
-    # Diapositiva 3
-    story.append(Spacer(1, 0.2 * cm))
-    story.append(Paragraph("Diapositiva 3 | Bloque 3: Interfaz, Experiencia de Usuario y Validaciones (Min 04:00 - 06:00)", st['h2']))
-    story.append(Paragraph("<b>Expositor:</b> Benjamín Antipa", st['body_bold']))
-    story.append(Paragraph("<b>Puntos Clave en Diapositiva:</b> Paleta institucional municipal (#1E3A8A, dorado, fondos neutros); navegación ergonómica con selector superior de Delegación Activa y conmutador a Vista Consolidada Comunal; validación en tiempo real de RUT mediante Módulo 11 en cliente y servidor; selector en cascada AJAX de subatenciones; diseño responsivo móvil bajo Bootstrap 5.", st['body']))
-    story.append(Paragraph("<i>Guión sugerido:</i> 'Priorizamos agilidad y ergonomía: los funcionarios atienden decenas de vecinos a diario. Conectamos selectores en cascada mediante llamadas asíncronas AJAX para evitar recargas lentas e implementamos la validación del RUT chileno mediante Módulo 11 en frontend y backend: si se digita un RUT inválido, el sistema lo bloquea al instante. Además, el diseño es 100% responsivo para ser utilizado en terreno desde celulares.'", st['speech']))
-
-    # Diapositiva 4
-    story.append(Spacer(1, 0.2 * cm))
-    story.append(Paragraph("Diapositiva 4 | Bloque 4: Base de Datos y Reglas de Negocio (Min 06:00 - 08:00)", st['h2']))
-    story.append(Paragraph("<b>Expositor:</b> Álvaro Obregón", st['body_bold']))
-    story.append(Paragraph("<b>Puntos Clave en Diapositiva:</b> MySQL 8.0 en 3FN; relaciones maestras protegidas con on_delete=models.PROTECT; regla matemática: la sumatoria de ponderaciones de metas debe sumar exactamente 100%; evidencias cuantitativas incrementan el avance de la meta mientras que las cualitativas aportan respaldo sin alterar el cálculo; semáforo comunal: Verde (>=75%), Amarillo (50%-74.9%), Rojo (<50%).", st['body']))
-    story.append(Paragraph("<i>Guión sugerido:</i> 'En la base de datos aplicamos 3FN e integridad estricta con PROTECT para impedir la pérdida de datos históricos. La regla de negocio central es rigurosa: el sistema exige que las ponderaciones sumen exactamente 100%. Si un supervisor ingresa 100.5%, el sistema rechaza la operación. Cuando una evidencia cuantitativa es aprobada, suma +1 a la meta del funcionario y actualiza el semáforo comunal en tiempo real.'", st['speech']))
-
-    # Diapositiva 5
-    story.append(Spacer(1, 0.2 * cm))
-    story.append(Paragraph("Diapositiva 5 | Bloque 5: Seguridad y Despliegue en AWS (Min 08:00 - 10:00)", st['h2']))
-    story.append(Paragraph("<b>Expositor:</b> Emanuel Román Serón", st['body_bold']))
-    story.append(Paragraph("<b>Puntos Clave en Diapositiva:</b> RBAC por roles (Administrador, Supervisor, Administrativo); aislamiento territorial multi-tenant vía context_processors.py; recuperación criptográfica por token de un solo uso con caducidad a las 24 horas; protección CSRF, SQLi y XSS; despliegue en AWS EC2 (Ubuntu Server, Nginx, Gunicorn y MySQL).", st['body']))
-    story.append(Paragraph("<i>Guión sugerido:</i> 'En seguridad implementamos control de acceso basado en roles y aislamiento territorial: un funcionario solo ve su delegación asignada, mientras que el supervisor monitorea su área. Para la recuperación de credenciales, implementamos tokens criptográficos seguros de un solo uso que expiran en 24 horas. Y cumpliendo la condición de las bases, el sistema se encuentra desplegado y operativo en una instancia AWS EC2 bajo Nginx y Gunicorn.'", st['speech']))
-
-    # Diapositiva 6 y 7
-    story.append(Spacer(1, 0.2 * cm))
-    story.append(Paragraph("Diapositiva 6 | Bloque 6: Implementación y Trabajo Ágil (Min 10:00 - 11:30)", st['h2']))
-    story.append(Paragraph("<b>Expositor:</b> Emanuel Román / Benjamín Antipa / Álvaro Obregón", st['body_bold']))
-    story.append(Paragraph("<b>Puntos Clave en Diapositiva:</b> Gestión del proyecto con Scrum; repositorio central en GitHub con ramas feature/* y commits semánticos; trazabilidad de aportes individuales de Emanuel, Benjamín y Álvaro con cumplimiento de estándares PEP 8.", st['body']))
-
-    story.append(Spacer(1, 0.2 * cm))
-    story.append(Paragraph("Diapositiva 7 | Bloque 7: Protocolo de Pruebas, Resultados y Dashboard Analítico (Min 11:30 - 13:30)", st['h2']))
-    story.append(Paragraph("<b>Expositor:</b> Todo el Equipo (Emanuel Román, Benjamín Antipa, Álvaro Obregón)", st['body_bold']))
-    story.append(Paragraph("<b>Puntos Clave en Diapositiva:</b> 100% de casos de prueba aprobados en test_suite.py (0 fallos); resolución de discrepancias en context_processors.py y sincronización bidireccional del Kanban; presentación en diapositiva de las métricas del Dashboard (Semáforo Comunal, volumen de atenciones y metas); el sistema se encuentra 100% operativo en AWS EC2 (http://3.213.246.194:8000/), listo para la sesión de demostración práctica posterior con la docente.", st['body']))
-    story.append(Paragraph("<i>Guión sugerido:</i> 'Emanuel: Sometimos el sistema a un protocolo riguroso en test_suite.py con 100% de aprobación y resolución de fallos reales. Benjamín: En el Dashboard centralizamos los KPIs en tiempo real de atenciones y compromisos. Álvaro: El semáforo clasifica el cumplimiento institucional. Y como establece la pauta, la demostración interactiva en vivo del sistema en AWS la realizaremos directamente con usted en la sesión práctica posterior.'", st['speech']))
-
-    # Diapositiva 8 y Cierre
-    story.append(Spacer(1, 0.2 * cm))
-    story.append(Paragraph("Diapositiva 8 | Bloque 8: Conclusiones y Ronda de Preguntas (Min 13:30 - 15:00)", st['h2']))
-    story.append(Paragraph("<b>Expositor:</b> Álvaro Obregón / Equipo", st['body_bold']))
-    story.append(Paragraph("<b>Puntos Clave en Diapositiva:</b> 100% de cumplimiento de requerimientos; modernización real de la gestión pública municipal; hoja de ruta (Redis para caché, notificaciones WhatsApp, PWA offline); apertura a la defensa individual.", st['body']))
-    story.append(Paragraph("<i>Guión de cierre:</i> 'El Sistema de Gestión de Resultados entrega un producto completo, probado, seguro y operativo en la nube de AWS. Agradecemos su atención y quedamos a su disposición para responder cualquier pregunta individual. Muchas gracias.'", st['speech']))
-
-    # Banco de preguntas
-    story.append(Spacer(1, 0.3 * cm))
-    story.append(Paragraph("Banco de Preguntas Individuales para la Defensa (Criterio 3.1.6.14)", st['h1']))
-
-    story.append(Paragraph("<b>Pregunta para Emanuel Román (Arquitectura / Seguridad / AWS):</b> <i>¿Por qué utilizaron tokens criptográficos para la recuperación de contraseñas?</i>", st['body']))
-    story.append(Paragraph("<b>Respuesta Modelo:</b> 'Porque enviar claves en texto claro vulnera la Ley 19.628. La clase PasswordResetTokenGenerator genera un token firmado que codifica el ID, el hash de la clave actual y una marca de tiempo. Esto garantiza que el enlace expira a las 24 horas y queda invalidado inmediatamente tras su primer uso.'", st['body']))
-
-    story.append(Paragraph("<b>Pregunta para Benjamín Antipa (Frontend / UX / Validaciones):</b> <i>¿Cómo opera la validación del RUT y la cascada de subatenciones?</i>", st['body']))
-    story.append(Paragraph("<b>Respuesta Modelo:</b> 'En el RUT implementamos el algoritmo Módulo 11 en JavaScript y en el método clean_rut() del formulario en el servidor. La cascada opera escuchando el evento change del selector principal y disparando una llamada fetch a /api/subatenciones-cascade/, repoblando el segundo menú sin recargar la página en menos de 50 milisegundos.'", st['body']))
-
-    story.append(Paragraph("<b>Pregunta para Álvaro Obregón (Base de Datos / Metas / Calidad):</b> <i>¿Cómo garantizan que la sumatoria de ponderaciones no supere el 100%?</i>", st['body']))
-    story.append(Paragraph("<b>Respuesta Modelo:</b> 'Sobrescribimos el método clean() del formulario calculando la sumatoria de ponderaciones activas del funcionario más la nueva ingresada mediante el ORM de Django. Si la suma excede 100%, lanzamos un ValidationError que detiene la transacción antes de tocar la base de datos.'", st['body']))
-
-    doc.build(story, canvasmaker=NumberedCanvas)
-    print(f"Compilado exitosamente: {filename}")
+    import generar_presentacion_horizontal_pdf as gen_h
+    gen_h.build_landscape_presentation(os.path.join(OUT_DIR, "PRESENTACION_DEFENSA_PROYECTO_INTEGRADO_EVA3_SGR.pdf"))
 
 
 if __name__ == '__main__':
     generar_pdf_informe()
     generar_pdf_presentacion()
+

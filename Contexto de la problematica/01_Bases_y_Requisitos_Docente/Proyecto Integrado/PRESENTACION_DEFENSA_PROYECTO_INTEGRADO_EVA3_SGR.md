@@ -1,221 +1,317 @@
-# PRESENTACIÓN Y DEFENSA FINAL DE PROYECTO INTEGRADO (15 MINUTOS)
+# PRESENTACIÓN OFICIAL DE PROYECTO INTEGRADO (DIAPOSITIVAS)
 ## SISTEMA DE GESTIÓN DE RESULTADOS (SGR) — ILUSTRE MUNICIPALIDAD DE LA SERENA
+### EVALUACIÓN 3 UNIDAD 3 — DEFENSA DE 15 MINUTOS (FORMATO HORIZONTAL)
 
 ---
 
-### FICHA TÉCNICA DE LA EVALUACIÓN
-
-| Parámetro | Detalle |
-| :--- | :--- |
-| **Asignatura** | Proyecto Integrado (TI - INACAP La Serena) |
-| **Evaluación** | Evaluación 3 Unidad 3: Informe Final y Presentación del SGR |
-| **Docente Evaluadora** | Mariavictoria Freites Ayala |
-| **Tiempo Máximo** | 15 Minutos cronometrados por equipo |
-| **Integrantes y Roles** | **Emanuel Román Serón** (Scrum Master / Backend & Cloud Architecture)<br/>**Benjamín Antipa** (Development Team / Frontend & UX Logic)<br/>**Álvaro Obregón** (Development Team / Data, Quality & Security) |
-| **Despliegue Productivo** | AWS EC2: [http://3.213.246.194:8000/](http://3.213.246.194:8000/) |
-| **Swagger UI** | [http://3.213.246.194:8000/api/swagger/](http://3.213.246.194:8000/api/swagger/) |
-| **Repositorio GitHub** | [https://github.com/iScreamyy6/Backend](https://github.com/iScreamyy6/Backend) |
-
----
-
-## ESTRUCTURA DE TIEMPOS Y PARTICIPACIÓN (15 MINUTOS EXACTOS)
+## DIAPOSITIVA 1 | PORTADA INSTITUCIONAL
+**Categoría:** Identificación y Proyecto | **Tiempo:** 00:00 - 01:00
 
 ```
-[00:00 - 02:00] Bloque 1: Equipo, Problemática Territorial y Objetivo SGR  (Emanuel Román)
-[02:00 - 04:00] Bloque 2: Solución Municipal y Módulos del Negocio         (Benjamín Antipa)
-[04:00 - 06:00] Bloque 3: Interfaz, Experiencia de Usuario y Validaciones (Benjamín Antipa)
-[06:00 - 08:00] Bloque 4: Base de Datos Relacional y Fórmula de Metas     (Álvaro Obregón)
-[08:00 - 10:00] Bloque 5: Patrones de Seguridad, Roles y Despliegue AWS   (Emanuel Román)
-[10:00 - 11:30] Bloque 6: Arquitectura, Repositorio y Colaboración Ágil   (Emanuel / Equipo)
-[11:30 - 13:30] Bloque 7: Pruebas, Resultados y Dashboard Analítico       (Todo el Equipo)
-[13:30 - 15:00] Bloque 8: Conclusiones, Mejoras Continuas y Cierre         (Álvaro Obregón)
++---------------------------------------------------------------------------------------------------------+
+| UNIVERSIDAD TECNOLÓGICA DE CHILE INACAP — SEDE LA SERENA                                                |
+| ÁREA INFORMÁTICA, CIBERSEGURIDAD Y TELECOMUNICACIONES                                                   |
++---------------------------------------------------------------------------------------------------------+
+|                                                                                                         |
+|       SISTEMA DE GESTIÓN DE RESULTADOS (SGR)                                                            |
+|       Plataforma de Trazabilidad Territorial y Cumplimiento de Metas Institucionales                    |
+|       Ilustre Municipalidad de La Serena                                                                |
+|                                                                                                         |
+|  Evaluación: Evaluación 3 Unidad 3 — Proyecto Integrado                                                  |
+|  Docente Evaluadora: Mariavictoria Freites Ayala                                                        |
+|  Integrantes del Equipo:                                                                                |
+|    • Emanuel Román Serón   — Scrum Master / Backend & Cloud Architecture                                |
+|    • Benjamín Antipa       — Development Team / Frontend & UX Logic                                     |
+|    • Álvaro Obregón        — Development Team / Data, Quality & Security                                |
+|                                                                                                         |
+|  Entorno Productivo AWS: http://3.213.246.194:8000/                                                      |
+|  Repositorio Oficial:    https://github.com/iScreamyy6/Backend                                          |
+|  Fecha de Defensa:       30 de noviembre de 2026                                                        |
++---------------------------------------------------------------------------------------------------------+
 ```
 
 ---
 
-## DIAPOSITIVA 1 | BLOQUE 1: PRESENTACIÓN DEL EQUIPO, PROBLEMA Y OBJETIVO
-**Tiempo:** Minuto 00:00 a 02:00 | **Expositor:** Emanuel Román Serón
+## DIAPOSITIVA 2 | CONTEXTO MUNICIPAL Y PROBLEMÁTICA TERRITORIAL
+**Categoría:** Diagnóstico del Negocio | **Tiempo:** 01:00 - 02:00 | **Expositor:** Emanuel Román
 
-### Contenido Visual de la Diapositiva
-- **Contexto Municipal:** La Serena cuenta con más de 250.000 habitantes y una amplia dispersión geográfica distribuida en delegaciones urbanas y rurales (La Antena, Las Compañías, Centro Histórico, La Pampa, Avenida del Mar, Rural Cordillera).
-- **El Problema Crítico:**
-  - Registro artesanal y desconectado en planillas Excel y cuadernos.
-  - Cero trazabilidad en los compromisos vecinales adquiridos por los funcionarios en terreno.
-  - Imposibilidad de medir el avance real de las metas de gestión institucional (PMG).
-  - Vulnerabilidad de los datos de los vecinos (Ley N° 19.628).
-- **El Objetivo del Proyecto:** Diseñar, desarrollar, probar y desplegar en la nube de AWS el **Sistema de Gestión de Resultados (SGR)**, centralizando la atención ciudadana, el trabajo territorial y la evaluación de metas con semaforización en tiempo real.
+### Contenido de la Diapositiva:
+- **Territorio y Población:**
+  - Más de 250.000 habitantes distribuidos en 6 delegaciones urbanas y rurales (La Antena, Las Compañías, Centro Histórico, La Pampa, Avenida del Mar, Rural Cordillera).
+- **El Diagnóstico Crítico (Estado Anterior):**
+  - **Aislamiento Operativo:** Las delegaciones funcionaban como islas de información desconectadas.
+  - **Vulnerabilidad de Datos:** Registro manual en cuadernos de partes y planillas Excel locales, expuestos a extravío (Ley N° 19.628).
+  - **Pérdida de Compromisos:** Las demandas vecinales recogidas en terreno no tenían seguimiento ni técnicos responsables asignados.
+  - **Opacidad en Metas:** Imposibilidad de auditar las metas del Programa de Mejoramiento de la Gestión (PMG) con evidencias reales.
+- **Objetivo Estratégico:** Centralizar la gestión municipal en una plataforma web y móvil empresarial construida sobre Django y MySQL, desplegada en producción en AWS.
 
-> **Guión de Exposición (Emanuel):**
-> *"Buenos días profesora Mariavictoria y compañeros. Como equipo compuesto por Benjamín Antipa, Álvaro Obregón y quien les habla, Emanuel Román, presentamos el Sistema de Gestión de Resultados para las Delegaciones Municipales de La Serena.
-> El municipio enfrentaba una problemática severa: las delegaciones operaban como islas de información, utilizando cuadernos y planillas de cálculo dispersas. Cuando un vecino pedía un arreglo o una ayuda social, la solicitud se extraviaba y el alcalde o los directores no tenían forma de medir si las metas se estaban cumpliendo con evidencias reales.
-> Nuestro objetivo fue resolver esto de raíz mediante una plataforma web y móvil empresarial construida en Django, MySQL y desplegada en AWS, que no se quedó en una maqueta teórica, sino que hoy está 100% operativa en producción."*
+**Elemento Visual:** Diagrama territorial comunal y mapa conceptual de dispersión geográfica.
 
 ---
 
-## DIAPOSITIVA 2 | BLOQUE 2: SOLUCIÓN Y NECESIDADES DEL NEGOCIO
-**Tiempo:** Minuto 02:00 a 04:00 | **Expositor:** Benjamín Antipa
+## DIAPOSITIVA 3 | ARQUITECTURA FUNCIONAL: MÓDULOS DEL NEGOCIO
+**Categoría:** Solución Integral | **Tiempo:** 02:00 - 03:00 | **Expositor:** Benjamín Antipa
 
-### Contenido Visual de la Diapositiva
-- **Módulos Principales de la Solución:**
-  1. **Atenciones Ciudadanas:** Registro unificado de vecinos con georreferenciación barrial y selección de subatenciones en cascada.
-  2. **Tubo de Trabajo (Tablero Kanban):** Gestión visual de compromisos con estados (Por Iniciar, En Proceso, En Espera, Realizado) y alerta de atrasos.
-  3. **Gestor Social:** Flujo especializado multi-etapa para ayudas sociales de emergencia, visitas domiciliarias y fichas socioeconómicas.
-  4. **Metas y Ponderaciones:** Motor institucional que vincula cada labor operativa a una meta cuantitativa con tope estricto del 100%.
-  5. **Bandeja de Evidencias:** Auditoría y dictamen de archivos adjuntos por supervisores.
-- **Relación Proceso - Solución:** Desde la ventanilla de atención vecinal hasta el reporte comunal para el Concejo Municipal.
+### Contenido de la Diapositiva:
+- **Los 5 Módulos Clave del Sistema:**
+  1. **Atenciones Ciudadanas:** Registro de vecinos, tipificación por área y emisión de folios únicos (`ATC-XXXXX`).
+  2. **Tubo de Trabajo (Kanban):** Seguimiento interactivo de compromisos en terreno con detección automática de atrasos.
+  3. **Gestor Social:** Flujo especializado multi-etapa para ayudas sociales de emergencia e informes socioeconómicos.
+  4. **Metas y Ponderaciones:** Motor de cálculo que evalúa avances trimestrales con tope estricto de ponderación al 100%.
+  5. **Bandeja de Evidencias:** Repositorio auditable con flujo de dictamen supervisor (Aprobar, Devolver, Rechazar).
+- **Flujo de Valor Municipal:** Desde la ventanilla vecinal hasta el reporte consolidado para el Concejo Municipal.
 
-> **Guión de Exposición (Benjamín):**
-> *"Para dar respuesta exacta a los procesos de negocio de la municipalidad, modelamos el sistema en 5 ejes fundamentales.
-> Primero, la ventanilla única de Atenciones Ciudadanas: un funcionario registra al vecino en segundos con validación de identidad.
-> Segundo, cuando la solicitud requiere trabajo en terreno (por ejemplo, reparar una luminaria en Las Compañías), se deriva al Tubo de Trabajo, un tablero Kanban interactivo que sincroniza tareas con fechas límites y técnicos asignados.
-> Tercero, el módulo de Gestor Social, que maneja casos de alta sensibilidad social con un flujo formal de visitas y acreditaciones.
-> Y lo más innovador: cada acción realizada alimenta directamente el módulo de Metas Institucionales, garantizando que cada peso de inversión municipal cuente con respaldo auditable."*
+**Elemento Visual:** Captura real de interfaz: `Vista funcionario (Coor DISERCO).png` (Resumen de módulos y flujos operativos).
 
 ---
 
-## DIAPOSITIVA 3 | BLOQUE 3: INTERFAZ, EXPERIENCIA DE USUARIO Y VALIDACIONES
-**Tiempo:** Minuto 04:00 a 06:00 | **Expositor:** Benjamín Antipa
+## DIAPOSITIVA 4 | EXPERIENCIA DE USUARIO, NAVEGACIÓN Y AISLAMIENTO
+**Categoría:** UX / UI y Accesibilidad | **Tiempo:** 03:00 - 04:00 | **Expositor:** Benjamín Antipa
 
-### Contenido Visual de la Diapositiva
-- **Lineamientos Estéticos Institucionales:**
-  - Identidad corporativa de La Serena: Azul Municipal (`#1E3A8A`), Dorado institucional y fondo ergonómico neutro (`#F8FAFC`).
-  - Cumplimiento de accesibilidad **WCAG 2.1 AA** con ratios de contraste superiores a 4.5:1 y tipografía de alta legibilidad (*Inter*).
-- **Ergonomía y Navegación:** Menú lateral persistente, selector global de **Delegación Activa** en el encabezado (con cambio dinámico a vista comunal consolidada).
-- **Validaciones en Tiempo Real:**
-  - Validación del RUT chileno mediante algoritmo Módulo 11 tanto en cliente como en servidor.
-  - Desplegables dependientes vía peticiones asíncronas AJAX para no saturar al usuario.
-  - Alertas inmediatas (Django Messages) con feedback semántico (éxito, advertencia, error).
-- **Diseño Responsivo:** Adaptación fluida para tablets y teléfonos móviles utilizados por funcionarios en terreno.
+### Contenido de la Diapositiva:
+- **Identidad Corporativa y Accesibilidad:**
+  - Paleta cromática municipal: Azul Serena (`#1E3A8A`), Azul Marino (`#1A252F`), Verde Realizado (`#10B981`) y Rojo Alerta (`#AD0000`).
+  - Tipografía sans-serif *Inter* de alta legibilidad; cumplimiento de accesibilidad **WCAG 2.1 Nivel AA**.
+- **Ergonomía de Navegación:**
+  - Sidebar lateral permanente segmentado por rol.
+  - **Selector de Delegación Activa:** Conmutador en cabecera que permite al supervisor alternar entre su delegación local o activar la **Vista Consolidada Comunal (Todas)** en un clic.
+- **Diseño Responsivo (Mobile-First):**
+  - Adaptabilidad total para cuadrillas en terreno mediante smartphones y tablets con interfaz táctil optimizada.
 
-> **Guión de Exposición (Benjamín):**
-> *"En el diseño de la interfaz priorizamos dos factores: la rapidez operativa y la identidad municipal.
-> Los funcionarios atienden decenas de personas al día, por lo que la interfaz debía evitar recargas innecesarias. Diseñamos un selector de subatenciones en cascada con AJAX y una barra superior donde el supervisor puede alternar entre su delegación local o ver el consolidado de toda la comuna en un clic.
-> Además, implementamos la validación algorítmica del RUT chileno mediante Módulo 11: si un funcionario tipea mal el dígito verificador, el sistema lo detecta al instante, impidiendo registros erróneos.
-> La interfaz es 100% responsiva bajo Bootstrap 5, lo que permite a las cuadrillas en terreno consultar su Kanban desde cualquier smartphone o tablet."*
+**Elemento Visual:** Captura real de interfaz: `Resumen de la delegación.png` (Selector de delegación y paneles métricos).
 
 ---
 
-## DIAPOSITIVA 4 | BLOQUE 4: BASE DE DATOS Y REGLAS DE NEGOCIO
-**Tiempo:** Minuto 06:00 a 08:00 | **Expositor:** Álvaro Obregón
+## DIAPOSITIVA 5 | VENTANILLA ÚNICA DE ATENCIONES Y VALIDACIÓN DE RUT
+**Categoría:** Lógica Operativa | **Tiempo:** 04:00 - 05:00 | **Expositor:** Benjamín Antipa
 
-### Contenido Visual de la Diapositiva
-- **Esquema Relacional en MySQL 8.0:** 18 entidades normalizadas en Tercera Forma Normal (3FN).
-- **Integridad Referencial Estricta:** Uso sistemático de `on_delete=models.PROTECT` en entidades maestras para impedir borrados accidentales de historial municipal.
-- **Índices de Optimización:** Búsquedas optimizadas con `db_index=True` en RUT, folios, delegaciones y fechas.
-- **La Fórmula Matemática de Metas Institucionales:**
-  $$\text{Avance Meta } (\%) = \min\left(100, \left(\frac{\text{Evidencias Cuantitativas Aprobadas}}{\text{Meta Cuantitativa}}\right) \times 100\right)$$
-  $$\text{Cumplimiento Funcionario } (\%) = \sum_{i=1}^n \left( \text{Avance Meta}_i \times \frac{\text{Ponderación}_i}{100} \right) \quad \text{donde } \sum P_i = 100\%$$
-- **Regla del Semáforo Comunal:** Verde ($\ge 75\%$), Amarillo ($50\% - 74.9\%$), Rojo ($< 50\%$).
+### Contenido de la Diapositiva:
+- **Captura Ágil de Requerimientos:**
+  - Registro de vecino, junta vecinal y georreferenciación territorial en menos de 90 segundos.
+  - **Cascada Asíncrona AJAX:** Al seleccionar el `Tipo de Atención`, el selector de `Subatención` se puebla dinámicamente vía `/api/subatenciones-cascade/` sin recargar la página.
+- **Validación Algorítmica de RUT Chileno (Módulo 11):**
+  - Validación dual (cliente en JavaScript y servidor en `clean_rut()`).
+  - Bloqueo inmediato ante RUTs con dígito verificador adulterado o formato inválido.
 
-> **Guión de Exposición (Álvaro):**
-> *"La base de datos se implementó en MySQL 8.0 bajo estricta normalización en Tercera Forma Normal. Para evitar anomalías, protegemos las claves foráneas con `PROTECT`: si un territorio tiene atenciones o vecinos asociados, la base de datos jamás permitirá eliminarlo por error, preservando la trazabilidad legal.
-> Pero el corazón del sistema radica en sus reglas de negocio: el cálculo de metas no es un dato arbitrario. El sistema exige que las ponderaciones de cada funcionario sumen exactamente el 100%. Si un supervisor intenta asignar 100.1%, el sistema bloquea la transacción.
-> Además, las evidencias cualitativas (como un informe descriptivo) aportan respaldo pero no alteran el porcentaje cuantitativo, mientras que las cuantitativas incrementan el avance solo tras el dictamen favorable del supervisor, alimentando el semáforo comunal en tiempo real."*
+**Fragmento de Código Crítico:**
+```python
+def validar_rut_chileno(rut_str):
+    rut_limpio = rut_str.replace(".", "").replace("-", "").upper()
+    cuerpo, dv = rut_limpio[:-1], rut_limpio[-1]
+    suma = sum(int(d) * m for d, m in zip(reversed(cuerpo), [2,3,4,5,6,7]*3))
+    esperado = 11 - (suma % 11)
+    dv_calculado = "K" if esperado == 10 else "0" if esperado == 11 else str(esperado)
+    if dv != dv_calculado:
+        raise ValidationError("RUT inválido según algoritmo Módulo 11.")
+```
+
+**Elemento Visual:** Captura real: `Vista funcionario (Apoyo Administrativo).png`.
 
 ---
 
-## DIAPOSITIVA 5 | BLOQUE 5: SEGURIDAD, ROLES Y DESPLIEGUE EN AWS
-**Tiempo:** Minuto 08:00 a 10:00 | **Expositor:** Emanuel Román Serón
+## DIAPOSITIVA 6 | TUBO DE TRABAJO: TABLERO KANBAN INTERACTIVO
+**Categoría:** Operación Territorial | **Tiempo:** 05:00 - 06:00 | **Expositor:** Benjamín Antipa / Álvaro Obregón
 
-### Contenido Visual de la Diapositiva
+### Contenido de la Diapositiva:
+- **Gestión Visual de Compromisos en Terreno:**
+  - Cuatro columnas operativas: **Por Iniciar**, **En Proceso**, **En Espera** y **Realizado**.
+  - Tarjetas interactivas con código `TUB-XXXXX`, técnico responsable, sector barrial y fecha límite.
+- **Automatizaciones Clave:**
+  - **Alerta de Atraso Automática:** Detección en tiempo real de `fecha_compromiso < hoy and estado != 'REALIZADO'`, destacando la tarjeta en rojo.
+  - **Sincronización Transaccional Bidireccional:** Al mover una tarjeta en el Kanban, la `Gestion` asociada sincroniza su estado de inmediato en MySQL.
+
+**Elemento Visual:** Captura real: `Tubo de trabajo (agenda colectiva).png` (Tablero Kanban con tarjetas y estados).
+
+---
+
+## DIAPOSITIVA 7 | MÓDULO DE GESTOR SOCIAL: PROTOCOLO MULTI-ETAPA
+**Categoría:** Atención Vulnerable | **Tiempo:** 06:00 - 07:00 | **Expositor:** Álvaro Obregón
+
+### Contenido de la Diapositiva:
+- **Tramitación Rigurosa de Ayudas Sociales de Emergencia:**
+  - Asistencia a familias en situación de vulnerabilidad extrema, subsidios de agua potable y materiales de vivienda.
+- **Flujo Multi-Etapa Estandarizado:**
+  1. **Recepción:** Ingreso de solicitud vecinal y revisión de Registro Social de Hogares (RSH).
+  2. **Visita Domiciliaria:** Programación de inspección en terreno con georreferenciación.
+  3. **Informe Socioeconómico:** Evaluación del asistente social con respaldo de ingresos.
+  4. **Dictamen y Entrega:** Resolución administrativa fundada para entrega de la ayuda.
+- **Cumplimiento Legal:** Protección de antecedentes personales sensibles según la Ley N° 19.628.
+
+**Elemento Visual:** Captura real: `Vista funcionario (Gestor Social).png` (Ficha multi-etapa y visitas domiciliarias).
+
+---
+
+## DIAPOSITIVA 8 | BASE DE DATOS RELACIONAL Y MODELO DE DATOS (3FN)
+**Categoría:** Ingeniería de Datos | **Tiempo:** 07:00 - 08:00 | **Expositor:** Álvaro Obregón
+
+### Contenido de la Diapositiva:
+- **Motor MySQL 8.0 y Normalización:**
+  - 18 tablas relacionales estructuradas rigurosamente en **Tercera Forma Normal (3FN)**, eliminando redundancias y dependencias transitivas.
+- **Integridad Referencial Estricta:**
+  - Relaciones foráneas maestras protegidas con `on_delete=models.PROTECT` (impide borrado accidental de historiales en auditorías).
+- **Optimización mediante Índices:**
+  - Claves indexadas con `db_index=True` en `RUT`, `folio`, `estado` y `fecha_registro`.
+- **Prevención de Inconsistencias:**
+  - El porcentaje de avance no se almacena estático; se calcula en caliente mediante agregaciones del ORM (`Count`, `Sum`), garantizando consistencia absoluta.
+
+**Elemento Visual:** Diagrama Entidad-Relación oficial: `MER.png`.
+
+---
+
+## DIAPOSITIVA 9 | REGLAS DE NEGOCIO: ALGORITMO DE METAS Y PONDERACIÓN
+**Categoría:** Lógica Matemática | **Tiempo:** 08:00 - 09:00 | **Expositor:** Álvaro Obregón
+
+### Contenido de la Diapositiva:
+- **Regla Estricta de Asignación:**
+  - La sumatoria de ponderaciones de las metas asignadas a un funcionario debe ser exactamente igual al 100%:
+    $$\sum_{i=1}^n \text{Ponderación}_i = 100\% \quad \longrightarrow \quad \text{Bloqueo automático si } \sum > 100\%$$
+- **Distinción de Evidencias:**
+  - **Evidencia Cuantitativa Aprobada:** Incrementa el contador de la meta en +1.
+  - **Evidencia Cualitativa Aprobada:** Aporta respaldo normativo sin alterar el porcentaje numérico.
+- **Fórmula de Cumplimiento y Semáforo:**
+  $$\text{Avance Meta}_i (\%) = \min\left(100, \left(\frac{\text{Evidencias Cuantitativas Aprobadas}}{\text{Meta Cuantitativa}}\right) \times 100\right)$$
+  $$\text{Cumplimiento Funcionario} (\%) = \sum_{i=1}^n \left( \text{Avance Meta}_i \times \frac{\text{Ponderación}_i}{100} \right)$$
+  $$\text{Semáforo Comunal} = \mathbf{Verde} \ge 75\% \quad\Big|\quad \mathbf{Amarillo} \in [50\%, 74.9\%] \quad\Big|\quad \mathbf{Rojo} < 50\%$$
+
+**Fragmento de Código de Validación:**
+```python
+def clean(self):
+    total = AsignacionMeta.objects.filter(funcionario=self.funcionario, activo=True).aggregate(s=Sum('ponderacion'))['s'] or 0
+    if total + self.ponderacion > 100:
+        raise ValidationError(f"La sumatoria total excede el 100% (suma proyectada: {total + self.ponderacion}%).")
+```
+
+---
+
+## DIAPOSITIVA 10 | SEGURIDAD, CONTROL DE ACCESO (RBAC) Y TOKENS
+**Categoría:** Ciberseguridad | **Tiempo:** 09:00 - 10:00 | **Expositor:** Emanuel Román
+
+### Contenido de la Diapositiva:
 - **Control de Acceso Basado en Roles (RBAC):**
-  - Administrador (control comunal), Supervisor (dictamen y monitoreo de delegación), Funcionario (operación de campo).
-- **Aislamiento Multi-Tenant por Delegación:** QuerySets filtrados por delegación de sesión activa mediante `context_processors.py`.
-- **Criptografía y Mitigación de Vulnerabilidades:**
-  - Hashing PBKDF2 SHA-256 (600.000 iteraciones).
-  - Tokens de recuperación criptográficos (`PasswordResetTokenGenerator`) de un solo uso con expiración a las 24 horas.
-  - Sanitización estricta contra OWASP: Protección CSRF, ORM parametrizado contra SQLi y autoescape contra XSS.
-- **Despliegue Productivo en AWS EC2:**
-  - Ubuntu Server 22.04 LTS en AWS (IP elástica: `3.213.246.194`).
-  - Pila de producción: Nginx (Reverse Proxy) + Gunicorn (WSGI Daemon) + MySQL Server.
-  - Variables de entorno desacopladas (`.env` con `python-decouple`, `DEBUG=False`).
+  - **Administrador:** Control comunal total, configuración y mantenedores.
+  - **Supervisor:** Dictamen de evidencias y monitoreo de su delegación asignada.
+  - **Funcionario:** Operación de atenciones y visualización exclusiva de sus metas.
+- **Aislamiento Multi-Tenant por Delegación:**
+  - Procesador de contexto global (`context_processors.py`) que filtra automáticamente los QuerySets según la delegación de la sesión activa.
+- **Recuperación Criptográfica por Token (Requisito Eva 3):**
+  - Enlaces generados con `PasswordResetTokenGenerator`: codifican UID, hash de contraseña y expiración estricta a las 24 horas; invalidación unívoca tras su primer uso.
+- **Mitigación OWASP:** Hashing PBKDF2 SHA-256 (600k iteraciones), CSRF tokens, ORM parametrizado contra SQLi y autoescape contra XSS.
 
-> **Guión de Exposición (Emanuel):**
-> *"La seguridad y la disponibilidad fueron tratadas con estándares de nivel bancario y de gobierno electrónico.
-> Implementamos RBAC estricto: un funcionario operativo no puede ver las metas de sus compañeros ni acceder a la consola de usuarios; un supervisor territorial solo tiene visibilidad sobre su delegación asignada, a menos que el administrador active la vista comunal total.
-> Para la recuperación de credenciales, implementamos el flujo criptográfico exigido en la Evaluación 3: tokens firmados digitalmente de un solo uso que caducan automáticamente tras su uso o al vencer el plazo.
-> Y lo más importante: el sistema no está en `localhost`. Está desplegado en una instancia AWS EC2 con Nginx y Gunicorn, cumpliendo la condición excluyente de la pauta de evaluación."*
+**Elemento Visual:** Matriz de permisos por perfil y flujo criptográfico de recuperación.
 
 ---
 
-## DIAPOSITIVA 6 | BLOQUE 6: IMPLEMENTACIÓN Y COLABORACIÓN ÁGIL
-**Tiempo:** Minuto 10:00 a 11:30 | **Expositor:** Emanuel Román / Equipo
+## DIAPOSITIVA 11 | DESPLIEGUE EN PRODUCCIÓN EN LA NUBE DE AWS
+**Categoría:** Arquitectura Cloud | **Tiempo:** 10:00 - 11:00 | **Expositor:** Emanuel Román
 
-### Contenido Visual de la Diapositiva
-- **Metodología Ágil:** Scrum con sprints de 1 semana, ceremonias diarias y entregas continuas.
-- **Repositorio Oficial:** [GitHub: iScreamyy6/Backend](https://github.com/iScreamyy6/Backend)
-- **Estrategia de Ramas:** GitFlow estructurado (`main` para producción, ramas `feature/*` para módulos aislados).
-- **Trazabilidad de Participación:**
-  - Emanuel Román: Arquitectura de datos, seguridad, despliegue AWS, API REST y testing automatizado.
-  - Benjamín Antipa: Frontend responsivo, Tablero Kanban, experiencia de usuario y validaciones cliente.
-  - Álvaro Obregón: Lógica de negocio de metas, bandeja de evidencias, modelos entidad-relación y auditoría.
+### Contenido de la Diapositiva:
+- **Entorno Productivo en AWS EC2 (Cumplimiento de Condición Excluyente):**
+  - Servidor: Ubuntu Server 22.04 LTS en AWS (Región `us-east-1`).
+  - IP Elástica Pública: [http://3.213.246.194:8000/](http://3.213.246.194:8000/)
+- **Pila Tecnológica de Producción:**
+  - **Nginx:** Servidor web y reverse proxy; sirve archivos estáticos y media con compresión Gzip.
+  - **Gunicorn:** Servidor de aplicaciones WSGI administrado como demonio `systemd` (`sgr.service`) con workers asíncronos.
+  - **MySQL Server 8.0:** Base de datos relacional local asegurada con socket privado.
+  - **Seguridad Cloud:** Variables de entorno aisladas (`.env` con `python-decouple`, `DEBUG=False`), Security Groups de AWS restringidos.
 
-> **Guión de Exposición (Emanuel):**
-> *"El trabajo colaborativo se gestionó mediante Scrum y control de versiones en GitHub. Aplicamos una disciplina rigurosa de ramas de características y commits semánticos en español.
-> Cada módulo fue desarrollado de manera equilibrada: Benjamín lideró la experiencia de usuario y el frontend del Kanban; Álvaro se concentró en la lógica matemática de metas, normalización de la base de datos y la bandeja de evidencias; y yo coordiné la arquitectura de backend, la seguridad y el despliegue productivo en AWS.
-> Esta sinergia nos permitió llegar al día de la entrega con el 100% de los requisitos aprobados."*
+```
++─────────────────────────────────────────────────────────────────────────────+
+|                          ARQUITECTURA CLOUD EN AWS                          |
+|                                                                             |
+|  [ Usuarios / Celulares ] ──HTTP──> [ AWS Security Group: Puertos 22/8000 ] |
+|                                                    │                        |
+|                                                    ▼                        |
+|                                [ Nginx Reverse Proxy (Port 8000) ]           |
+|                                      │                  │                   |
+|                        Archivos Estáticos / Media     Socket UNIX           |
+|                                      ▼                  ▼                   |
+|                                [ /var/www/static ]   [ Gunicorn WSGI ]      |
+|                                                         │                   |
+|                                                         ▼                   |
+|                                                  [ Django SGR Core ]        |
+|                                                         │                   |
+|                                                         ▼                   |
+|                                                  [ MySQL 8.0 Server ]       |
++─────────────────────────────────────────────────────────────────────────────+
+```
 
 ---
 
-## DIAPOSITIVA 7 | BLOQUE 7: PROTOCOLO DE PRUEBAS, RESULTADOS Y DASHBOARD ANALÍTICO
-**Tiempo:** Minuto 11:30 a 13:30 | **Expositor:** Todo el Equipo (Emanuel, Benjamín y Álvaro)
+## DIAPOSITIVA 12 | TRABAJO COLABORATIVO Y METODOLOGÍA ÁGIL
+**Categoría:** Metodología y Equipo | **Tiempo:** 11:00 - 11:45 | **Expositor:** Emanuel Román / Equipo
 
-### Contenido Visual de la Diapositiva
-- **Resultados de la Suite Automatizada (`test_suite.py`):**
-  - 100% de casos de prueba aprobados (Funcionales, Seguridad, Casos de Borde e Integridad).
-  - Cero fallos en la versión final desplegada.
+### Contenido de la Diapositiva:
+- **Marco Ágil Scrum:** Sprints de 1 semana, planificación de entregas y ceremonias diarias.
+- **Estrategia GitFlow en GitHub:** Repositorio oficial [https://github.com/iScreamyy6/Backend](https://github.com/iScreamyy6/Backend) con rama `main` protegida y ramas `feature/*`.
+- **Distribución Equitativa del Trabajo (Trazabilidad Individual):**
+  - **Emanuel Román Serón:** Arquitectura backend, modelos MySQL, seguridad RBAC, API REST, despliegue AWS y testing automatizado.
+  - **Benjamín Antipa:** Maquetación responsiva Bootstrap 5, diseño UX/UI, Tablero Kanban, cascadas AJAX y validaciones de cliente.
+  - **Álvaro Obregón:** Lógica matemática de metas, bandeja de evidencias, modelos de datos, integridad referencial y auditoría de calidad.
+
+**Elemento Visual:** Historial de ramas GitFlow y métricas de commits semánticos en español.
+
+---
+
+## DIAPOSITIVA 13 | PROTOCOLO DE PRUEBAS AUTOMATIZADAS Y DISCREPANCIAS
+**Categoría:** Calidad de Software | **Tiempo:** 11:45 - 12:45 | **Expositor:** Todo el Equipo
+
+### Contenido de la Diapositiva:
+- **Certificación de la Suite Automatizada (`test_suite.py`):**
+  - 12 pruebas críticas ejecutadas: Login, Mantenedores, CRUD Vecinos/Territorios, Cascada AJAX, Folios ATC, Bloqueo de Ponderación >100%, Tokens criptográficos de un solo uso, Dictamen de Evidencias y Aislamiento Territorial.
+  - **Resultado:** 100% de casos aprobados (0 fallos en la versión final desplegada).
 - **Discrepancias Reales Documentadas y Resueltas:**
-  - Corrección del error de importación de `Funcionario` en `context_processors.py` (L95).
-  - Sincronización transaccional bidireccional entre el Tablero Kanban y las Gestiones.
-- **Visualización del Dashboard y KPIs en Diapositiva:**
-  - Semáforo Comunal consolidado (cálculo en tiempo real de las 6 delegaciones).
-  - Métrica de volumen de atenciones ciudadanas y estado del Tubo de Trabajo.
-  - Avance ponderado individual y colectivo de metas institucionales.
-- **Preparación de Demostración Posterior:**
-  - Instancia AWS EC2 activa y configurada: [http://3.213.246.194:8000/](http://3.213.246.194:8000/).
-  - La demostración funcional interactiva en vivo sobre la plataforma productiva se presentará a la profesora encargada inmediatamente al finalizar la exposición, en la sesión práctica asignada.
+  - **Discrepancia 1:** `NameError: name 'Funcionario' is not defined` en `context_processors.py` (Línea 95) en el bloque de contingencia. *Solución:* Se importó `Funcionario` en la cabecera del archivo. Repetición: Aprobada al 100%.
+  - **Discrepancia 2:** Desincronización de estados entre el Kanban (`CompromisoTubo`) y las Gestiones. *Solución:* Se implementó actualización transaccional bidireccional inmediata.
 
-> **Guión de Exposición (Todo el Equipo):**
-> **Emanuel:** *"Pasando a la validación de la solución, sometimos el sistema a un protocolo riguroso mediante nuestra suite automatizada test_suite.py, con un 100% de casos aprobados. Documentamos y corregimos fallos reales durante el desarrollo, como la importación en el procesador de contexto y la sincronización transaccional del Kanban."*
-> **Benjamín:** *"En esta diapositiva pueden observar el Dashboard Analítico implementado: centraliza los KPIs comunales en tiempo real, permitiendo a las autoridades monitorear la carga de atenciones y el avance del Tubo de Trabajo por delegación."*
-> **Álvaro:** *"El Semáforo Comunal que aprecian clasifica el estado de avance según la fórmula matemática oficial. La plataforma se encuentra totalmente desplegada y lista en AWS, y tal como está previsto en la pauta, realizaremos la demostración funcional en vivo directamente con usted, profesora Mariavictoria, en la sesión posterior a esta presentación."*
+**Evidencia de Salida de Pruebas:**
+```text
+[OK] Ciclo Completo de Asignación de Metas verificado y 100% Funcional
+[OK] Validación 1 Aprobada: Bloqueo exitoso de sumatoria de ponderaciones superior al 100%
+[OK] Semáforo Comunal y Valor por Gestión verificado (+0.5% ponderado/gestión)
+[OK] Token criptográfico generado, validado e invalidado tras primer uso
+[OK] Bandeja de Evidencias OK: Dictamen cuantitativo incrementa meta (0 -> 1)
+[EXITO COMPLETO EVALUACIÓN #3] 100% FUNCIONAL — BASE DE DATOS LIMPIA
+```
 
 ---
 
-## DIAPOSITIVA 8 | BLOQUE 8: CONCLUSIONES, MEJORA CONTINUA Y CIERRE
-**Tiempo:** Minuto 13:30 a 15:00 | **Expositor:** Álvaro Obregón / Equipo
+## DIAPOSITIVA 14 | CUADRO DE MANDO EJECUTIVO Y SEMÁFORO COMUNAL
+**Categoría:** Business Intelligence | **Tiempo:** 12:45 - 13:45 | **Expositor:** Álvaro Obregón
 
-### Contenido Visual de la Diapositiva
-- **Cumplimiento de Objetivos:** 100% de requerimientos funcionales, no funcionales y de seguridad satisfechos.
-- **Aporte al Municipio:** Transformación digital real de las delegaciones de La Serena, reemplazando la opacidad de los cuadernos por trazabilidad y auditoría pública.
-- **Hoja de Ruta y Mejora Continua:**
-  - P1: Integración de caché en memoria con Redis para optimizar el Semáforo Comunal.
-  - P2: Notificaciones automáticas por WhatsApp a los vecinos.
-  - P3: App móvil PWA con capacidades offline para zonas rurales cordilleranas.
-- **Cierre:** Agradecimientos y apertura formal a la ronda de preguntas individuales.
+### Contenido de la Diapositiva:
+- **Visualización en Tiempo Real para Autoridades:**
+  - Cuadro de mando que consolida el desempeño territorial de las 6 delegaciones municipales.
+- **Componentes del Dashboard:**
+  - **Semáforo Comunal:** Indicador visual inmediato (Verde, Amarillo, Rojo) con porcentaje ponderado.
+  - **Volumen de Atenciones:** Gráfico interactivo por tipo de requerimiento y sector barrial.
+  - **Monitoreo del Tubo de Trabajo:** Tareas activas, completadas y alertas de compromisos atrasados.
+- **Preparación de Demostración:** El sistema se encuentra 100% operativo en AWS ([http://3.213.246.194:8000/](http://3.213.246.194:8000/)), listo para la sesión de demostración práctica interactiva con la docente posterior a esta exposición.
 
-> **Guión de Cierre (Álvaro):**
-> *"En conclusión, el Sistema de Gestión de Resultados demuestra cómo la ingeniería de software aplicada resuelve problemas reales de la gestión pública. Entregamos un producto terminado, probado exhaustivamente, seguro y funcionando en la nube de AWS.
-> Agradecemos su atención y quedamos a su entera disposición para responder a sus preguntas sobre cualquier módulo del sistema. Muchas gracias."*
+**Elemento Visual:** Captura real: `Semáforo.png` (Semáforo comunal y cuadro de mando consolidado).
 
 ---
 
-## BANCO DE PREGUNTAS INDIVIDUALES PREVISTAS (CRITERIO 3.1.6.14)
+## DIAPOSITIVA 15 | CONCLUSIONES, MEJORA CONTINUA Y RONDA DE PREGUNTAS
+**Categoría:** Cierre y Defensa | **Tiempo:** 13:45 - 15:00 | **Expositor:** Todo el Equipo
 
-### Para Emanuel Román (Arquitectura, Seguridad y Despliegue):
-- **Pregunta Docente:** *¿Por qué utilizaron tokens criptográficos para la recuperación de contraseña en lugar de enviar la clave por correo?*
-  - **Respuesta Emanuel:** *"Porque enviar contraseñas en texto claro viola la norma ISO 27001 y la Ley 19.628. La clase `PasswordResetTokenGenerator` genera un token firmado con un hash de la contraseña actual, el ID del usuario y la marca temporal. De este modo, el token solo puede usarse una vez, expira a las 24 horas y, si el usuario cambia su clave por otra vía, el token se invalida automáticamente."*
-- **Pregunta Docente:** *¿Cómo opera Gunicorn y Nginx en la instancia AWS?*
-  - **Respuesta Emanuel:** *"Nginx actúa como proxy inverso en el puerto 80/8000, sirviendo directamente el contenido estático y media sin consumir recursos de Python. Cuando llega una petición dinámica, Nginx la transfiere mediante un socket UNIX local a Gunicorn, que administra un pool de workers WSGI asíncronos para ejecutar Django de forma concurrente y segura."*
+### Contenido de la Diapositiva:
+- **Logros Alcanzados:**
+  - 100% de cumplimiento de las bases técnicas, requerimientos de negocio y rúbrica de Proyecto Integrado.
+  - Modernización efectiva de la Ilustre Municipalidad de La Serena: eliminación del papel y cuadernos, trazabilidad absoluta y rendición de cuentas transparente.
+- **Hoja de Ruta (Mejora Continua Priorizada):**
+  - **P1 (Alta):** Implementación de caché Redis para optimizar el cálculo del Semáforo Comunal.
+  - **P2 (Media):** Notificaciones push y WhatsApp a vecinos sobre el estado de sus requerimientos.
+  - **P3 (Media):** Firma electrónica avanzada en resoluciones del Gestor Social.
+  - **P4 (Baja):** Aplicación móvil PWA con capacidades offline para funcionarios en sectores cordilleranos.
+- **Agradecimientos:** Apertura a la ronda de preguntas individuales y posterior demostración en vivo.
 
-### Para Benjamín Antipa (Frontend, UX y Validaciones):
-- **Pregunta Docente:** *¿Cómo implementaron la carga de subatenciones en cascada sin recargar la página?*
-  - **Respuesta Benjamín:** *"Utilizamos JavaScript nativo con la API `fetch` escuchando el evento `change` del selector de tipo de atención. Este dispara una llamada asíncrona al endpoint `/api/subatenciones-cascade/?tipo_id=X`, recibe un arreglo JSON con las subatenciones filtradas por delegación y vacía y repuebla dinámicamente el segundo menú desplegable en menos de 50 milisegundos."*
-- **Pregunta Docente:** *¿Cómo garantizan que un funcionario en terreno pueda usar el sistema desde su celular?*
-  - **Respuesta Benjamín:** *"Mediante el sistema de grillas flexbox de Bootstrap 5 con breakpoints móviles `< 768px`. La barra de navegación se colapsa en un menú offcanvas accesible con el pulgar, las tablas complejas ofrecen desplazamiento lateral protegido y los formularios disponen de inputs táctiles nativos (numéricos para RUT y teléfonos), facilitando la captura bajo luz solar en terreno."*
-
-### Para Álvaro Obregón (Base de Datos, Reglas de Negocio y Metas):
-- **Pregunta Docente:** *¿Cómo garantizan que la sumatoria de ponderaciones de un funcionario no supere el 100%?*
-  - **Respuesta Álvaro:** *"La validación opera en dos capas. En el formulario Django sobrescribimos el método `clean()`, calculando mediante el ORM la sumatoria de las metas activas del funcionario más la nueva ponderación ingresada. Si la suma supera 100%, lanzamos un `ValidationError`. Y a nivel de modelo, implementamos una restricción de comprobación para garantizar consistencia incluso si la inserción se intentara por shell o API."*
-- **Pregunta Docente:** *¿Cuál es la diferencia entre una evidencia cuantitativa y una cualitativa en el avance de metas?*
-  - **Respuesta Álvaro:** *"La evidencia cuantitativa representa una unidad de producto medible (por ejemplo, 1 operativo de limpieza realizado). Al ser aprobada por el supervisor, suma +1 al numerador de la meta cuantitativa. La evidencia cualitativa (por ejemplo, un acta de reunión vecinal) respalda el cumplimiento de estándares de calidad o cumplimiento normativo, pero no altera el divisor de cálculo para no falsear el avance porcentual del semáforo."*
+```
++---------------------------------------------------------------------------------------------------------+
+|                  ¡MUCHAS GRACIAS POR SU ATENCIÓN!                                                       |
+|                                                                                                         |
+|       SISTEMA DE GESTIÓN DE RESULTADOS (SGR) — MUNICIPALIDAD DE LA SERENA                               |
+|       Emanuel Román Serón  |  Benjamín Antipa  |  Álvaro Obregón                                        |
+|                                                                                                         |
+|       Quedamos a su entera disposición para la ronda de preguntas y la demostración práctica en AWS    |
++---------------------------------------------------------------------------------------------------------+
+```
