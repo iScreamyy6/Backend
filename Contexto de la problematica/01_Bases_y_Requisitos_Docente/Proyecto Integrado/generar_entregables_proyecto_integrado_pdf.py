@@ -115,10 +115,10 @@ def generar_pdf_informe():
     data_portada = [
         [Paragraph("<b>Asignatura:</b>", st['table_cell_bold']), Paragraph("Proyecto Integrado", st['table_cell'])],
         [Paragraph("<b>Unidad de Aprendizaje:</b>", st['table_cell_bold']), Paragraph("Unidad 3: Informe final y presentación del SGR", st['table_cell'])],
-        [Paragraph("<b>Evaluación:</b>", st['table_cell_bold']), Paragraph("Evaluación 3 Unidad 3 (Ponderación Rúbrica: 100 puntos)", st['table_cell'])],
+        [Paragraph("<b>Evaluación:</b>", st['table_cell_bold']), Paragraph("Evaluación 3 Unidad 3", st['table_cell'])],
         [Paragraph("<b>Docente Evaluadora:</b>", st['table_cell_bold']), Paragraph("Mariavictoria Freites Ayala", st['table_cell'])],
-        [Paragraph("<b>Integrantes del Equipo:</b>", st['table_cell_bold']), Paragraph("<b>Emanuel Román Serón</b> (Scrum Master / Backend & Cloud)<br/><b>Benjamín Antipa</b> (Development Team / Frontend & Logic)<br/><b>Álvaro Obregón</b> (Development Team / Data, Quality & Sec)", st['table_cell'])],
-        [Paragraph("<b>Entorno en Producción AWS:</b>", st['table_cell_bold']), Paragraph("AWS EC2 Ubuntu Server: http://3.213.246.194:8000/", st['table_cell'])],
+        [Paragraph("<b>Integrantes del Equipo:</b>", st['table_cell_bold']), Paragraph("Emanuel Román Serón<br/>Benjamín Antipa<br/>Álvaro Obregón", st['table_cell'])],
+        [Paragraph("<b>Entorno en Producción AWS:</b>", st['table_cell_bold']), Paragraph("AWS EC2 Ubuntu Server: http://3.213.246.194/", st['table_cell'])],
         [Paragraph("<b>Repositorio Oficial:</b>", st['table_cell_bold']), Paragraph("https://github.com/iScreamyy6/Backend (Rama main)", st['table_cell'])],
         [Paragraph("<b>Fecha y Hora de Entrega:</b>", st['table_cell_bold']), Paragraph("30 de noviembre de 2026, 11:25 horas", st['table_cell'])],
     ]

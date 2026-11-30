@@ -20,11 +20,11 @@
 |  Evaluación: Evaluación 3 Unidad 3 — Proyecto Integrado                                                  |
 |  Docente Evaluadora: Mariavictoria Freites Ayala                                                        |
 |  Integrantes del Equipo:                                                                                |
-|    • Emanuel Román Serón   — Scrum Master / Backend & Cloud Architecture                                |
-|    • Benjamín Antipa       — Development Team / Frontend & UX Logic                                     |
-|    • Álvaro Obregón        — Development Team / Data, Quality & Security                                |
+|    • Emanuel Román Serón                                                                                |
+|    • Benjamín Antipa                                                                                    |
+|    • Álvaro Obregón                                                                                     |
 |                                                                                                         |
-|  Entorno Productivo AWS: http://3.213.246.194:8000/                                                      |
+|  Entorno Productivo AWS: http://3.213.246.194/                                                           |
 |  Repositorio Oficial:    https://github.com/iScreamyy6/Backend                                          |
 |  Fecha de Defensa:       30 de noviembre de 2026                                                        |
 +---------------------------------------------------------------------------------------------------------+

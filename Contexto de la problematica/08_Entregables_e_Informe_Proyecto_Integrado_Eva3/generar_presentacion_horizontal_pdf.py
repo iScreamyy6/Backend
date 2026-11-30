@@ -165,8 +165,8 @@ def build_landscape_presentation(output_pdf_path=None):
     story.append(Paragraph("Ilustre Municipalidad de La Serena — Evaluación 3 Unidad 3: Proyecto Integrado", st['cover_desc']))
 
     data_portada = [
-        [Paragraph("<b>Docente Evaluadora:</b>", st['table_cell_bold']), Paragraph("Mariavictoria Freites Ayala", st['table_cell']), Paragraph("<b>Entorno Productivo AWS:</b>", st['table_cell_bold']), Paragraph("http://3.213.246.194:8000/", st['table_cell'])],
-        [Paragraph("<b>Integrantes del Equipo:</b>", st['table_cell_bold']), Paragraph("<b>Emanuel Román Serón</b> (Scrum Master / Backend & Cloud Architecture)<br/><b>Benjamín Antipa</b> (Development Team / Frontend & UX Logic)<br/><b>Álvaro Obregón</b> (Development Team / Data, Quality & Security)", st['table_cell']), Paragraph("<b>Repositorio Oficial:</b><br/><b>Fecha de Entrega:</b>", st['table_cell_bold']), Paragraph("https://github.com/iScreamyy6/Backend<br/>30 de noviembre de 2026", st['table_cell'])],
+        [Paragraph("<b>Docente Evaluadora:</b>", st['table_cell_bold']), Paragraph("Mariavictoria Freites Ayala", st['table_cell']), Paragraph("<b>Entorno Productivo AWS:</b>", st['table_cell_bold']), Paragraph("http://3.213.246.194/", st['table_cell'])],
+        [Paragraph("<b>Integrantes del Equipo:</b>", st['table_cell_bold']), Paragraph("Emanuel Román Serón<br/>Benjamín Antipa<br/>Álvaro Obregón", st['table_cell']), Paragraph("<b>Repositorio Oficial:</b><br/><b>Fecha de Entrega:</b>", st['table_cell_bold']), Paragraph("https://github.com/iScreamyy6/Backend<br/>30 de noviembre de 2026", st['table_cell'])],
     ]
     t_portada = Table(data_portada, colWidths=[4.2*cm, 8.8*cm, 4.0*cm, 8.3*cm])
     t_portada.setStyle(TableStyle([

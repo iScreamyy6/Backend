@@ -12,9 +12,9 @@
 | **Carrera** | Ingeniería en Informática / Analista Programador |
 | **Asignatura** | Proyecto Integrado |
 | **Unidad de Aprendizaje** | Unidad 3: Informe final y presentación del Sistema de Gestión de Resultados |
-| **Evaluación** | Evaluación 3 Unidad 3 (Puntaje de la Rúbrica: 100 puntos) |
+| **Evaluación** | Evaluación 3 Unidad 3 |
 | **Docente Guía** | Mariavictoria Freites Ayala |
-| **Integrantes del Equipo** | **Emanuel Román Serón** (Scrum Master, Backend & Cloud Architecture)<br/>**Benjamín Antipa** (Development Team, Frontend & Business Logic)<br/>**Álvaro Obregón** (Development Team, Data, Quality & Security) |
+| **Integrantes del Equipo** | Emanuel Román Serón<br/>Benjamín Antipa<br/>Álvaro Obregón |
 | **Entorno Productivo en AWS** | Instancia AWS EC2 Ubuntu Server: [http://3.213.246.194:8000/](http://3.213.246.194:8000/) |
 | **Repositorio Oficial de Código** | GitHub: [https://github.com/iScreamyy6/Backend](https://github.com/iScreamyy6/Backend) |
 | **Fecha y Hora de Entrega** | 30 de noviembre de 2026, 11:25 horas |
@@ -241,14 +241,14 @@ Toda la configuración sensible se encuentra desacoplada del código fuente medi
 
 ## 6. TRABAJO COLABORATIVO
 
-### 6.1 Estructura y Roles del Equipo
-El desarrollo del proyecto se ejecutó bajo el marco de trabajo ágil **Scrum**, distribuyendo los roles y responsabilidades de la siguiente manera:
+### 6.1 Estructura del Equipo
+El desarrollo del proyecto se ejecutó de manera colaborativa, distribuyendo las responsabilidades técnicas entre los integrantes del equipo:
 
-| Integrante | Rol en el Equipo | Responsabilidades Principales |
-| :--- | :--- | :--- |
-| **Emanuel Román Serón** | Scrum Master & Backend Architect | Arquitectura del sistema, diseño y optimización del modelo relacional en MySQL, despliegue y hardening en AWS EC2, implementación de la suite de pruebas automatizadas y API RESTful. |
-| **Benjamín Antipa** | Development Team (Frontend & Logic) | Maquetación responsiva con Bootstrap 5, diseño de la experiencia de usuario (UX/UI), implementación del Tablero Kanban, formularios dinámicos y validaciones asíncronas en cliente. |
-| **Álvaro Obregón** | Development Team (Data, Quality & Sec) | Módulo de asignación y semáforo de metas, validación de reglas de negocio, bandeja de dictamen de evidencias, auditoría de seguridad y pruebas de control de acceso. |
+| Integrante | Responsabilidades Principales |
+| :--- | :--- |
+| **Emanuel Román Serón** | Arquitectura del sistema, diseño y optimización del modelo relacional en MySQL, despliegue y hardening en AWS EC2, implementación de la suite de pruebas automatizadas y API RESTful. |
+| **Benjamín Antipa** | Maquetación responsiva con Bootstrap 5, diseño de la experiencia de usuario (UX/UI), implementación del Tablero Kanban, formularios dinámicos y validaciones asíncronas en cliente. |
+| **Álvaro Obregón** | Módulo de asignación y semáforo de metas, validación de reglas de negocio, bandeja de dictamen de evidencias, auditoría de seguridad y pruebas de control de acceso. |
 
 ### 6.2 Gestión del Repositorio y Estrategia de Ramificación
 - **Repositorio Central en GitHub:** [https://github.com/iScreamyy6/Backend](https://github.com/iScreamyy6/Backend)
