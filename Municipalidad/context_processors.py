@@ -133,6 +133,7 @@ def delegacion_context(request):
         'usuario_perfil': perfil,
         'rol_usuario': perfil.rol,
         'es_administrador': es_admin,
+        'es_admin': es_admin,
         'es_supervisor': es_super,
         'es_administrativo': es_adminis,
         'perfil_tier_nombre': perfil_tier_nombre,
