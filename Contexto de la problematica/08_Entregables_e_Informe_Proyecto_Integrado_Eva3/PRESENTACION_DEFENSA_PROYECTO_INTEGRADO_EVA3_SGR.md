@@ -253,7 +253,7 @@
 
 ### Contenido de la Diapositiva:
 - **Despliegue Productivo en AWS EC2 (Operativo al 100%):**
-  - Ubuntu Server 22.04 LTS en IP `3.213.246.194:8000`.
+  - Ubuntu Server 22.04 LTS en IP `http://3.213.246.194/` (Puerto estándar HTTP 80).
   - Pila: Nginx (Reverse Proxy) + Gunicorn (WSGI Daemon) + MySQL 8.0.
 - **Certificación de Pruebas Automatizadas (`test_suite.py`):**
   - 12 casos de prueba críticos (autenticación, validación ponderación >100%, tokens criptográficos, dictamen y aislamiento territorial): **100% APROBADOS (0 Fallos)**.
