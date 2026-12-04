@@ -268,16 +268,21 @@ def build_pdf(filename=None):
     ))
 
     sec_data = [
-        [Paragraph("<b>Entidad</b>", body_style), Paragraph("<b>Perfil Administrador</b>", body_style), Paragraph("<b>Perfil Operador / Estándar</b>", body_style)],
+        [Paragraph("<b>Entidad</b>", body_style), Paragraph("<b>Perfil Administrador</b>", body_style), Paragraph("<b>Perfil Usuario / Mínimos Privilegios</b>", body_style)],
+        [
+            Paragraph("<b>Delegaciones</b>", body_style),
+            Paragraph("Acceso total:<br/>• Dirección, responsable y fecha de creación.", body_style),
+            Paragraph("Solo campos públicos:<br/>• Oculta <code>direccion</code>, <code>responsable</code> y <code>fecha_creacion</code>.", body_style)
+        ],
         [
             Paragraph("<b>Vecinos / Padrón</b>", body_style),
-            Paragraph("Acceso total a datos reales:<br/>• RUT: <code>15.987.654-3</code><br/>• Teléfono: <code>+56912345678</code><br/>• Correo: <code>carlos.vecino@gmail.com</code>", body_style),
-            Paragraph("Datos sensibles enmascarados dinámicamente:<br/>• RUT: <code>15.***.***-3</code><br/>• Teléfono: <code>+56 9 ****-****</code><br/>• Correo: <code>c****@gmail.com</code>", body_style)
+            Paragraph("Acceso total a datos reales:<br/>• RUT: <code>15.987.654-3</code><br/>• Teléfono: <code>+56912345678</code><br/>• Correo y dirección domiciliaria.", body_style),
+            Paragraph("Datos sensibles omitidos del JSON:<br/>• Oculta <code>rut</code>, <code>telefono</code>, <code>correo</code> y <code>direccion</code> de casa.", body_style)
         ],
         [
             Paragraph("<b>Gestiones Centrales</b>", body_style),
-            Paragraph("Exposición completa de auditoría:<br/>• Datos de contacto directos del solicitante.<br/>• Observaciones privadas de revisión de evidencia.<br/>• Identificación de usuario creador y revisor interno.", body_style),
-            Paragraph("Protección de privacidad y auditoría interna:<br/>• Contacto y RUT del vecino enmascarados.<br/>• Campo <code>observacion_revision</code> excluido.<br/>• Datos de auditoría interna restringidos.", body_style)
+            Paragraph("Exposición completa de auditoría:<br/>• Datos de contacto y domicilio del solicitante.<br/>• Observaciones privadas de revisión de evidencia.<br/>• Usuario creador y revisor interno.", body_style),
+            Paragraph("Protección total de privacidad:<br/>• Oculta <code>rut_solicitante</code>, <code>telefono</code>, <code>correo</code>, <code>direccion</code> y <code>contacto</code>.<br/>• Excluye <code>observacion_revision</code> y auditoría interna.", body_style)
         ],
     ]
     t_sec = Table(sec_data, colWidths=[3.5 * cm, 6 * cm, 6.5 * cm])

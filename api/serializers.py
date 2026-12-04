@@ -4,32 +4,6 @@ from organizacion.models import Delegacion
 from actividades.models import Vecino, Actividad
 
 
-def mask_rut(rut_str):
-    if not rut_str:
-        return 'Sin RUT'
-    clean = str(rut_str).strip()
-    if len(clean) >= 4:
-        return clean[:3] + '.***.***-' + clean[-1]
-    return '***-X'
-
-
-def mask_phone(phone_str):
-    if not phone_str:
-        return 'No registrado'
-    return '+56 9 ****-****'
-
-
-def mask_email(email_str):
-    if not email_str:
-        return 'No registrado'
-    parts = email_str.split('@')
-    if len(parts) == 2:
-        user_part, domain = parts
-        masked_user = user_part[0] + '****' if len(user_part) > 1 else '****'
-        return f"{masked_user}@{domain}"
-    return 'c*****@***.***'
-
-
 def validar_formato_rut(valor):
     """Valida que el RUT tenga estructura chilena valida (7-8 digitos + guion + DV)."""
     if not valor or not str(valor).strip():
@@ -45,26 +19,37 @@ def validar_formato_rut(valor):
     return texto
 
 
-def _restaurar_enmascarados_en_edicion(instance, data, campos_sensibles):
+def _preservar_sensibles_en_edicion(instance, data, campos_sensibles):
     """
-    Evita que una peticion PUT/PATCH enviada con valores previamente enmascarados
-    sobrescriba o corrompa datos reales en base de datos.
+    Si un usuario con minimos privilegios realiza PUT/PATCH sin incluir campos sensibles
+    (porque no los visualiza en GET) o enviando placeholders, preserva los valores reales
+    almacenados en la instancia existente.
     """
     if instance is None or not isinstance(data, dict):
         return data
     copia = data.copy()
     for campo in campos_sensibles:
-        if campo in copia:
-            val = copia.get(campo)
-            if isinstance(val, str) and ('*' in val or '[PROTEGIDO' in val):
-                copia[campo] = getattr(instance, campo)
+        val = copia.get(campo, None)
+        if campo not in copia or (isinstance(val, str) and ('*' in val or '[PROTEGIDO' in val)):
+            copia[campo] = getattr(instance, campo)
     return copia
 
 
+def _ocultar_campos_salida(data, campos_sensibles):
+    """Elimina completamente los campos sensibles del diccionario JSON retornado."""
+    for campo in campos_sensibles:
+        data.pop(campo, None)
+    return data
+
+
 # ==============================================================================
-# MANTENEDOR 1: DELEGACIONES MUNICIPALES
+# MANTENEDOR 1: DELEGACIONES MUNICIPALES (SERIALIZADORES DIFERENCIADOS)
 # ==============================================================================
-class DelegacionSerializer(serializers.ModelSerializer):
+class DelegacionAdminSerializer(serializers.ModelSerializer):
+    """
+    Perfil Administrador: Acceso completo a todos los campos de la delegacion,
+    incluyendo direccion fisica, responsable directo y fecha de creacion.
+    """
     class Meta:
         model = Delegacion
         fields = [
@@ -95,13 +80,36 @@ class DelegacionSerializer(serializers.ModelSerializer):
         return value.strip()
 
 
+class DelegacionPublicSerializer(serializers.ModelSerializer):
+    """
+    Perfil Usuario / Minimos Privilegios: Expone unicamente informacion publica
+    y operacional de la delegacion, ocultando direccion, responsable y metadata interna.
+    """
+    class Meta:
+        model = Delegacion
+        fields = [
+            'id_delegacion',
+            'codigo',
+            'nombre',
+            'comuna',
+            'ambito',
+            'foco_estrategico',
+            'estado',
+        ]
+        read_only_fields = fields
+
+
+# Alias para compatibilidad retroactiva
+DelegacionSerializer = DelegacionAdminSerializer
+
+
 # ==============================================================================
 # MANTENEDOR 2: VECINOS Y PADRON CIUDADANO (SERIALIZADORES DIFERENCIADOS)
 # ==============================================================================
 class VecinoAdminSerializer(serializers.ModelSerializer):
     """
     Perfil Administrador: Acceso total e irrestricto a los datos personales,
-    contacto, correo y direccion real de los vecinos.
+    RUT, telefono, correo y direccion domiciliaria real de los vecinos.
     """
     class Meta:
         model = Vecino
@@ -136,10 +144,12 @@ class VecinoAdminSerializer(serializers.ModelSerializer):
 
 class VecinoPublicSerializer(serializers.ModelSerializer):
     """
-    Perfil Operador / Estandar: Permite registrar y actualizar vecinos, pero en
-    todas las respuestas JSON enmascara campos sensibles de identidad y contacto
-    (RUT, Telefono, Correo) en conformidad a la Ley 19.628 de Proteccion de Datos.
+    Perfil Usuario / Minimos Privilegios: Permite registrar o actualizar datos
+    operacionales, pero oculta por completo en la respuesta JSON los campos sensibles:
+    RUT, telefono, correo y direccion de casa (Ley 19.628).
     """
+    CAMPOS_SENSIBLES = ('rut', 'telefono', 'correo', 'direccion')
+
     class Meta:
         model = Vecino
         fields = [
@@ -154,14 +164,15 @@ class VecinoPublicSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ['id_vecino', 'fecha_registro']
         extra_kwargs = {
-            'rut': {'help_text': 'RUT chileno del vecino (visible enmascarado para operadores).'},
+            'rut': {'help_text': 'RUT chileno del vecino (oculto en respuestas para operadores).'},
             'nombre': {'help_text': 'Nombre completo del vecino o dirigente.'},
-            'telefono': {'help_text': 'Teléfono de contacto (protegido en salidas).'},
-            'correo': {'help_text': 'Correo electrónico (protegido en salidas).'},
+            'telefono': {'help_text': 'Teléfono personal (oculto en respuestas para operadores).'},
+            'correo': {'help_text': 'Correo personal (oculto en respuestas para operadores).'},
+            'direccion': {'help_text': 'Dirección domiciliaria (oculta en respuestas para operadores).'},
         }
 
     def to_internal_value(self, data):
-        data = _restaurar_enmascarados_en_edicion(self.instance, data, ('rut', 'telefono', 'correo'))
+        data = _preservar_sensibles_en_edicion(self.instance, data, self.CAMPOS_SENSIBLES)
         return super().to_internal_value(data)
 
     def validate_rut(self, value):
@@ -174,10 +185,7 @@ class VecinoPublicSerializer(serializers.ModelSerializer):
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
-        data['rut'] = mask_rut(instance.rut)
-        data['telefono'] = mask_phone(instance.telefono)
-        data['correo'] = mask_email(instance.correo)
-        return data
+        return _ocultar_campos_salida(data, self.CAMPOS_SENSIBLES)
 
 
 # ==============================================================================
@@ -185,7 +193,7 @@ class VecinoPublicSerializer(serializers.ModelSerializer):
 # ==============================================================================
 class ActividadAdminSerializer(serializers.ModelSerializer):
     """
-    Perfil Administrador: Auditoria completa, datos de contacto sin censura,
+    Perfil Administrador: Auditoria completa, datos de contacto y domicilio sin censura,
     revisor interno, notas de observacion de evidencia y enlaces a Tubo de Trabajo.
     """
     delegacion_nombre = serializers.ReadOnlyField(source='id_delegacion.nombre')
@@ -246,10 +254,12 @@ class ActividadAdminSerializer(serializers.ModelSerializer):
 
 class ActividadUserSerializer(serializers.ModelSerializer):
     """
-    Perfil Operador / Estandar: Permite registrar y actualizar gestiones operacionales,
-    pero protege datos personales del vecino solicitante en las respuestas JSON y excluye
-    campos confidenciales de auditoria interna.
+    Perfil Usuario / Minimos Privilegios: Expone unicamente campos operacionales
+    de la gestion municipal. Oculta por completo datos sensibles del solicitante
+    (RUT, telefono, correo, direccion de casa, contacto) y campos de auditoria interna.
     """
+    CAMPOS_SENSIBLES = ('rut_solicitante', 'telefono', 'correo', 'direccion', 'contacto')
+
     delegacion_nombre = serializers.ReadOnlyField(source='id_delegacion.nombre')
     funcionario_nombre = serializers.ReadOnlyField(source='id_funcionario.nombre')
     tipo_nombre = serializers.ReadOnlyField(source='id_tipo.nombre')
@@ -286,9 +296,7 @@ class ActividadUserSerializer(serializers.ModelSerializer):
         read_only_fields = ['id_actividad', 'codigo', 'estado_evidencia']
 
     def to_internal_value(self, data):
-        data = _restaurar_enmascarados_en_edicion(
-            self.instance, data, ('rut_solicitante', 'telefono', 'correo', 'contacto')
-        )
+        data = _preservar_sensibles_en_edicion(self.instance, data, self.CAMPOS_SENSIBLES)
         return super().to_internal_value(data)
 
     def validate_rut_solicitante(self, value):
@@ -298,8 +306,4 @@ class ActividadUserSerializer(serializers.ModelSerializer):
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
-        data['rut_solicitante'] = mask_rut(instance.rut_solicitante)
-        data['telefono'] = mask_phone(instance.telefono)
-        data['correo'] = mask_email(instance.correo)
-        data['contacto'] = '[PROTEGIDO - LEY 19.628]' if instance.contacto else 'Sin contacto'
-        return data
+        return _ocultar_campos_salida(data, self.CAMPOS_SENSIBLES)

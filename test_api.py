@@ -142,10 +142,18 @@ class SgrApiRestTestCase(TestCase):
         auth_admin = {'HTTP_AUTHORIZATION': f'Bearer {admin_token}'}
         auth_oper = {'HTTP_AUTHORIZATION': f'Bearer {oper_token}'}
 
-        # GET: ambos pueden listar
+        # GET: ambos pueden listar, pero Operador no ve campos sensibles/internos (direccion, responsable)
         resp_list = self.client.get('/api/v1/delegaciones/', **auth_oper)
         self.assertEqual(resp_list.status_code, status.HTTP_200_OK)
         self.assertGreaterEqual(len(resp_list.json()), 1)
+        item_oper = resp_list.json()[0]
+        self.assertNotIn('direccion', item_oper)
+        self.assertNotIn('responsable', item_oper)
+
+        resp_list_admin = self.client.get('/api/v1/delegaciones/', **auth_admin)
+        self.assertEqual(resp_list_admin.status_code, status.HTTP_200_OK)
+        self.assertIn('direccion', resp_list_admin.json()[0])
+        self.assertIn('responsable', resp_list_admin.json()[0])
 
         # POST: Operador no puede crear (403 Forbidden)
         payload_nueva = {
@@ -193,16 +201,19 @@ class SgrApiRestTestCase(TestCase):
         self.assertEqual(data_admin['rut'], '15.987.654-3')
         self.assertEqual(data_admin['telefono'], '+56912345678')
         self.assertEqual(data_admin['correo'], 'carlos.vecino@gmail.com')
+        self.assertEqual(data_admin['direccion'], 'Calle Los Aromos 456')
 
-        # Consulta como OPERADOR: datos sensibles enmascarados (Ley 19.628)
+        # Consulta como OPERADOR: datos sensibles ocultos por completo (Ley 19.628)
         resp_oper = self.client.get(f'/api/v1/vecinos/{self.vecino.id_vecino}/', **auth_oper)
         self.assertEqual(resp_oper.status_code, status.HTTP_200_OK)
         data_oper = resp_oper.json()
-        self.assertIn('.***.***-', data_oper['rut'])
-        self.assertEqual(data_oper['telefono'], '+56 9 ****-****')
-        self.assertIn('****@gmail.com', data_oper['correo'])
+        self.assertNotIn('rut', data_oper)
+        self.assertNotIn('telefono', data_oper)
+        self.assertNotIn('correo', data_oper)
+        self.assertNotIn('direccion', data_oper)
+        self.assertEqual(data_oper['nombre'], 'Carlos Vecino Real')
 
-        # Operador puede crear un vecino con datos reales y recibir respuesta enmascarada
+        # Operador puede crear un vecino con datos reales y la respuesta oculta los sensibles
         payload_vecino_op = {
             'rut': '18.765.432-1',
             'nombre': 'Vecino Creado Por Operador',
@@ -216,20 +227,17 @@ class SgrApiRestTestCase(TestCase):
         )
         self.assertEqual(resp_op_post.status_code, status.HTTP_201_CREATED)
         nuevo_id = resp_op_post.json()['id_vecino']
-        self.assertIn('.***.***-', resp_op_post.json()['rut'])
+        self.assertNotIn('rut', resp_op_post.json())
+        self.assertNotIn('direccion', resp_op_post.json())
         vecino_bd = Vecino.objects.get(pk=nuevo_id)
         self.assertEqual(vecino_bd.rut, '18.765.432-1')
         self.assertEqual(vecino_bd.correo, 'vecino.op@gmail.com')
 
-        # PUT enviado por operador con valores enmascarados no corrompe el registro real
+        # PUT enviado por operador sin los campos ocultos no borra los datos reales en BD
         resp_op_put = self.client.put(
             f'/api/v1/vecinos/{nuevo_id}/',
             {
-                'rut': resp_op_post.json()['rut'],
                 'nombre': 'Vecino Operador Actualizado',
-                'telefono': resp_op_post.json()['telefono'],
-                'correo': resp_op_post.json()['correo'],
-                'direccion': 'Av. Balmaceda 555',
                 'territorio': 'Centro',
             },
             content_type='application/json',
@@ -240,6 +248,7 @@ class SgrApiRestTestCase(TestCase):
         self.assertEqual(vecino_bd.nombre, 'Vecino Operador Actualizado')
         self.assertEqual(vecino_bd.rut, '18.765.432-1')
         self.assertEqual(vecino_bd.correo, 'vecino.op@gmail.com')
+        self.assertEqual(vecino_bd.direccion, 'Av. Balmaceda 500')
 
         # Validacion de RUT invalido retorna 400 Bad Request JSON
         resp_rut_inv = self.client.post(
@@ -265,13 +274,16 @@ class SgrApiRestTestCase(TestCase):
         self.assertEqual(data_admin['observacion_revision'], 'Nota confidencial de revision interna')
         self.assertEqual(data_admin['rut_solicitante'], '15.987.654-3')
 
-        # Operador ve datos enmascarados y NO tiene acceso a observacion_revision
+        # Operador NO ve datos sensibles (rut, telefono, correo, direccion, contacto) ni observacion_revision
         resp_ges_oper = self.client.get(f'/api/v1/gestiones/{self.actividad.id_actividad}/', **auth_oper)
         self.assertEqual(resp_ges_oper.status_code, status.HTTP_200_OK)
         data_oper = resp_ges_oper.json()
         self.assertNotIn('observacion_revision', data_oper)
-        self.assertIn('.***.***-', data_oper['rut_solicitante'])
-        self.assertEqual(data_oper['telefono'], '+56 9 ****-****')
+        self.assertNotIn('rut_solicitante', data_oper)
+        self.assertNotIn('telefono', data_oper)
+        self.assertNotIn('correo', data_oper)
+        self.assertNotIn('direccion', data_oper)
+        self.assertNotIn('contacto', data_oper)
 
         # Operador puede crear gestion en su delegacion con datos de solicitante reales
         payload_ges = {
@@ -282,6 +294,7 @@ class SgrApiRestTestCase(TestCase):
             'rut_solicitante': '17.654.321-8',
             'telefono': '+56911223344',
             'correo': 'ana.ciudadana@gmail.com',
+            'direccion': 'Pasaje Privado 123',
             'solicitud': 'Poda preventiva de arbol en avenida',
             'accion': 'Se coordina con Parques y Jardines',
             'responsable': 'Funcionario Test',
@@ -291,9 +304,11 @@ class SgrApiRestTestCase(TestCase):
         resp_post = self.client.post('/api/v1/gestiones/', payload_ges, content_type='application/json', **auth_oper)
         self.assertEqual(resp_post.status_code, status.HTTP_201_CREATED)
         self.assertEqual(resp_post.json()['solicitante'], 'Ana Ciudadana')
-        self.assertIn('.***.***-', resp_post.json()['rut_solicitante'])
+        self.assertNotIn('rut_solicitante', resp_post.json())
+        self.assertNotIn('direccion', resp_post.json())
         ges_creada = Actividad.objects.get(pk=resp_post.json()['id_actividad'])
         self.assertEqual(ges_creada.rut_solicitante, '17.654.321-8')
+        self.assertEqual(ges_creada.direccion, 'Pasaje Privado 123')
 
         # Mitigacion BOLA / IDOR: Operador no puede ver ni crear gestiones en otra delegacion
         delegacion_ext = Delegacion.objects.create(

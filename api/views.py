@@ -15,7 +15,8 @@ from organizacion.models import Delegacion
 from actividades.models import Vecino, Actividad
 from .permissions import IsAdminOrReadOnly, IsAdminUserRole
 from .serializers import (
-    DelegacionSerializer,
+    DelegacionAdminSerializer,
+    DelegacionPublicSerializer,
     VecinoAdminSerializer,
     VecinoPublicSerializer,
     ActividadAdminSerializer,
@@ -109,9 +110,13 @@ class CustomTokenRefreshView(TokenRefreshView):
 @extend_schema_view(
     list=extend_schema(
         summary='Listar todas las delegaciones municipales',
+        description=(
+            'Aplica serializadores diferenciados: administradores visualizan dirección, responsable y '
+            'fecha de creación; usuarios con mínimos privilegios solo visualizan datos públicos.'
+        ),
         tags=['Mantenedor 1: Delegaciones'],
         responses={
-            200: DelegacionSerializer(many=True),
+            200: DelegacionPublicSerializer(many=True),
             401: OpenApiResponse(description='No autenticado (Falta Bearer token)'),
         },
     ),
@@ -119,7 +124,7 @@ class CustomTokenRefreshView(TokenRefreshView):
         summary='Obtener detalle de una delegación municipal',
         tags=['Mantenedor 1: Delegaciones'],
         responses={
-            200: DelegacionSerializer,
+            200: DelegacionPublicSerializer,
             401: OpenApiResponse(description='No autenticado'),
             404: OpenApiResponse(description='Delegación no encontrada'),
         },
@@ -160,7 +165,7 @@ class CustomTokenRefreshView(TokenRefreshView):
             ),
         ],
         responses={
-            201: DelegacionSerializer,
+            201: DelegacionAdminSerializer,
             400: OpenApiResponse(description='Error de validación en campos'),
             401: OpenApiResponse(description='No autenticado (Falta Bearer token)'),
             403: OpenApiResponse(description='No autorizado (Requiere rol Administrador)'),
@@ -170,7 +175,7 @@ class CustomTokenRefreshView(TokenRefreshView):
         summary='Actualizar completamente una delegación municipal (Solo Administrador)',
         tags=['Mantenedor 1: Delegaciones'],
         responses={
-            200: DelegacionSerializer,
+            200: DelegacionAdminSerializer,
             400: OpenApiResponse(description='Datos inválidos'),
             401: OpenApiResponse(description='No autenticado'),
             403: OpenApiResponse(description='Requiere rol Administrador'),
@@ -196,11 +201,16 @@ class CustomTokenRefreshView(TokenRefreshView):
 class DelegacionViewSet(viewsets.ModelViewSet):
     """
     CRUD RESTful para la entidad Delegacion Municipal (Mantenedor 1).
-    Permite lectura a operadores autenticados y mutaciones reservadas a Administrador.
+    Permite lectura pública/operacional a operadores autenticados (ocultando direccion y responsable)
+    y acceso completo + mutaciones reservadas al perfil Administrador.
     """
     queryset = Delegacion.objects.all().order_by('id_delegacion')
-    serializer_class = DelegacionSerializer
     permission_classes = [IsAdminOrReadOnly]
+
+    def get_serializer_class(self):
+        if es_usuario_admin(self.request.user):
+            return DelegacionAdminSerializer
+        return DelegacionPublicSerializer
 
 
 @extend_schema_view(
@@ -208,8 +218,8 @@ class DelegacionViewSet(viewsets.ModelViewSet):
         summary='Listar vecinos del padrón comunal',
         description=(
             'Aplica serializadores diferenciados: los administradores visualizan RUT, '
-            'teléfonos y correos reales; usuarios operadores reciben datos sensibles '
-            'enmascarados según Ley 19.628.'
+            'teléfonos, correos y dirección domiciliaria reales; usuarios con mínimos privilegios '
+            'no visualizan ninguno de estos datos sensibles (Ley 19.628).'
         ),
         tags=['Mantenedor 2: Vecinos / Padrón'],
         responses={
@@ -219,7 +229,7 @@ class DelegacionViewSet(viewsets.ModelViewSet):
     ),
     retrieve=extend_schema(
         summary='Obtener detalle de un vecino',
-        description='Retorna la ficha del vecino. Campos sensibles censurados si el solicitante no es Administrador.',
+        description='Retorna la ficha del vecino. Campos sensibles (RUT, teléfono, correo y dirección) ocultos si el solicitante no es Administrador.',
         tags=['Mantenedor 2: Vecinos / Padrón'],
         responses={
             200: VecinoPublicSerializer,
@@ -244,14 +254,10 @@ class DelegacionViewSet(viewsets.ModelViewSet):
                 request_only=True,
             ),
             OpenApiExample(
-                'Respuesta Registro (Vista Operador Enmascarada)',
+                'Respuesta Registro (Vista Operador Sin Datos Sensibles)',
                 value={
                     'id_vecino': 15,
-                    'rut': '16.***.***-9',
                     'nombre': 'Elena Morales Silva',
-                    'telefono': '+56 9 ****-****',
-                    'correo': 'e****@gmail.com',
-                    'direccion': 'Pasaje Los Pinos 789',
                     'territorio': 'Las Compañías',
                     'fecha_registro': '2026-12-04T08:00:00-03:00',
                 },
@@ -283,7 +289,7 @@ class VecinoViewSet(viewsets.ModelViewSet):
     CRUD RESTful para la entidad Vecino / Padron Ciudadano (Mantenedor 2).
     Implementa proteccion de datos sensibles mediante Serializadores Diferenciados:
     - Administrador: VecinoAdminSerializer (datos completos sin censura).
-    - Operador/Estandar: VecinoPublicSerializer (RUT, telefono y correo enmascarados en salidas).
+    - Operador/Estandar: VecinoPublicSerializer (oculta RUT, telefono, correo y direccion de casa).
     """
     queryset = Vecino.objects.all().order_by('id_vecino')
     permission_classes = [permissions.IsAuthenticated]
@@ -305,7 +311,7 @@ class VecinoViewSet(viewsets.ModelViewSet):
         description=(
             'Listado de gestiones del SGR filtrado por alcance territorial (BOLA/IDOR). '
             'Para Administradores expone auditoría y revisión interna completa. '
-            'Para operadores enmascara información sensible del vecino solicitante.'
+            'Para operadores oculta RUT, teléfono, correo, dirección domiciliaria, contacto y notas internas.'
         ),
         tags=['Transacción: Gestiones Municipales'],
         parameters=[

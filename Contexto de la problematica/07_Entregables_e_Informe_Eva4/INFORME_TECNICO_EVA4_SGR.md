@@ -124,20 +124,23 @@ La API utiliza JSON Web Tokens bajo el estándar RFC 7519, garantizando que el s
 ### 4.2. Protección de Datos Sensibles y Serializadores Diferenciados (Ley 19.628)
 En estricto cumplimiento con la legislación chilena sobre protección de datos de carácter personal y la directriz pedagógica de la evaluación, se estructuraron serializadores independientes por entidad:
 
+#### Mantenedor Delegaciones:
+- **`DelegacionAdminSerializer` (Perfil Administrador):**  
+  Acceso completo: `id_delegacion`, `codigo`, `nombre`, `direccion`, `comuna`, `ambito`, `responsable`, `foco_estrategico`, `estado`, `fecha_creacion`.
+- **`DelegacionPublicSerializer` (Perfil Usuario / Mínimos Privilegios):**  
+  Expone únicamente datos públicos y operacionales (`id_delegacion`, `codigo`, `nombre`, `comuna`, `ambito`, `foco_estrategico`, `estado`), ocultando `direccion`, `responsable` y `fecha_creacion`.
+
 #### Mantenedor Vecinos:
 - **`VecinoAdminSerializer` (Perfil Administrador):**  
   Acceso irrestricto a todos los atributos: `id_vecino`, `rut` (`15.987.654-3`), `nombre`, `telefono` (`+56912345678`), `correo` (`carlos.vecino@gmail.com`), `direccion`, `territorio`, `fecha_registro`.
-- **`VecinoPublicSerializer` (Perfil Operador / Funcionario):**  
-  Aplica funciones de anonimización:
-  - **RUT enmascarado:** `15.***.***-3`
-  - **Teléfono protegido:** `+56 9 ****-****`
-  - **Correo enmascarado:** `c****@gmail.com`
+- **`VecinoPublicSerializer` (Perfil Usuario / Mínimos Privilegios):**  
+  Oculta por completo de la salida JSON los campos sensibles (`rut`, `telefono`, `correo`, `direccion` domiciliaria), entregando únicamente `id_vecino`, `nombre`, `territorio` y `fecha_registro`.
 
 #### Transacción Gestiones:
 - **`ActividadAdminSerializer` (Perfil Administrador):**  
-  Expone el ciclo completo de auditoría: `usuario_creador`, `usuario_revisor`, `observacion_revision` (notas internas confidenciales del dictamen de evidencias), `codigo_evidencia`, y datos directos de contacto del solicitante.
-- **`ActividadUserSerializer` (Perfil Operador):**  
-  Enmascara el `rut_solicitante`, `telefono`, y `correo`, y excluye por completo los campos `observacion_revision`, `usuario_revisor` y `fecha_revision`, previniendo fugas de información interna.
+  Expone el ciclo completo de auditoría: `usuario_creador`, `usuario_revisor`, `observacion_revision` (notas internas confidenciales del dictamen de evidencias), `codigo_evidencia`, domicilio y datos directos de contacto del solicitante.
+- **`ActividadUserSerializer` (Perfil Usuario / Mínimos Privilegios):**  
+  Excluye por completo de la respuesta JSON `rut_solicitante`, `telefono`, `correo`, `direccion`, `contacto`, así como `observacion_revision`, `usuario_revisor` y `fecha_revision`.
 
 La selección dinámica del serializador se ejecuta a nivel de vista mediante el método `get_serializer_class`:
 ```python

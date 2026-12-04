@@ -87,19 +87,14 @@ El profesor Alex Díaz puso una regla estricta en la página de requisitos:
 
 ¿Por qué se pide esto? Por la **Ley N° 19.628 de Protección de la Vida Privada** en Chile. Un funcionario normal que atiende en ventanilla no debe tener acceso libre a los correos o celulares privados de los vecinos para evitar mal uso o filtraciones.
 
-Para cumplir esto, en `api/serializers.py` se crearon **dos versiones de serializador**:
-1. **Para el Administrador (`VecinoAdminSerializer`):**
-   * Muestra el RUT real: `15.987.654-3`
-   * Muestra el teléfono real: `+56912345678`
-   * Muestra el correo real: `carlos.vecino@gmail.com`
-   * En Gestiones, muestra las notas secretas de revisión interna de las evidencias.
-2. **Para el Operador / Usuario Normal (`VecinoPublicSerializer`):**
-   * El RUT aparece censurado automáticamente: `15.***.***-3`
-   * El teléfono aparece oculto: `+56 9 ****-****`
-   * El correo aparece enmascarado: `c****@gmail.com`
-   * En Gestiones, las notas de auditoría y revisión interna quedan **completamente eliminadas** del JSON.
+Para cumplir esto, en `api/serializers.py` se crearon **dos versiones de serializador para los 3 CRUDs** (`Delegaciones`, `Vecinos` y `Gestiones`):
+1. **Para el Administrador (`DelegacionAdminSerializer`, `VecinoAdminSerializer`, `ActividadAdminSerializer`):**
+   * Muestra todos los datos reales: RUT, teléfono, correo, dirección domiciliaria, responsable y notas secretas de revisión interna.
+2. **Para el Usuario / Mínimos Privilegios (`DelegacionPublicSerializer`, `VecinoPublicSerializer`, `ActividadUserSerializer`):**
+   * **En Delegaciones:** oculta dirección física, responsable y metadata interna.
+   * **En Vecinos y Gestiones:** oculta por completo del JSON los campos sensibles (`rut`, `rut_solicitante`, `telefono`, `correo`, `direccion` de casa, `contacto`), además de excluir notas de auditoría interna.
 
-El sistema detecta automáticamente quién está usando el token JWT: si es el Administrador le manda el JSON completo; si es un funcionario normal le manda el JSON censurado.
+El sistema detecta automáticamente quién está usando el token JWT: si es el Administrador entrega el JSON completo; si es un usuario con mínimos privilegios solo entrega campos públicos/operacionales.
 
 ---
 
