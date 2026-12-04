@@ -167,11 +167,11 @@ A través de un análisis exhaustivo asistido por herramientas de Inteligencia A
 
 ### 4. API4:2023 — Unrestricted Resource Consumption (Rate Limiting / DoS)
 - **Vulnerabilidad:** Peticiones masivas a endpoints de listado (`/api/v1/gestiones/`) que degradan el servidor de base de datos MySQL por agotamiento de conexiones.
-- **Recomendación IA:** Configurar `DEFAULT_THROTTLE_CLASSES` y `DEFAULT_THROTTLE_RATES` en `settings.py` (ej.: 100 req/min para usuarios estándar y 10 req/min para endpoints de autenticación `/api/token/`).
+- **Medida Implementada:** Se configuraron `DEFAULT_THROTTLE_CLASSES` (`AnonRateThrottle`, `UserRateThrottle`) y `DEFAULT_THROTTLE_RATES` (`anon: 60/min`, `user: 300/min`) en `Municipalidad/settings.py`.
 
 ### 5. API5:2023 — Broken Function Level Authorization
 - **Vulnerabilidad:** Intentos de usuarios con rol `Operador` o `Administrativo` de ejecutar métodos destructivos `DELETE` sobre Delegaciones o Gestiones.
-- **Medida Implementada:** Sobreescritura del método `get_permissions()` en los ViewSets, aplicando la clase `IsAdminUserRole` para la acción `destroy`, retornando `403 Forbidden` a usuarios no autorizados.
+- **Medida Implementada:** Sobreescritura del método `get_permissions()` en los ViewSets, aplicando la clase `IsAdminUserRole` para la acción `destroy`, retornando `403 Forbidden` a usuarios no autorizados. Además, el manejador global `api.exceptions.custom_exception_handler` captura errores de integridad referencial (`ProtectedError`/`RestrictedError`) retornando `409 Conflict` en JSON descriptivo.
 
 ---
 
@@ -179,10 +179,10 @@ A través de un análisis exhaustivo asistido por herramientas de Inteligencia A
 
 La API implementa **OpenAPI 3.0.3** mediante la librería moderna `drf-spectacular`, garantizando una documentación viva y navegable sin requerir mantenimiento manual de archivos estáticos:
 
-1. **Esquema OpenAPI 3 (`/api/schema/`):** Genera la especificación completa del contrato de la API en formato estándar YAML/JSON.
-2. **Swagger UI Interactivo (`/api/docs/`):** Interfaz gráfica con categorización por etiquetas (`Mantenedor 1: Delegaciones`, `Mantenedor 2: Vecinos / Padrón`, `Transacción: Gestiones Municipales`, `Token`).
+1. **Esquema OpenAPI 3 (`/api/schema/`):** Genera la especificación completa del contrato de la API en formato estándar YAML/JSON sin colisiones de enumeraciones (`ENUM_NAME_OVERRIDES`).
+2. **Swagger UI Interactivo (`/api/swagger/` y `/api/docs/`):** Interfaz gráfica con categorización por etiquetas (`Autenticación JWT`, `Mantenedor 1: Delegaciones`, `Mantenedor 2: Vecinos / Padrón`, `Transacción: Gestiones Municipales`).
 3. **Mecanismo de Autorización Integrado (Botón `Authorize`):**
-   Permite al evaluador u operador ingresar el token emitido por `/api/token/` con el prefijo `Bearer <token>` y probar interactivamente las operaciones GET, POST, PUT y DELETE directamente desde el navegador web.
+   Permite al evaluador u operador pegar directamente el token `access` emitido por `/api/token/` (Swagger antepone automáticamente el esquema `Bearer`) y probar interactivamente las operaciones GET, POST, PUT, PATCH y DELETE directamente desde el navegador web.
 4. **ReDoc (`/api/redoc/`):** Vista de documentación alternativa para consumo técnico estructurado.
 
 ---

@@ -302,11 +302,12 @@ def build_pdf(filename=None):
         body_style
     ))
     story.append(Paragraph(
-        "<b>1. API1:2023 Broken Object Level Authorization (BOLA / IDOR):</b> Mitigado filtrando el QuerySet en base al atributo "
-        "<code>delegacion_activa</code> del perfil de usuario, impidiendo que funcionarios accedan a gestiones de otras dependencias.<br/>"
+        "<b>1. API1:2023 Broken Object Level Authorization (BOLA / IDOR):</b> Mitigado filtrando el QuerySet en base a las "
+        "delegaciones autorizadas y <code>delegacion_activa</code> del perfil de usuario, impidiendo acceso a gestiones de otras dependencias.<br/>"
         "<b>2. API2:2023 Broken Authentication:</b> Mitigado mediante SimpleJWT con expiración acotada (60 min) y rechazo estricto (401) de solicitudes sin token.<br/>"
-        "<b>3. API3:2023 Broken Object Property Level Authorization:</b> Mitigado definiendo <code>read_only_fields</code> en serializadores para evitar inyección de campos privilegiados.<br/>"
-        "<b>4. API5:2023 Broken Function Level Authorization:</b> Mitigado asignando <code>IsAdminUserRole</code> a los métodos destructivos (DELETE).",
+        "<b>3. API3:2023 Broken Object Property Level Authorization:</b> Mitigado definiendo <code>read_only_fields</code> y validaciones de RUT/integridad en serializadores.<br/>"
+        "<b>4. API4:2023 Unrestricted Resource Consumption:</b> Mitigado mediante Rate Limiting (`AnonRateThrottle` 60/min y `UserRateThrottle` 300/min).<br/>"
+        "<b>5. API5:2023 Broken Function Level Authorization:</b> Mitigado asignando <code>IsAdminUserRole</code> a los métodos destructivos (DELETE) y manejo JSON de conflictos (409).",
         body_style
     ))
 

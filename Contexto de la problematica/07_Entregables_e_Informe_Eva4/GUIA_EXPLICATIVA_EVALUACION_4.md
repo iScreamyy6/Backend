@@ -130,9 +130,8 @@ Cuando el profesor te pida mostrar la API o explicarla, sigue estos 4 pasos senc
 
 ### Paso 3: Autorizar la sesión con el Token
 1. Arriba a la derecha haz clic en el botón verde con candado que dice **Authorize**.
-2. En el cuadro que dice **Value**, escribe:
-   `Bearer <pega_aqui_el_token_que_copiaste>`
-   *(Ejemplo: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`)*
+2. En el cuadro que dice **Value**, pega **únicamente el token `access`** (sin escribir la palabra `Bearer`, ya que Swagger la antepone automáticamente al usar `scheme: bearer`):
+   `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`
 3. Haz clic en el botón **Authorize** dentro del modal y luego en **Close**. El candado ahora aparecerá cerrado (indicando que estás autenticado como Administrador).
 
 ### Paso 4: Probar una consulta real

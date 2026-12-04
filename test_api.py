@@ -202,7 +202,55 @@ class SgrApiRestTestCase(TestCase):
         self.assertEqual(data_oper['telefono'], '+56 9 ****-****')
         self.assertIn('****@gmail.com', data_oper['correo'])
 
-    # 4. Transaccion Central: Gestiones Municipales y Serializadores Diferenciados
+        # Operador puede crear un vecino con datos reales y recibir respuesta enmascarada
+        payload_vecino_op = {
+            'rut': '18.765.432-1',
+            'nombre': 'Vecino Creado Por Operador',
+            'telefono': '+56999887766',
+            'correo': 'vecino.op@gmail.com',
+            'direccion': 'Av. Balmaceda 500',
+            'territorio': 'Centro',
+        }
+        resp_op_post = self.client.post(
+            '/api/v1/vecinos/', payload_vecino_op, content_type='application/json', **auth_oper
+        )
+        self.assertEqual(resp_op_post.status_code, status.HTTP_201_CREATED)
+        nuevo_id = resp_op_post.json()['id_vecino']
+        self.assertIn('.***.***-', resp_op_post.json()['rut'])
+        vecino_bd = Vecino.objects.get(pk=nuevo_id)
+        self.assertEqual(vecino_bd.rut, '18.765.432-1')
+        self.assertEqual(vecino_bd.correo, 'vecino.op@gmail.com')
+
+        # PUT enviado por operador con valores enmascarados no corrompe el registro real
+        resp_op_put = self.client.put(
+            f'/api/v1/vecinos/{nuevo_id}/',
+            {
+                'rut': resp_op_post.json()['rut'],
+                'nombre': 'Vecino Operador Actualizado',
+                'telefono': resp_op_post.json()['telefono'],
+                'correo': resp_op_post.json()['correo'],
+                'direccion': 'Av. Balmaceda 555',
+                'territorio': 'Centro',
+            },
+            content_type='application/json',
+            **auth_oper,
+        )
+        self.assertEqual(resp_op_put.status_code, status.HTTP_200_OK)
+        vecino_bd.refresh_from_db()
+        self.assertEqual(vecino_bd.nombre, 'Vecino Operador Actualizado')
+        self.assertEqual(vecino_bd.rut, '18.765.432-1')
+        self.assertEqual(vecino_bd.correo, 'vecino.op@gmail.com')
+
+        # Validacion de RUT invalido retorna 400 Bad Request JSON
+        resp_rut_inv = self.client.post(
+            '/api/v1/vecinos/',
+            {'rut': 'rut-malo', 'nombre': 'Test Invalido'},
+            content_type='application/json',
+            **auth_admin,
+        )
+        self.assertEqual(resp_rut_inv.status_code, status.HTTP_400_BAD_REQUEST)
+
+    # 4. Transaccion Central: Gestiones Municipales, BOLA/IDOR y Serializadores Diferenciados
     def test_05_transaccion_gestiones_crud_y_seguridad(self):
         admin_token, _ = self._obtener_token('admin_api', 'Password123!')
         oper_token, _ = self._obtener_token('operador_api', 'Password123!')
@@ -225,12 +273,15 @@ class SgrApiRestTestCase(TestCase):
         self.assertIn('.***.***-', data_oper['rut_solicitante'])
         self.assertEqual(data_oper['telefono'], '+56 9 ****-****')
 
-        # Operador puede crear gestion
+        # Operador puede crear gestion en su delegacion con datos de solicitante reales
         payload_ges = {
             'fecha': '2026-11-26',
             'id_delegacion': self.delegacion.id_delegacion,
             'id_funcionario': self.funcionario.id_funcionario,
             'solicitante': 'Ana Ciudadana',
+            'rut_solicitante': '17.654.321-8',
+            'telefono': '+56911223344',
+            'correo': 'ana.ciudadana@gmail.com',
             'solicitud': 'Poda preventiva de arbol en avenida',
             'accion': 'Se coordina con Parques y Jardines',
             'responsable': 'Funcionario Test',
@@ -240,6 +291,63 @@ class SgrApiRestTestCase(TestCase):
         resp_post = self.client.post('/api/v1/gestiones/', payload_ges, content_type='application/json', **auth_oper)
         self.assertEqual(resp_post.status_code, status.HTTP_201_CREATED)
         self.assertEqual(resp_post.json()['solicitante'], 'Ana Ciudadana')
+        self.assertIn('.***.***-', resp_post.json()['rut_solicitante'])
+        ges_creada = Actividad.objects.get(pk=resp_post.json()['id_actividad'])
+        self.assertEqual(ges_creada.rut_solicitante, '17.654.321-8')
+
+        # Mitigacion BOLA / IDOR: Operador no puede ver ni crear gestiones en otra delegacion
+        delegacion_ext = Delegacion.objects.create(
+            nombre='Delegacion Externa Test',
+            direccion='Calle Externa 99',
+            comuna='La Serena',
+            ambito='Rural',
+            responsable='Otro Encargado',
+            estado='Activa',
+        )
+        func_ext = Funcionario.objects.create(
+            nombre='Otro Funcionario',
+            cargo='Gestor',
+            id_delegacion=delegacion_ext,
+        )
+        act_ext = Actividad.objects.create(
+            codigo='GES-EXT-999',
+            id_delegacion=delegacion_ext,
+            id_funcionario=func_ext,
+            fecha='2026-11-26',
+            solicitud='Gestion privada de otra delegacion',
+            accion='En curso',
+            responsable='Otro Funcionario',
+            item_evaluacion='Seguridad',
+            estado='Pendiente',
+            usuario_creador=self.admin_user,
+        )
+        resp_bola_get = self.client.get(f'/api/v1/gestiones/{act_ext.id_actividad}/', **auth_oper)
+        self.assertEqual(resp_bola_get.status_code, status.HTTP_404_NOT_FOUND)
+
+        resp_bola_post = self.client.post(
+            '/api/v1/gestiones/',
+            {
+                'fecha': '2026-11-27',
+                'id_delegacion': delegacion_ext.id_delegacion,
+                'id_funcionario': func_ext.id_funcionario,
+                'solicitante': 'Intento Externo',
+                'solicitud': 'Intento de creacion en delegacion ajena',
+                'accion': 'Bloqueado',
+                'responsable': 'Otro',
+                'item_evaluacion': 'Seguridad',
+                'estado': 'Pendiente',
+            },
+            content_type='application/json',
+            **auth_oper,
+        )
+        self.assertEqual(resp_bola_post.status_code, status.HTTP_403_FORBIDDEN)
+
+        # Manejo JSON de excepciones: eliminar delegacion con dependencias retorna 409 Conflict JSON
+        resp_del_prot = self.client.delete(
+            f'/api/v1/delegaciones/{self.delegacion.id_delegacion}/', **auth_admin
+        )
+        self.assertEqual(resp_del_prot.status_code, status.HTTP_409_CONFLICT)
+        self.assertEqual(resp_del_prot.json()['code'], 'protected_error')
 
     # 5. Documentacion Swagger y OpenAPI 3
     def test_06_endpoints_documentacion_swagger(self):

@@ -160,6 +160,15 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
     ),
+    'DEFAULT_THROTTLE_CLASSES': (
+        'rest_framework.throttling.AnonRateThrottle',
+        'rest_framework.throttling.UserRateThrottle',
+    ),
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '60/min',
+        'user': '300/min',
+    },
+    'EXCEPTION_HANDLER': 'api.exceptions.custom_exception_handler',
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
@@ -182,15 +191,33 @@ SPECTACULAR_SETTINGS = {
         'Desarrollada para la Evaluacion Sumativa #4 (Programacion Back End TI3V41 - INACAP).\n\n'
         'Caracteristicas Principales:\n'
         '- Autenticacion robusta con JSON Web Tokens (JWT) via Bearer token.\n'
-        '- Operaciones CRUD RESTful completas (GET, POST, PUT, DELETE).\n'
+        '- Operaciones CRUD RESTful completas (GET, POST, PUT, PATCH, DELETE).\n'
         '- Mantenedor 1: Delegaciones Municipales.\n'
         '- Mantenedor 2: Vecinos y Padron Comunal.\n'
         '- Transaccion Central del Negocio: Actividades y Gestiones Territoriales.\n'
         '- Proteccion de Datos Sensibles (Ley 19.628): Serializadores Diferenciados entre Administradores y Operadores.'
     ),
     'VERSION': '1.0.0',
+    'CONTACT': {
+        'name': 'Equipo SGR - Municipalidad de La Serena',
+        'email': 'contacto@laserena.cl',
+    },
     'SERVE_INCLUDE_SCHEMA': False,
     'COMPONENT_SPLIT_REQUEST': True,
+    'SWAGGER_UI_SETTINGS': {
+        'persistAuthorization': True,
+        'deepLinking': True,
+    },
+    'ENUM_NAME_OVERRIDES': {
+        'EstadoDelegacionEnum': [('Activa', 'Activa'), ('Inactiva', 'Inactiva')],
+        'EstadoActividadEnum': [('Pendiente', 'Pendiente'), ('En Proceso', 'En Proceso'), ('Realizado', 'Realizado')],
+        'EstadoEvidenciaEnum': [
+            ('En Revisión', 'En Revisión'),
+            ('Aprobada', 'Aprobada'),
+            ('Requiere Información', 'Requiere Más Información'),
+            ('Rechazada', 'Rechazada'),
+        ],
+    },
     'SECURITY': [{'BearerAuth': []}],
     'APPEND_COMPONENTS': {
         'securitySchemes': {

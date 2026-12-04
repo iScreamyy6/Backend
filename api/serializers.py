@@ -1,8 +1,7 @@
 import re
 from rest_framework import serializers
-from drf_spectacular.utils import extend_schema_field
 from organizacion.models import Delegacion
-from actividades.models import Vecino, Actividad, TipoAtencion, SubAtencion
+from actividades.models import Vecino, Actividad
 
 
 def mask_rut(rut_str):
@@ -31,6 +30,37 @@ def mask_email(email_str):
     return 'c*****@***.***'
 
 
+def validar_formato_rut(valor):
+    """Valida que el RUT tenga estructura chilena valida (7-8 digitos + guion + DV)."""
+    if not valor or not str(valor).strip():
+        raise serializers.ValidationError('El RUT es obligatorio.')
+    texto = str(valor).strip()
+    if '*' in texto:
+        raise serializers.ValidationError('No puede ingresar un RUT enmascarado.')
+    sin_puntos = texto.replace('.', '').replace(' ', '').upper()
+    if not re.match(r'^\d{7,8}-[\dK]$', sin_puntos):
+        raise serializers.ValidationError(
+            'Formato de RUT inválido. Utilice el formato 12.345.678-9 o 12345678-9.'
+        )
+    return texto
+
+
+def _restaurar_enmascarados_en_edicion(instance, data, campos_sensibles):
+    """
+    Evita que una peticion PUT/PATCH enviada con valores previamente enmascarados
+    sobrescriba o corrompa datos reales en base de datos.
+    """
+    if instance is None or not isinstance(data, dict):
+        return data
+    copia = data.copy()
+    for campo in campos_sensibles:
+        if campo in copia:
+            val = copia.get(campo)
+            if isinstance(val, str) and ('*' in val or '[PROTEGIDO' in val):
+                copia[campo] = getattr(instance, campo)
+    return copia
+
+
 # ==============================================================================
 # MANTENEDOR 1: DELEGACIONES MUNICIPALES
 # ==============================================================================
@@ -50,6 +80,19 @@ class DelegacionSerializer(serializers.ModelSerializer):
             'fecha_creacion',
         ]
         read_only_fields = ['id_delegacion', 'codigo', 'fecha_creacion']
+        extra_kwargs = {
+            'nombre': {'help_text': 'Nombre oficial de la delegación municipal.'},
+            'direccion': {'help_text': 'Dirección física de la sede territorial.'},
+            'comuna': {'help_text': 'Comuna a la que pertenece la delegación (ej: La Serena).'},
+            'ambito': {'help_text': 'Ámbito territorial: Urbano, Rural o Zona Cívica.'},
+            'responsable': {'help_text': 'Nombre del delegado o encargado territorial.'},
+            'estado': {'help_text': 'Estado operativo de la delegación (Activa / Inactiva).'},
+        }
+
+    def validate_nombre(self, value):
+        if not value or not value.strip():
+            raise serializers.ValidationError('El nombre de la delegación no puede estar vacío.')
+        return value.strip()
 
 
 # ==============================================================================
@@ -73,17 +116,30 @@ class VecinoAdminSerializer(serializers.ModelSerializer):
             'fecha_registro',
         ]
         read_only_fields = ['id_vecino', 'fecha_registro']
+        extra_kwargs = {
+            'rut': {'help_text': 'RUT chileno del vecino (ej: 15.987.654-3).'},
+            'nombre': {'help_text': 'Nombre completo del vecino o dirigente.'},
+            'telefono': {'help_text': 'Teléfono de contacto (ej: +56912345678).'},
+            'correo': {'help_text': 'Correo electrónico personal del vecino.'},
+            'direccion': {'help_text': 'Domicilio o pasaje en la comuna.'},
+            'territorio': {'help_text': 'Sector o territorio municipal correspondiente.'},
+        }
+
+    def validate_rut(self, value):
+        return validar_formato_rut(value)
+
+    def validate_nombre(self, value):
+        if not value or not value.strip():
+            raise serializers.ValidationError('El nombre del vecino es obligatorio.')
+        return value.strip()
 
 
 class VecinoPublicSerializer(serializers.ModelSerializer):
     """
-    Perfil Operador / Estandar: Enmascara campos sensibles de identidad y contacto
+    Perfil Operador / Estandar: Permite registrar y actualizar vecinos, pero en
+    todas las respuestas JSON enmascara campos sensibles de identidad y contacto
     (RUT, Telefono, Correo) en conformidad a la Ley 19.628 de Proteccion de Datos.
     """
-    rut = serializers.SerializerMethodField()
-    telefono = serializers.SerializerMethodField()
-    correo = serializers.SerializerMethodField()
-
     class Meta:
         model = Vecino
         fields = [
@@ -97,18 +153,31 @@ class VecinoPublicSerializer(serializers.ModelSerializer):
             'fecha_registro',
         ]
         read_only_fields = ['id_vecino', 'fecha_registro']
+        extra_kwargs = {
+            'rut': {'help_text': 'RUT chileno del vecino (visible enmascarado para operadores).'},
+            'nombre': {'help_text': 'Nombre completo del vecino o dirigente.'},
+            'telefono': {'help_text': 'Teléfono de contacto (protegido en salidas).'},
+            'correo': {'help_text': 'Correo electrónico (protegido en salidas).'},
+        }
 
-    @extend_schema_field(serializers.CharField())
-    def get_rut(self, obj):
-        return mask_rut(obj.rut)
+    def to_internal_value(self, data):
+        data = _restaurar_enmascarados_en_edicion(self.instance, data, ('rut', 'telefono', 'correo'))
+        return super().to_internal_value(data)
 
-    @extend_schema_field(serializers.CharField())
-    def get_telefono(self, obj):
-        return mask_phone(obj.telefono)
+    def validate_rut(self, value):
+        return validar_formato_rut(value)
 
-    @extend_schema_field(serializers.CharField())
-    def get_correo(self, obj):
-        return mask_email(obj.correo)
+    def validate_nombre(self, value):
+        if not value or not value.strip():
+            raise serializers.ValidationError('El nombre del vecino es obligatorio.')
+        return value.strip()
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        data['rut'] = mask_rut(instance.rut)
+        data['telefono'] = mask_phone(instance.telefono)
+        data['correo'] = mask_email(instance.correo)
+        return data
 
 
 # ==============================================================================
@@ -160,21 +229,30 @@ class ActividadAdminSerializer(serializers.ModelSerializer):
             'usuario_creador',
             'usuario_revisor',
         ]
-        read_only_fields = ['id_actividad', 'codigo', 'codigo_evidencia', 'fecha_revision']
+        read_only_fields = [
+            'id_actividad',
+            'codigo',
+            'codigo_evidencia',
+            'fecha_revision',
+            'usuario_creador',
+            'usuario_revisor',
+        ]
+
+    def validate_rut_solicitante(self, value):
+        if value:
+            return validar_formato_rut(value)
+        return value
 
 
 class ActividadUserSerializer(serializers.ModelSerializer):
     """
-    Perfil Operador / Estandar: Protege datos personales del vecino solicitante
-    (RUT, Telefono, Correo enmascarados) y excluye notas privadas de auditoria interna.
+    Perfil Operador / Estandar: Permite registrar y actualizar gestiones operacionales,
+    pero protege datos personales del vecino solicitante en las respuestas JSON y excluye
+    campos confidenciales de auditoria interna.
     """
     delegacion_nombre = serializers.ReadOnlyField(source='id_delegacion.nombre')
     funcionario_nombre = serializers.ReadOnlyField(source='id_funcionario.nombre')
     tipo_nombre = serializers.ReadOnlyField(source='id_tipo.nombre')
-    rut_solicitante = serializers.SerializerMethodField()
-    telefono = serializers.SerializerMethodField()
-    correo = serializers.SerializerMethodField()
-    contacto = serializers.SerializerMethodField()
 
     class Meta:
         model = Actividad
@@ -205,20 +283,23 @@ class ActividadUserSerializer(serializers.ModelSerializer):
             'estado_evidencia',
             'tipo_impacto',
         ]
-        read_only_fields = ['id_actividad', 'codigo']
+        read_only_fields = ['id_actividad', 'codigo', 'estado_evidencia']
 
-    @extend_schema_field(serializers.CharField())
-    def get_rut_solicitante(self, obj):
-        return mask_rut(obj.rut_solicitante)
+    def to_internal_value(self, data):
+        data = _restaurar_enmascarados_en_edicion(
+            self.instance, data, ('rut_solicitante', 'telefono', 'correo', 'contacto')
+        )
+        return super().to_internal_value(data)
 
-    @extend_schema_field(serializers.CharField())
-    def get_telefono(self, obj):
-        return mask_phone(obj.telefono)
+    def validate_rut_solicitante(self, value):
+        if value:
+            return validar_formato_rut(value)
+        return value
 
-    @extend_schema_field(serializers.CharField())
-    def get_correo(self, obj):
-        return mask_email(obj.correo)
-
-    @extend_schema_field(serializers.CharField())
-    def get_contacto(self, obj):
-        return '[PROTEGIDO - LEY 19.628]' if obj.contacto else 'Sin contacto'
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        data['rut_solicitante'] = mask_rut(instance.rut_solicitante)
+        data['telefono'] = mask_phone(instance.telefono)
+        data['correo'] = mask_email(instance.correo)
+        data['contacto'] = '[PROTEGIDO - LEY 19.628]' if instance.contacto else 'Sin contacto'
+        return data
