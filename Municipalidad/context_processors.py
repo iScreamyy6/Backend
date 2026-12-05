@@ -124,6 +124,9 @@ def delegacion_context(request):
     )
 
     grupo_principal = request.user.groups.first().name if request.user.groups.exists() else perfil_tier_nombre
+    func_usuario = getattr(request.user, 'funcionario', None)
+    if not func_usuario:
+        func_usuario = Funcionario.objects.filter(user=request.user).first()
 
     return {
         'delegacion_activa': delegacion_activa,
@@ -138,5 +141,6 @@ def delegacion_context(request):
         'es_administrativo': es_adminis,
         'perfil_tier_nombre': perfil_tier_nombre,
         'grupo_usuario_nombre': grupo_principal,
+        'mi_funcionario_id': func_usuario.pk if func_usuario else None,
         'valores': EmptyValues(),
     }

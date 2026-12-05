@@ -431,9 +431,12 @@ def resultado_persona(request, persona_id):
             )
             return redirect('resultados:lista_metas')
 
+    periodo_vigente = obtener_periodo_vigente()
     metas_qs = MetaFuncionario.objects.filter(id_funcionario=persona).select_related(
         'id_funcionario', 'id_periodo', 'usuario_registro'
     ).order_by('item')
+    if periodo_vigente and metas_qs.filter(id_periodo=periodo_vigente).exists():
+        metas_qs = metas_qs.filter(id_periodo=periodo_vigente)
 
     metas_items = [calcular_avance_meta(m) for m in metas_qs]
 

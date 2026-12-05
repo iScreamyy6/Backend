@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.db import transaction, IntegrityError
 from django.db.models import Q
 from django.utils import timezone
 from django.http import JsonResponse
@@ -404,10 +405,26 @@ def formulario_actividad(request):
                     funcionario_obj = Funcionario.objects.filter(nombre__icontains=responsable_nombre).first()
             if not funcionario_obj:
                 funcionario_obj = funcionario_actual or funcionarios.first()
-            responsable_nombre = funcionario_obj.nombre
         else:
             funcionario_obj = funcionario_actual or funcionarios.first()
-            responsable_nombre = funcionario_obj.nombre
+
+        if not funcionario_obj:
+            messages.error(request, 'No existe un funcionario activo asignado para registrar esta gestión.')
+            return render(request, 'actividades/formulario_actividad.html', {
+                'funcionarios': funcionarios,
+                'items_metas': items_metas,
+                'tipos': tipos,
+                'delegacion_activa': delegacion_activa,
+                'codigo_sugerido': codigo_sugerido,
+                'codigo_evi_sugerido': codigo_evi_sugerido,
+                'es_social_default': bool(es_social_get),
+                'tubo_default': bool(tubo_get),
+                'es_admin': es_admin,
+                'funcionario_actual': funcionario_actual,
+                'gestion_padre': gestion_padre,
+                'valores': request.POST,
+            })
+        responsable_nombre = funcionario_obj.nombre
 
         # Datos solicitante / vecino
         solicitante = request.POST.get('solicitante', '').strip() or request.POST.get('contacto', '').strip()
@@ -428,14 +445,17 @@ def formulario_actividad(request):
                         vecino_obj = v
                         break
             if not vecino_obj:
-                vecino_obj = Vecino.objects.create(
-                    rut=rut_solicitante,
-                    nombre=solicitante or 'Vecino Sin Nombre',
-                    telefono=telefono,
-                    correo=correo,
-                    direccion=direccion,
-                    territorio=territorio,
-                )
+                try:
+                    vecino_obj = Vecino.objects.create(
+                        rut=rut_solicitante,
+                        nombre=solicitante or 'Vecino Sin Nombre',
+                        telefono=telefono,
+                        correo=correo,
+                        direccion=direccion,
+                        territorio=territorio,
+                    )
+                except IntegrityError:
+                    vecino_obj = Vecino.objects.filter(rut__iexact=rut_solicitante).first()
             else:
                 cambio_vecino = False
                 if solicitante and not vecino_obj.nombre:
@@ -500,78 +520,104 @@ def formulario_actividad(request):
                 'valores': request.POST,
             })
 
-        # Crear actividad/gestión unificada (o subgestión si tiene gestión padre)
-        actividad = Actividad.objects.create(
-            usuario_creador=request.user if request.user.is_authenticated else None,
-            id_funcionario=funcionario_obj,
-            id_delegacion=delegacion_activa or (funcionario_obj.id_delegacion if funcionario_obj else None),
-            id_gestion_padre=gestion_padre,
-            id_vecino=vecino_obj,
-            fecha=fecha,
-            solicitante=solicitante,
-            rut_solicitante=rut_solicitante,
-            telefono=telefono,
-            correo=correo,
-            direccion=direccion,
-            territorio=territorio,
-            contacto=solicitante,
-            id_tipo=tipo_obj,
-            id_subatencion=sub_obj,
-            solicitud=solicitud,
-            accion=accion,
-            responsable=responsable_nombre,
-            item_evaluacion=item_evaluacion,
-            estado=estado,
-            es_gestion_social=es_gestion_social,
-            requiere_visita=requiere_visita,
-            fecha_programada_visita=fecha_programada_visita,
-            observaciones_sociales=observaciones_sociales,
-            primera_gestion=primera_gestion,
-            segunda_gestion=segunda_gestion,
-            fecha_visita=fecha_visita,
-            fecha_entrega_informe=fecha_entrega_informe,
-            tercera_gestion=tercera_gestion,
-            fecha_entrega_beneficio=fecha_entrega_beneficio,
-            ingreso_tubo=ingreso_tubo,
-            fecha_limite_tubo=fecha_compromiso,
-            area_apoyo_tubo=area_apoyo,
+        imagen_file = request.FILES.get('imagen_evidencia')
+        observacion_evidencia = request.POST.get('observacion_evidencia', '').strip()
+        delegacion_destino = (
+            delegacion_activa
+            or (funcionario_obj.id_delegacion if funcionario_obj else None)
+            or Delegacion.objects.filter(estado='Activa').first()
         )
 
-        # Si se decidió mandar a Tubo de Trabajo, crear y enlazar el compromiso
-        codigo_tubo_asignado = None
-        if ingreso_tubo:
-            compromiso = Compromiso.objects.create(
+        with transaction.atomic():
+            # Crear actividad/gestión unificada (o subgestión si tiene gestión padre)
+            actividad = Actividad(
                 usuario_creador=request.user if request.user.is_authenticated else None,
-                id_delegacion=delegacion_activa or (funcionario_obj.id_delegacion if funcionario_obj else Delegacion.objects.first()),
-                id_responsable=funcionario_obj,
-                id_actividad=actividad,
-                fecha_solicitud=fecha,
-                actividad=f"[{actividad.codigo}] {solicitud}",
-                tipo='EXT',
-                solicitante=solicitante or 'Vecino / Sector',
-                territorio=territorio or (delegacion_activa.nombre if delegacion_activa else ''),
-                responsable=responsable_nombre,
-                fecha_compromiso=fecha_compromiso,
-                area_apoyo=area_apoyo,
-                estado='INGRESADO',
-                observaciones=f"Gestión {actividad.codigo}: {accion}. Contacto: {telefono or 'N/A'}"
-            )
-            actividad.id_compromiso = compromiso
-            actividad.save(update_fields=['id_compromiso'])
-            codigo_tubo_asignado = compromiso.codigo
-
-        # Procesar imagen de evidencia adjunta al momento de crear (opcional)
-        imagen_file = request.FILES.get('imagen_evidencia')
-        if imagen_file:
-            Evidencia.objects.create(
-                id_actividad=actividad,
                 id_funcionario=funcionario_obj,
-                codigo=actividad.codigo_evidencia or f"EVI-{actividad.pk:05d}",
-                imagen=imagen_file,
-                archivo_ruta=imagen_file.name,
-                observacion=request.POST.get('observacion_evidencia', '').strip(),
-                estado_validacion='Pendiente',
+                id_delegacion=delegacion_destino,
+                id_gestion_padre=gestion_padre,
+                id_vecino=vecino_obj,
+                fecha=fecha,
+                solicitante=solicitante,
+                rut_solicitante=rut_solicitante,
+                telefono=telefono,
+                correo=correo,
+                direccion=direccion,
+                territorio=territorio,
+                contacto=solicitante,
+                id_tipo=tipo_obj,
+                id_subatencion=sub_obj,
+                solicitud=solicitud,
+                accion=accion,
+                responsable=responsable_nombre,
+                item_evaluacion=item_evaluacion,
+                estado=estado,
+                es_gestion_social=es_gestion_social,
+                requiere_visita=requiere_visita,
+                fecha_programada_visita=fecha_programada_visita,
+                observaciones_sociales=observaciones_sociales,
+                primera_gestion=primera_gestion,
+                segunda_gestion=segunda_gestion,
+                fecha_visita=fecha_visita,
+                fecha_entrega_informe=fecha_entrega_informe,
+                tercera_gestion=tercera_gestion,
+                fecha_entrega_beneficio=fecha_entrega_beneficio,
+                ingreso_tubo=ingreso_tubo,
+                fecha_limite_tubo=fecha_compromiso,
+                area_apoyo_tubo=area_apoyo,
             )
+            actividad._skip_evidencia_auto = bool(imagen_file)
+            actividad._skip_sync_compromiso = bool(ingreso_tubo)
+            actividad.save()
+
+            # Si se decidió mandar a Tubo de Trabajo, crear y enlazar el compromiso
+            codigo_tubo_asignado = None
+            if ingreso_tubo:
+                estado_tubo_inicial = 'REALIZADO' if estado == 'Realizado' else ('EN PROCESO' if estado == 'En Proceso' else 'INGRESADO')
+                compromiso = Compromiso(
+                    usuario_creador=request.user if request.user.is_authenticated else None,
+                    id_delegacion=delegacion_destino or Delegacion.objects.first(),
+                    id_responsable=funcionario_obj,
+                    id_actividad=actividad,
+                    fecha_solicitud=fecha,
+                    actividad=f"[{actividad.codigo}] {solicitud}",
+                    tipo='EXT',
+                    solicitante=solicitante or 'Vecino / Sector',
+                    territorio=territorio or (delegacion_destino.nombre if delegacion_destino else ''),
+                    responsable=responsable_nombre,
+                    fecha_compromiso=fecha_compromiso,
+                    area_apoyo=area_apoyo,
+                    estado=estado_tubo_inicial,
+                    observaciones=f"Gestión {actividad.codigo}: {accion}. Contacto: {telefono or 'N/A'}"
+                )
+                compromiso._skip_sync_actividad = True
+                compromiso.save()
+                actividad.id_compromiso = compromiso
+                Actividad.objects.filter(pk=actividad.pk).update(id_compromiso=compromiso)
+                codigo_tubo_asignado = compromiso.codigo
+
+            # Procesar imagen de evidencia adjunta al momento de crear (sin duplicar código)
+            if imagen_file:
+                ev_existente = actividad.evidencias.first()
+                if ev_existente:
+                    ev_existente.imagen = imagen_file
+                    ev_existente.archivo_ruta = imagen_file.name
+                    if observacion_evidencia:
+                        ev_existente.observacion = observacion_evidencia
+                    ev_existente.estado_validacion = 'En Revisión'
+                    ev_existente.save()
+                else:
+                    cod_evi = actividad.codigo_evidencia or f"EVI-{actividad.pk:05d}"
+                    if Evidencia.objects.filter(codigo=cod_evi).exists():
+                        cod_evi = f"{cod_evi}-{actividad.pk}"
+                    Evidencia.objects.create(
+                        id_actividad=actividad,
+                        id_funcionario=funcionario_obj,
+                        codigo=cod_evi,
+                        imagen=imagen_file,
+                        archivo_ruta=imagen_file.name,
+                        observacion=observacion_evidencia,
+                        estado_validacion='En Revisión',
+                    )
 
         if gestion_padre:
             msg = f'¡Subgestión de seguimiento guardada exitosamente! Se ha asignado Código {actividad.codigo} vinculada a la Gestión Principal {gestion_padre.codigo}.'
@@ -696,7 +742,16 @@ def editar_actividad(request, actividad_id):
                     if func_asig:
                         actividad.id_funcionario = func_asig
                         actividad.responsable = func_asig.nombre
-            
+
+            # Derivación o actualización de Tubo de Trabajo
+            ingreso_tubo_post = bool(request.POST.get('ingreso_tubo') in ('SI', 'si', 'on', 'true', '1'))
+            fecha_compromiso_post = request.POST.get('fecha_compromiso') or None
+            area_apoyo_post = request.POST.get('area_apoyo', '').strip()
+            if 'ingreso_tubo_present' in request.POST:
+                actividad.ingreso_tubo = ingreso_tubo_post
+                actividad.fecha_limite_tubo = fecha_compromiso_post
+                actividad.area_apoyo_tubo = area_apoyo_post
+
             # Sincronización con Tubo de Trabajo (Compromiso)
             if actividad.id_compromiso:
                 comp = actividad.id_compromiso
@@ -704,10 +759,15 @@ def editar_actividad(request, actividad_id):
                 comp.solicitante = actividad.solicitante or comp.solicitante
                 comp.territorio = actividad.territorio or comp.territorio
                 comp.responsable = actividad.responsable
-                if actividad.estado == 'Realizado':
+                comp.id_responsable = actividad.id_funcionario
+                if 'ingreso_tubo_present' in request.POST:
+                    comp.fecha_compromiso = fecha_compromiso_post
+                    comp.area_apoyo = area_apoyo_post
+                if actividad.estado in ('Realizado', 'Cerrado'):
                     comp.estado = 'REALIZADO'
-                elif actividad.estado == 'En Proceso' and comp.estado == 'INGRESADO':
+                elif actividad.estado == 'En Proceso' and comp.estado in ('INGRESADO', 'PENDIENTE'):
                     comp.estado = 'EN PROCESO'
+                comp._skip_sync_actividad = True
                 comp.save()
 
             actividad.save()
@@ -1216,9 +1276,9 @@ def detalle_evidencia(request, evidencia_id):
                 f'La evidencia ha sido devuelta al funcionario con las observaciones para su subsanación.'
             )
         elif dictamen == 'Rechazada':
-            messages.error(
+            messages.warning(
                 request,
-                f'La evidencia {evidencia.codigo} ha sido RECHAZADA. No es computable para el cumplimiento de metas.'
+                f'Dictamen registrado: La evidencia {evidencia.codigo} ha sido RECHAZADA. No es computable para el cumplimiento de metas.'
             )
         else:
             messages.info(

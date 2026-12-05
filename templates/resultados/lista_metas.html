@@ -12,9 +12,11 @@
     {% if es_admin or es_supervisor %}
     <a href="{% url 'resultados:asignacion_crear' %}" class="btn-primario-sgr" style="font-size: 0.88rem; padding: 8px 14px;">+ Asignar Meta</a>
     <a href="{% url 'resultados:asignaciones_lista' %}" class="btn-secundario" style="font-size: 0.88rem;">Planificación de Metas</a>
-    {% endif %}
     <a href="/resultados/tablero/1/" class="btn-secundario" style="font-size: 0.88rem;">Tablero Delegación</a>
     <a href="/resultados/informe/" class="btn-principal" style="font-size: 0.88rem;">Informe Ejecutivo</a>
+    {% elif funcionario_propio %}
+    <a href="{% url 'resultados:resultado_persona' funcionario_propio.pk %}" class="btn-principal" style="font-size: 0.88rem;">Ver Mi Ficha SGR Completa</a>
+    {% endif %}
   </div>
 </div>
 

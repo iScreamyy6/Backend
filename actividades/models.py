@@ -257,6 +257,45 @@ class Actividad(models.Model):
         try:
             from agenda.models import Compromiso
             comp = self.id_compromiso or Compromiso.objects.filter(id_actividad=self).first()
+            mapa_estados = {
+                'Realizado': 'REALIZADO',
+                'Cerrado': 'REALIZADO',
+                'En Proceso': 'EN PROCESO',
+                'Pendiente': 'PENDIENTE',
+            }
+            if not comp and self.ingreso_tubo:
+                delegacion_comp = (
+                    (self.id_funcionario.id_delegacion if (self.id_funcionario and self.id_funcionario.id_delegacion) else None)
+                    or self.id_delegacion
+                    or Delegacion.objects.filter(estado='Activa').first()
+                    or Delegacion.objects.first()
+                )
+                if delegacion_comp:
+                    estado_inicial = mapa_estados.get(self.estado, 'INGRESADO')
+                    if self.estado == 'Pendiente':
+                        estado_inicial = 'INGRESADO'
+                    comp = Compromiso(
+                        usuario_creador=self.usuario_creador,
+                        id_delegacion=delegacion_comp,
+                        id_responsable=self.id_funcionario,
+                        id_actividad=self,
+                        fecha_solicitud=self.fecha,
+                        actividad=f"[{self.codigo}] {self.solicitud}",
+                        tipo='EXT',
+                        solicitante=self.solicitante or self.contacto or 'Vecino / Sector',
+                        territorio=self.territorio or delegacion_comp.nombre,
+                        responsable=self.responsable or (self.id_funcionario.nombre if self.id_funcionario else 'Sin asignar'),
+                        fecha_compromiso=self.fecha_limite_tubo,
+                        area_apoyo=self.area_apoyo_tubo or '',
+                        estado=estado_inicial,
+                        observaciones=f"Gestión {self.codigo}: {self.accion}. Contacto: {self.telefono or 'N/A'}"
+                    )
+                    comp._skip_sync_actividad = True
+                    comp.save()
+                    self.id_compromiso = comp
+                    Actividad.objects.filter(pk=self.pk).update(id_compromiso=comp)
+                    return
+
             if comp:
                 if not self.id_compromiso_id:
                     self.id_compromiso = comp
@@ -264,12 +303,9 @@ class Actividad(models.Model):
                 if comp.id_actividad_id != self.pk:
                     Compromiso.objects.filter(pk=comp.pk).update(id_actividad=self)
 
-                mapa_estados = {
-                    'Realizado': 'REALIZADO',
-                    'En Proceso': 'EN PROCESO',
-                    'Pendiente': 'PENDIENTE',
-                }
                 nuevo_estado_comp = mapa_estados.get(self.estado, 'PENDIENTE')
+                if self.estado == 'Pendiente' and comp.estado == 'INGRESADO':
+                    nuevo_estado_comp = 'INGRESADO'
                 if comp.estado != nuevo_estado_comp:
                     comp.estado = nuevo_estado_comp
                     Compromiso.objects.filter(pk=comp.pk).update(estado=nuevo_estado_comp)

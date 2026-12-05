@@ -484,6 +484,7 @@
           <a href="/actividades/nueva/" class="btn-principal" style="font-size: 0.8rem; padding: 6px 12px; background: #0d6efd;">+ Registrar Gestión</a>
           <a href="/actividades/" class="btn-secundario" style="font-size: 0.8rem; padding: 6px 12px;">Mis Gestiones</a>
           <a href="/agenda/resumen/" class="btn-secundario" style="font-size: 0.8rem; padding: 6px 12px; font-weight: 700;">Mi Tablero Kanban</a>
+          <a href="{% if mi_funcionario_obj %}{% url 'resultados:resultado_persona' mi_funcionario_obj.pk %}{% else %}/resultados/{% endif %}" class="btn-secundario" style="font-size: 0.8rem; padding: 6px 12px; font-weight: 700; color: var(--rojo-serena); border-color: var(--rojo-serena);">Mi Progreso Metas</a>
       </div>
   </div>
 
@@ -509,6 +510,87 @@
           <div class="kpi-valor" style="color: {% if mis_tubo_atrasados > 0 %}#c0392b{% else %}#198754{% endif %};">{{ mis_tubo_atrasados }}</div>
           <span class="kpi-detalle">{% if mis_tubo_atrasados > 0 %}Requieren reactivación{% else %}Al día, sin atrasos{% endif %}</span>
       </div>
+      <div class="dashboard-kpi-card" style="border-left-color: {% if mi_semaforo == 'verde' %}#198754{% elif mi_semaforo == 'amarillo' %}#d49320{% else %}var(--rojo-serena){% endif %};">
+          <span class="kpi-etiqueta">Cumplimiento Metas SGR</span>
+          <div class="kpi-valor" style="color: {% if mi_semaforo == 'verde' %}#198754{% elif mi_semaforo == 'amarillo' %}#b45309{% else %}var(--rojo-serena){% endif %};">{{ mi_cumplimiento_total }}%</div>
+          <span class="kpi-detalle">{{ mis_metas_items|length }} metas asignadas</span>
+      </div>
+  </div>
+
+  <!-- Mi Progreso en Metas Institucionales SGR -->
+  <div class="dashboard-seccion-card" style="margin-bottom: 22px; border-left: 4px solid {% if mi_semaforo == 'verde' %}#198754{% elif mi_semaforo == 'amarillo' %}#d49320{% else %}var(--rojo-serena){% endif %};">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+          <div>
+              <h3 style="margin: 0; color: #1e293b;">Mi Progreso en Metas Institucionales (SGR)</h3>
+              <span style="font-size: 0.78rem; color: #64748b;">
+                  {% if mi_periodo_vigente %}Período activo: <strong>{{ mi_periodo_vigente.nombre }}</strong> • {% endif %}
+                  Solo contabilizan gestiones cuya evidencia fotográfica esté <strong>Aprobada</strong> como <strong>Cuantitativa</strong>.
+              </span>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+              <a href="/resultados/" class="btn-secundario" style="font-size: 0.78rem; padding: 5px 10px;">Semáforo de Mis Metas</a>
+              {% if mi_funcionario_obj %}
+              <a href="{% url 'resultados:resultado_persona' mi_funcionario_obj.pk %}" class="btn-principal" style="font-size: 0.78rem; padding: 5px 12px;">Ver Mi Ficha SGR Completa →</a>
+              {% endif %}
+          </div>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px;">
+              <span>Avance Global Ponderado</span>
+              <span>{{ mi_cumplimiento_total }}% / 100%</span>
+          </div>
+          <div class="barra-progreso-fondo" style="height: 10px; background: #e5e7eb; border-radius: 5px; overflow: hidden;">
+              <div class="barra-progreso-relleno {% if mi_semaforo == 'verde' %}optimo{% elif mi_semaforo == 'amarillo' %}alerta{% else %}critico{% endif %}" style="width: {{ mi_cumplimiento_barra }}%; height: 100%;"></div>
+          </div>
+      </div>
+
+      {% if mis_metas_items %}
+      <div style="overflow-x: auto;">
+          <table class="tabla-dashboard">
+              <thead>
+                  <tr>
+                      <th>Ítem de Meta</th>
+                      <th style="text-align: center;">Gestiones Validadas</th>
+                      <th style="text-align: center;">Ponderación</th>
+                      <th style="text-align: center;">Valor / Gestión</th>
+                      <th style="min-width: 150px;">Progreso</th>
+                      <th style="text-align: center;">Semáforo</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  {% for m in mis_metas_items %}
+                  <tr>
+                      <td><strong>{{ m.item }}</strong></td>
+                      <td style="text-align: center;"><strong>{{ m.avance_actual }}</strong> / {{ m.meta_periodo }}</td>
+                      <td style="text-align: center;">{{ m.ponderador }}%</td>
+                      <td style="text-align: center; color: var(--rojo-serena); font-weight: 700;">+{{ m.valor_gestion_ponderado }}%</td>
+                      <td>
+                          <div style="display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; margin-bottom: 2px;">
+                              <span>{{ m.pct_cumplimiento }}%</span>
+                              <span>Pond: {{ m.cumplimiento_ponderado }}%</span>
+                          </div>
+                          <div class="barra-progreso-mini">
+                              <div class="barra-progreso-fill" style="width: {{ m.pct_cumplimiento_barra }}%; background: {% if m.estado_semaforo == 'verde' %}#198754{% elif m.estado_semaforo == 'amarillo' %}#d49320{% else %}var(--rojo-serena){% endif %};"></div>
+                          </div>
+                      </td>
+                      <td style="text-align: center;">
+                          {% if m.estado_semaforo == 'verde' %}
+                          <span class="estado estado-optimo" style="font-size: 0.72rem; padding: 2px 7px;">ÓPTIMO</span>
+                          {% elif m.estado_semaforo == 'amarillo' %}
+                          <span class="estado estado-alerta" style="font-size: 0.72rem; padding: 2px 7px;">ALERTA</span>
+                          {% else %}
+                          <span class="estado estado-critico" style="font-size: 0.72rem; padding: 2px 7px;">CRÍTICO</span>
+                          {% endif %}
+                      </td>
+                  </tr>
+                  {% endfor %}
+              </tbody>
+          </table>
+      </div>
+      {% else %}
+      <p style="margin: 0; font-size: 0.85rem; color: var(--muted);">Aún no tienes metas trimestrales asignadas para el período vigente.</p>
+      {% endif %}
   </div>
 
   <!-- Alerta si tiene compromisos atrasados -->

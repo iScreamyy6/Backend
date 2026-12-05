@@ -164,6 +164,33 @@
       {% endif %}
     </div>
 
+    <!-- Sección de Derivación al Tubo de Trabajo (Kanban) -->
+    <input type="hidden" name="ingreso_tubo_present" value="1">
+    <div style="background: #f0f7ff; border: 1.5px solid #b6d4fe; border-radius: 6px; padding: 14px 18px; margin-bottom: 22px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+        <div>
+          <strong style="color: #0d6efd; font-size: 0.94rem;">Tubo de Trabajo (Tablero Kanban)</strong>
+          <div style="font-size: 0.78rem; color: #495057;">Derive esta gestión al Tablero Kanban o actualice su plazo comprometido.</div>
+        </div>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; color: #0d6efd; background: #cfe2ff; padding: 5px 12px; border-radius: 5px;">
+          <input type="checkbox" id="toggleTuboEdit" name="ingreso_tubo" value="SI" {% if actividad.ingreso_tubo %}checked{% endif %}>
+          Incluir en Tubo de Trabajo
+        </label>
+      </div>
+      <div id="seccionTuboEdit" style="display: {% if actividad.ingreso_tubo %}grid{% else %}none{% endif %}; grid-template-columns: 1fr 1fr; gap: 14px; border-top: 1px dashed #b6d4fe; padding-top: 12px;">
+        <div>
+          <label style="display: block; font-weight: 700; font-size: 0.82rem; margin-bottom: 4px; color: #0d6efd;">Fecha Límite / Comprometida</label>
+          <input type="date" name="fecha_compromiso" value="{{ actividad.fecha_limite_tubo|date:'Y-m-d'|default:actividad.id_compromiso.fecha_compromiso|date:'Y-m-d'|default:'' }}"
+                 style="width: 100%; padding: 7px 10px; border: 1px solid #b6d4fe; border-radius: 4px; font-size: 0.88rem;">
+        </div>
+        <div>
+          <label style="display: block; font-weight: 700; font-size: 0.82rem; margin-bottom: 4px; color: #0d6efd;">Área de Apoyo</label>
+          <input type="text" name="area_apoyo" value="{{ actividad.area_apoyo_tubo|default:actividad.id_compromiso.area_apoyo|default:'' }}" placeholder="Ej: Tránsito, Alumbrado, Aseo"
+                 style="width: 100%; padding: 7px 10px; border: 1px solid #b6d4fe; border-radius: 4px; font-size: 0.88rem;">
+        </div>
+      </div>
+    </div>
+
     <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--linea); padding-top: 18px;">
       <a href="{% url 'actividades:lista_actividades' %}" class="btn-secundario" style="padding: 10px 20px;">Cancelar</a>
       <button type="submit" class="btn-principal" style="padding: 10px 24px; font-weight: 700; background: var(--rojo-serena); border: none; border-radius: 4px; color: white; cursor: pointer;">
@@ -172,4 +199,15 @@
     </div>
   </form>
 </div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const t = document.getElementById('toggleTuboEdit');
+    const s = document.getElementById('seccionTuboEdit');
+    if (t && s) {
+      t.addEventListener('change', function () {
+        s.style.display = this.checked ? 'grid' : 'none';
+      });
+    }
+  });
+</script>
 {% endblock %}

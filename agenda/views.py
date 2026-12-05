@@ -248,17 +248,31 @@ def resumen_agenda(request):
     )
     es_todas = (str(delegacion_activa_id).strip().upper() in ('TODAS', '0')) if es_admin_usuario else False
 
+    # Sincronización preventiva: asegurar que toda gestión marcada ingreso_tubo=True tenga su Compromiso en Kanban
+    from actividades.models import Actividad as _ActividadTubo
+    for act_sin_comp in _ActividadTubo.objects.filter(
+        ingreso_tubo=True, id_compromiso__isnull=True, compromisos_tubo__isnull=True
+    ):
+        act_sin_comp._sincronizar_compromiso()
+
     compromisos = Compromiso.objects.select_related(
         'id_delegacion', 'id_responsable', 'id_actividad', 'usuario_creador'
     )
+    es_admin_grp = user.is_authenticated and (
+        user.is_superuser or user.groups.filter(name='Administrador').exists()
+    )
+    es_supervisor_grp = user.is_authenticated and (
+        es_admin_grp or user.groups.filter(name='Supervisor').exists()
+    )
+
     if es_admin_usuario:
         if not es_todas and delegacion_activa_id:
             try:
                 compromisos = compromisos.filter(id_delegacion_id=int(delegacion_activa_id))
             except (ValueError, TypeError):
                 pass
-    else:
-        # Supervisores, Delegados y Funcionarios: restringir estrictamente a su delegación correspondiente
+    elif es_supervisor_grp:
+        # Supervisores y Delegados: restringir a su delegación correspondiente
         del_propia_id = None
         if perfil and perfil.delegacion_activa:
             del_propia_id = perfil.delegacion_activa_id
@@ -277,24 +291,16 @@ def resumen_agenda(request):
                 compromisos = compromisos.filter(id_delegacion_id=int(delegacion_activa_id))
             except (ValueError, TypeError):
                 pass
-
-    # ── Filtro por usuario Administrativo: solo sus propios compromisos ───────
-    if user.is_authenticated:
-        es_admin_grp = (
-            user.is_superuser
-            or user.groups.filter(name='Administrador').exists()
-        )
-        es_supervisor_grp = (
-            es_admin_grp
-            or user.groups.filter(name='Supervisor').exists()
-        )
-        if not es_supervisor_grp:
-            func_propio = Funcionario.objects.filter(user=user).first()
-            q_propio = Q(usuario_creador=user)
-            if func_propio:
-                q_propio |= Q(id_responsable=func_propio)
-            compromisos = compromisos.filter(q_propio)
-    # ──────────────────────────────────────────────────────────────────────────
+    else:
+        # Administrativo / Funcionario: ve siempre sus propios compromisos (creados o asignados a él),
+        # independientemente de qué delegación estuviera seleccionada al momento de asignarlos.
+        func_propio = Funcionario.objects.filter(user=user).first()
+        q_propio = Q(usuario_creador=user) | Q(id_actividad__usuario_creador=user)
+        if func_propio:
+            q_propio |= Q(id_responsable=func_propio) | Q(id_actividad__id_funcionario=func_propio)
+        if user.get_full_name():
+            q_propio |= Q(responsable__iexact=user.get_full_name().strip())
+        compromisos = compromisos.filter(q_propio)
 
     # ── Filtros opcionales del Tablero Kanban (Búsqueda, Responsable, Área de Apoyo) ──
     filtro_q = request.GET.get('q', '').strip()
@@ -329,19 +335,25 @@ def resumen_agenda(request):
 
     # Columna Atrasado: compromisos con fecha_compromiso vencida que NO esten Realizados
     ESTADOS_ACTIVOS = {'INGRESADO', 'PENDIENTE', 'EN PROCESO'}
+    for c in lista_compromisos_eval:
+        c._estado_norm = (c.estado or 'INGRESADO').strip().upper()
+
     col_atrasados = [
         c for c in lista_compromisos_eval
-        if c.estado in ESTADOS_ACTIVOS
+        if c._estado_norm in ESTADOS_ACTIVOS
         and c.fecha_compromiso is not None
         and c.fecha_compromiso < hoy
     ]
     ids_atrasados = {c.pk for c in col_atrasados}
 
     # Excluir de columnas normales los que ya aparecen en Atrasado
-    col_ingresados = [c for c in lista_compromisos_eval if c.estado == 'INGRESADO' and c.pk not in ids_atrasados]
-    col_pendientes = [c for c in lista_compromisos_eval if c.estado == 'PENDIENTE' and c.pk not in ids_atrasados]
-    col_proceso = [c for c in lista_compromisos_eval if c.estado == 'EN PROCESO' and c.pk not in ids_atrasados]
-    col_realizados = [c for c in lista_compromisos_eval if c.estado == 'REALIZADO']
+    col_ingresados = [
+        c for c in lista_compromisos_eval
+        if c._estado_norm not in {'PENDIENTE', 'EN PROCESO', 'REALIZADO'} and c.pk not in ids_atrasados
+    ]
+    col_pendientes = [c for c in lista_compromisos_eval if c._estado_norm == 'PENDIENTE' and c.pk not in ids_atrasados]
+    col_proceso = [c for c in lista_compromisos_eval if c._estado_norm == 'EN PROCESO' and c.pk not in ids_atrasados]
+    col_realizados = [c for c in lista_compromisos_eval if c._estado_norm == 'REALIZADO']
 
     total_realizados = len(col_realizados)
     tasa_resolucion = round((total_realizados / total * 100) if total > 0 else 0, 1)

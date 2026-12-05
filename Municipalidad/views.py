@@ -224,6 +224,36 @@ def inicio(request):
             social_fichas = Actividad.objects.filter(q_user_ges, es_gestion_social=True).count()
             social_visitas_pendientes = Actividad.objects.filter(q_user_ges, es_gestion_social=True, requiere_visita=True, fecha_visita__isnull=True).count()
 
+        # Progreso personal en Metas SGR (para que el funcionario visualice su avance desde el inicio)
+        from resultados.models import MetaFuncionario
+        from resultados.views import calcular_avance_meta, obtener_periodo_vigente
+
+        mi_periodo_vigente = obtener_periodo_vigente()
+        mis_metas_items = []
+        mi_cumplimiento_total = 0.0
+        mi_cumplimiento_barra = 0.0
+        mi_semaforo = 'rojo'
+
+        if _func_propio_adm:
+            metas_func_qs = MetaFuncionario.objects.filter(id_funcionario=_func_propio_adm).select_related(
+                'id_funcionario', 'id_periodo', 'usuario_registro'
+            ).order_by('item')
+            if mi_periodo_vigente and metas_func_qs.filter(id_periodo=mi_periodo_vigente).exists():
+                metas_func_qs = metas_func_qs.filter(id_periodo=mi_periodo_vigente)
+            mis_metas_items = [calcular_avance_meta(m) for m in metas_func_qs]
+            if mis_metas_items:
+                bono_m = sum(m['felicitaciones'] for m in mis_metas_items) * 10
+                penal_m = sum(m['reclamos'] for m in mis_metas_items) * 25
+                base_m = sum(m['cumplimiento_ponderado'] for m in mis_metas_items)
+                mi_cumplimiento_total = round(min(max(base_m + bono_m - penal_m, 0.0), 150.0), 1)
+                mi_cumplimiento_barra = min(mi_cumplimiento_total, 100.0)
+                if mi_cumplimiento_total >= 80.0:
+                    mi_semaforo = 'verde'
+                elif mi_cumplimiento_total >= 60.0:
+                    mi_semaforo = 'amarillo'
+                else:
+                    mi_semaforo = 'rojo'
+
         contexto.update({
             'mis_gestiones_total': mis_gestiones_total,
             'mis_gestiones_mes': mis_gestiones_mes,
@@ -237,6 +267,12 @@ def inicio(request):
             'mis_ultimas_gestiones': mis_ultimas_gestiones,
             'social_fichas': social_fichas,
             'social_visitas_pendientes': social_visitas_pendientes,
+            'mi_funcionario_obj': _func_propio_adm,
+            'mi_periodo_vigente': mi_periodo_vigente,
+            'mis_metas_items': mis_metas_items,
+            'mi_cumplimiento_total': mi_cumplimiento_total,
+            'mi_cumplimiento_barra': mi_cumplimiento_barra,
+            'mi_semaforo': mi_semaforo,
         })
 
     return render(request, 'inicio.html', contexto)

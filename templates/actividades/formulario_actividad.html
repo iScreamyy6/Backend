@@ -396,6 +396,17 @@
       });
     }
 
+    const formGestion = document.getElementById('formGestion');
+    if (formGestion) {
+      formGestion.addEventListener('submit', function () {
+        const submitBtn = formGestion.querySelector('button[type="submit"]');
+        if (submitBtn && !submitBtn.disabled) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Guardando Gestión...';
+        }
+      });
+    }
+
     if (tipoSelect) {
       tipoSelect.addEventListener('change', function () {
         cargarSubatenciones(this.value, null);

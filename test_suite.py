@@ -69,22 +69,29 @@ def limpiar_residuos_suite():
     # 4. Atenciones Ciudadanas de prueba
     AtencionCiudadana.objects.filter(Q(solicitante__in=['Pedro Almonte Valdés', 'Beatriz Ossa Manríquez']) | Q(rut_solicitante__in=['15.987.654-3', '14.223.344-5'])).delete()
 
-    # 5. Gestiones / Actividades de prueba
-    Actividad.objects.filter(
-        Q(solicitante__in=['Pedro Almonte Valdés', 'Marta Henríquez', 'Guillermo Cortés Núñez', 'Beatriz Ossa Manríquez', 'Vecino API Test']) |
-        Q(contacto__in=['Pedro Almonte Valdés', 'Marta Henríquez', 'Guillermo Cortés Núñez', 'Beatriz Ossa Manríquez', 'Vecino API Test']) |
+    # 5. Gestiones / Actividades de prueba (eliminando archivos adjuntos temporales si existen)
+    acts_test = Actividad.objects.filter(
+        Q(solicitante__in=['Pedro Almonte Valdés', 'Marta Henríquez', 'Guillermo Cortés Núñez', 'Beatriz Ossa Manríquez', 'Vecino API Test', 'Vecino Evidencia Simultanea']) |
+        Q(contacto__in=['Pedro Almonte Valdés', 'Marta Henríquez', 'Guillermo Cortés Núñez', 'Beatriz Ossa Manríquez', 'Vecino API Test', 'Vecino Evidencia Simultanea']) |
         Q(solicitud__icontains='Pasaje Las Rosas') |
         Q(solicitud__icontains='Sector Las Rosas') |
-        Q(solicitud__icontains='Evaluación social urgente y derivación')
-    ).delete()
+        Q(solicitud__icontains='Evaluación social urgente y derivación') |
+        Q(solicitud__icontains='Prueba Evidencia Simultanea')
+    )
+    for act_t in acts_test:
+        for ev_t in act_t.evidencias.all():
+            if ev_t.imagen:
+                ev_t.imagen.delete(save=False)
+    acts_test.delete()
 
     # 6. Compromisos de prueba
     Compromiso.objects.filter(
-        Q(solicitante__in=['Vecino Atrasado', 'Marta Henríquez', 'Junta de Vecinos El Brillador', 'Guillermo Cortés Núñez', 'Beatriz Ossa Manríquez']) |
+        Q(solicitante__in=['Vecino Atrasado', 'Marta Henríquez', 'Junta de Vecinos El Brillador', 'Guillermo Cortés Núñez', 'Beatriz Ossa Manríquez', 'Vecino Evidencia Simultanea']) |
         Q(actividad__icontains='reductores de velocidad') |
         Q(actividad__icontains='Compromiso Atrasado Suite Test') |
         Q(actividad__icontains='Pasaje Las Rosas') |
-        Q(actividad__icontains='Evaluación social urgente')
+        Q(actividad__icontains='Evaluación social urgente') |
+        Q(actividad__icontains='Prueba Evidencia Simultanea')
     ).delete()
 
     # 7. Gestión Social de prueba
@@ -1010,6 +1017,89 @@ try:
     r_api_vec_busq = c.get('/api/vecinos/buscar/?q=1')
     assert r_api_vec_busq.status_code == 200
     print('[OK] Endpoints auxiliares de API (Cascada de Subatenciones, Territorios y Búsqueda Vecinos) OK')
+
+    # ==============================================================================
+    # 16B. REGRESIÓN: GESTIÓN+EVIDENCIA, RECHAZO SIN ERROR, KANBAN Y METAS FUNC.
+    # ==============================================================================
+    print('\n--- PRUEBAS DE REGRESIÓN (EVIDENCIA SIMULTÁNEA, RECHAZO, KANBAN Y METAS FUNCIONARIO) ---')
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    img_dummy = SimpleUploadedFile(
+        'prueba_simultanea_suite.png',
+        b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15c4\x00\x00\x00\rIDATx\x9cc`\x00\x00\x00\x02\x00\x01H\xaf\xa4q\x00\x00\x00\x00IEND\xaeB`\x82',
+        content_type='image/png',
+    )
+    f_flash = Funcionario.objects.filter(user__username='flash').first() or Funcionario.objects.first()
+    r_sim = c.post('/actividades/nueva/', {
+        'fecha': timezone.now().date().strftime('%Y-%m-%d'),
+        'responsable': f_flash.nombre,
+        'id_funcionario': f_flash.pk,
+        'solicitante': 'Vecino Evidencia Simultanea',
+        'item_evaluacion': 'ATENCION DE USUARIO TELEFONO Y PRESENCIAL',
+        'estado': 'Pendiente',
+        'solicitud': 'Prueba Evidencia Simultanea con carga de foto directa',
+        'accion': 'Inspección inmediata en terreno con respaldo fotográfico',
+        'observacion_evidencia': 'Foto subida al crear gestión',
+        'imagen_evidencia': img_dummy,
+    })
+    assert r_sim.status_code == 302, f'Error al crear gestión con evidencia simultánea: {r_sim.status_code}'
+    act_sim = Actividad.objects.filter(solicitante='Vecino Evidencia Simultanea').first()
+    assert act_sim is not None
+    assert act_sim.evidencias.count() == 1, 'Debe crear exactamente 1 evidencia sin duplicar'
+    ev_sim = act_sim.evidencias.first()
+    assert bool(ev_sim.imagen), 'La imagen no quedó adjuntada en la evidencia'
+    assert ev_sim.estado_validacion == 'En Revisión'
+    print(f'[OK] Gestión + Evidencia simultánea creada sin errores ({act_sim.codigo} / {ev_sim.codigo})')
+
+    # Rechazo de evidencia no debe mostrar "Error en Operación" (usa warning, no error)
+    r_rech = c.post(f'/actividades/evidencia/{ev_sim.pk}/', {
+        'dictamen': 'Rechazada',
+        'tipo_impacto': 'Cuantitativa',
+        'observaciones': 'Fotografía borrosa no corresponde al domicilio reportado.',
+    }, follow=True)
+    assert r_rech.status_code == 200
+    ev_sim.refresh_from_db()
+    assert ev_sim.estado_validacion == 'Rechazada'
+    rech_html = r_rech.content.decode('utf-8')
+    assert 'Error en Operación' not in rech_html, 'El rechazo sigue disparando modal de Error en Operación'
+    assert 'Dictamen registrado' in rech_html
+    print('[OK] Rechazo de evidencia registrado sin alerta falsa de error')
+
+    # Derivar al Tubo desde Editar y verificar visibilidad en Kanban para el funcionario asignado
+    assert act_sim.ingreso_tubo is False
+    r_ed_tubo = c.post(f'/actividades/editar/{act_sim.pk}/', {
+        'fecha': act_sim.fecha.strftime('%Y-%m-%d'),
+        'estado': 'En Proceso',
+        'solicitud': act_sim.solicitud,
+        'accion': act_sim.accion,
+        'item_evaluacion': act_sim.item_evaluacion,
+        'id_funcionario': f_flash.pk,
+        'ingreso_tubo_present': '1',
+        'ingreso_tubo': 'SI',
+        'fecha_compromiso': (timezone.now().date() + timedelta(days=3)).strftime('%Y-%m-%d'),
+        'area_apoyo': 'Operaciones',
+    })
+    assert r_ed_tubo.status_code == 302
+    act_sim.refresh_from_db()
+    assert act_sim.ingreso_tubo is True and act_sim.id_compromiso is not None
+
+    if f_flash.user:
+        c_fl = Client(SERVER_NAME='localhost')
+        c_fl.force_login(f_flash.user)
+        r_kb_fl = c_fl.get('/agenda/resumen/')
+        assert r_kb_fl.status_code == 200
+        assert act_sim.id_compromiso.codigo in r_kb_fl.content.decode('utf-8'), 'No aparece en Kanban del funcionario'
+        print(f'[OK] Gestión derivada desde Editar visible en Tablero Kanban del funcionario ({act_sim.id_compromiso.codigo})')
+
+        # Progreso de metas visible en Dashboard y barra de navegación del funcionario
+        r_home_fl = c_fl.get('/')
+        assert r_home_fl.status_code == 200
+        home_fl_html = r_home_fl.content.decode('utf-8')
+        assert 'Mi Progreso en Metas Institucionales' in home_fl_html
+        assert 'Mis Metas' in home_fl_html
+        r_res_fl = c_fl.get('/resultados/')
+        assert r_res_fl.status_code == 200
+        print('[OK] Funcionario visualiza su progreso en Metas SGR desde Dashboard y menú superior')
 
 finally:
     # ==============================================================================

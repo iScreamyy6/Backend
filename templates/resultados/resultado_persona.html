@@ -9,11 +9,11 @@
     <h1>Ficha de Desempeño: {{ persona.nombre }}</h1>
   </div>
   <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-    <a href="{% url 'resultados:lista_metas' %}" class="btn-secundario">Semáforo General</a>
+    <a href="{% url 'resultados:lista_metas' %}" class="btn-secundario">{% if es_admin_coord %}Semáforo General{% else %}Mis Metas{% endif %}</a>
     {% if es_admin_coord %}
     <a href="{% url 'resultados:asignaciones_lista' %}?funcionario={{ persona.id }}" class="btn-secundario">Metas del Funcionario</a>
-    {% endif %}
     <a href="/resultados/tablero/1/" class="btn-secundario">Tablero Delegación</a>
+    {% endif %}
   </div>
 </div>
 
