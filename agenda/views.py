@@ -333,23 +333,26 @@ def resumen_agenda(request):
     total = len(lista_compromisos_eval)
     hoy = timezone.now().date()
 
-    # Columna Atrasado: compromisos con fecha_compromiso vencida que NO esten Realizados
+    # Columna Atrasado: compromisos con estado ATRASADO o fecha_compromiso vencida sin Realizar
     ESTADOS_ACTIVOS = {'INGRESADO', 'PENDIENTE', 'EN PROCESO'}
     for c in lista_compromisos_eval:
         c._estado_norm = (c.estado or 'INGRESADO').strip().upper()
 
     col_atrasados = [
         c for c in lista_compromisos_eval
-        if c._estado_norm in ESTADOS_ACTIVOS
-        and c.fecha_compromiso is not None
-        and c.fecha_compromiso < hoy
+        if c._estado_norm == 'ATRASADO'
+        or (
+            c._estado_norm in ESTADOS_ACTIVOS
+            and c.fecha_compromiso is not None
+            and c.fecha_compromiso < hoy
+        )
     ]
     ids_atrasados = {c.pk for c in col_atrasados}
 
     # Excluir de columnas normales los que ya aparecen en Atrasado
     col_ingresados = [
         c for c in lista_compromisos_eval
-        if c._estado_norm not in {'PENDIENTE', 'EN PROCESO', 'REALIZADO'} and c.pk not in ids_atrasados
+        if c._estado_norm not in {'PENDIENTE', 'EN PROCESO', 'ATRASADO', 'REALIZADO'} and c.pk not in ids_atrasados
     ]
     col_pendientes = [c for c in lista_compromisos_eval if c._estado_norm == 'PENDIENTE' and c.pk not in ids_atrasados]
     col_proceso = [c for c in lista_compromisos_eval if c._estado_norm == 'EN PROCESO' and c.pk not in ids_atrasados]
@@ -395,7 +398,13 @@ def cambiar_estado_compromiso(request, compromiso_id, nuevo_estado):
         )
         return redirect('agenda:resumen_agenda')
 
-    estados_validos = {'INGRESADO': 'Ingresado', 'PENDIENTE': 'Pendiente', 'EN PROCESO': 'En Proceso', 'REALIZADO': 'Realizado'}
+    estados_validos = {
+        'INGRESADO': 'Ingresado',
+        'PENDIENTE': 'Pendiente',
+        'EN PROCESO': 'En Proceso',
+        'ATRASADO': 'Atrasado',
+        'REALIZADO': 'Realizado',
+    }
 
     estado_upper = nuevo_estado.upper()
     if estado_upper in estados_validos:
@@ -431,12 +440,13 @@ def cambiar_estado_compromiso(request, compromiso_id, nuevo_estado):
                 actividades_a_actualizar.append(act)
 
         mapa_estados_actividad = {
-            'REALIZADO': 'Realizado',
-            'EN PROCESO': 'En Proceso',
+            'INGRESADO': 'Ingresado',
             'PENDIENTE': 'Pendiente',
-            'INGRESADO': 'Pendiente',
+            'EN PROCESO': 'En Proceso',
+            'ATRASADO': 'Atrasado',
+            'REALIZADO': 'Realizado',
         }
-        nuevo_est_act = mapa_estados_actividad.get(estado_upper, 'Pendiente')
+        nuevo_est_act = mapa_estados_actividad.get(estado_upper, 'Ingresado')
         for act in actividades_a_actualizar:
             if act.estado != nuevo_est_act:
                 act.estado = nuevo_est_act

@@ -38,10 +38,11 @@
           Estado Operativo (*)
         </label>
         <select name="estado" required style="width: 100%; padding: 8px 12px; border: 1px solid #ced4da; border-radius: 4px; font-size: 0.9rem; background: white;">
-          <option value="Pendiente" {% if actividad.estado == 'Pendiente' %}selected{% endif %}>Pendiente</option>
-          <option value="En Proceso" {% if actividad.estado == 'En Proceso' %}selected{% endif %}>En Proceso</option>
-          <option value="Realizado" {% if actividad.estado == 'Realizado' %}selected{% endif %}>Realizado</option>
-          <option value="Cerrado" {% if actividad.estado == 'Cerrado' %}selected{% endif %}>Cerrado</option>
+          <option value="Ingresado" {% if actividad.estado == 'Ingresado' %}selected{% endif %}>1. Ingresado</option>
+          <option value="Pendiente" {% if actividad.estado == 'Pendiente' %}selected{% endif %}>2. Pendiente</option>
+          <option value="En Proceso" {% if actividad.estado == 'En Proceso' %}selected{% endif %}>3. En Proceso</option>
+          <option value="Atrasado" {% if actividad.estado == 'Atrasado' %}selected{% endif %}>4. Atrasado</option>
+          <option value="Realizado" {% if actividad.estado == 'Realizado' or actividad.estado == 'Cerrado' %}selected{% endif %}>5. Realizado</option>
         </select>
       </div>
     </div>

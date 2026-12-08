@@ -390,7 +390,7 @@ def formulario_actividad(request):
         solicitud = request.POST.get('solicitud', '').strip()
         accion = request.POST.get('accion', '').strip()
         item_evaluacion = request.POST.get('item_evaluacion', '').strip()
-        estado = request.POST.get('estado', 'Pendiente')
+        estado = request.POST.get('estado', 'Ingresado')
 
         # Determinar funcionario y responsable según rol
         if es_admin:
@@ -572,7 +572,15 @@ def formulario_actividad(request):
             # Si se decidió mandar a Tubo de Trabajo, crear y enlazar el compromiso
             codigo_tubo_asignado = None
             if ingreso_tubo:
-                estado_tubo_inicial = 'REALIZADO' if estado == 'Realizado' else ('EN PROCESO' if estado == 'En Proceso' else 'INGRESADO')
+                mapa_estados_tubo = {
+                    'Ingresado': 'INGRESADO',
+                    'Pendiente': 'PENDIENTE',
+                    'En Proceso': 'EN PROCESO',
+                    'Atrasado': 'ATRASADO',
+                    'Realizado': 'REALIZADO',
+                    'Cerrado': 'REALIZADO',
+                }
+                estado_tubo_inicial = mapa_estados_tubo.get(estado, 'INGRESADO')
                 compromiso = Compromiso(
                     usuario_creador=request.user if request.user.is_authenticated else None,
                     id_delegacion=delegacion_destino or Delegacion.objects.first(),
@@ -763,10 +771,15 @@ def editar_actividad(request, actividad_id):
                 if 'ingreso_tubo_present' in request.POST:
                     comp.fecha_compromiso = fecha_compromiso_post
                     comp.area_apoyo = area_apoyo_post
-                if actividad.estado in ('Realizado', 'Cerrado'):
-                    comp.estado = 'REALIZADO'
-                elif actividad.estado == 'En Proceso' and comp.estado in ('INGRESADO', 'PENDIENTE'):
-                    comp.estado = 'EN PROCESO'
+                mapa_estados_tubo = {
+                    'Ingresado': 'INGRESADO',
+                    'Pendiente': 'PENDIENTE',
+                    'En Proceso': 'EN PROCESO',
+                    'Atrasado': 'ATRASADO',
+                    'Realizado': 'REALIZADO',
+                    'Cerrado': 'REALIZADO',
+                }
+                comp.estado = mapa_estados_tubo.get(actividad.estado, 'INGRESADO')
                 comp._skip_sync_actividad = True
                 comp.save()
 

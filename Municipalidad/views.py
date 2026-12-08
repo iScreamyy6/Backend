@@ -78,7 +78,7 @@ def inicio(request):
         total_gestiones = Actividad.objects.filter(q_del).count()
         gestiones_mes = Actividad.objects.filter(q_del, fecha__gte=inicio_mes).count()
         gestiones_resueltas = Actividad.objects.filter(q_del, estado__in=['Realizado', 'Cerrado']).count()
-        gestiones_proceso = Actividad.objects.filter(q_del, estado__in=['En Proceso', 'Pendiente']).count()
+        gestiones_proceso = Actividad.objects.filter(q_del, estado__in=['Ingresado', 'Pendiente', 'En Proceso', 'Atrasado']).count()
         tasa_resolucion_gestiones = round((gestiones_resueltas / total_gestiones * 100) if total_gestiones > 0 else 0, 1)
 
         # Gestiones Sociales y en Terreno
@@ -87,10 +87,13 @@ def inicio(request):
 
         # Tubo de Trabajo Intersectorial
         total_tubo = Compromiso.objects.filter(q_del).count()
-        tubo_atrasados = Compromiso.objects.filter(q_del, fecha_compromiso__lt=hoy).exclude(estado='REALIZADO').count()
-        tubo_proceso = Compromiso.objects.filter(q_del, estado='EN PROCESO').exclude(fecha_compromiso__lt=hoy).count()
-        tubo_pendientes = Compromiso.objects.filter(q_del, estado='PENDIENTE').exclude(fecha_compromiso__lt=hoy).count()
-        tubo_ingresados = Compromiso.objects.filter(q_del, estado='INGRESADO').exclude(fecha_compromiso__lt=hoy).count()
+        q_vigente = Q(fecha_compromiso__isnull=True) | Q(fecha_compromiso__gte=hoy)
+        tubo_atrasados = Compromiso.objects.filter(q_del).filter(
+            Q(estado='ATRASADO') | (Q(fecha_compromiso__lt=hoy) & ~Q(estado='REALIZADO'))
+        ).count()
+        tubo_proceso = Compromiso.objects.filter(q_del, q_vigente, estado='EN PROCESO').count()
+        tubo_pendientes = Compromiso.objects.filter(q_del, q_vigente, estado='PENDIENTE').count()
+        tubo_ingresados = Compromiso.objects.filter(q_del, q_vigente, estado='INGRESADO').count()
         tubo_resueltos = Compromiso.objects.filter(q_del, estado='REALIZADO').count()
         tasa_resolucion_tubo = round((tubo_resueltos / total_tubo * 100) if total_tubo > 0 else 0, 1)
 
@@ -142,15 +145,18 @@ def inicio(request):
         total_gestiones_del = Actividad.objects.filter(q_del).count()
         gestiones_mes_del = Actividad.objects.filter(q_del, fecha__gte=inicio_mes).count()
         gestiones_resueltas_del = Actividad.objects.filter(q_del, estado__in=['Realizado', 'Cerrado']).count()
-        gestiones_proceso_del = Actividad.objects.filter(q_del, estado__in=['En Proceso', 'Pendiente']).count()
+        gestiones_proceso_del = Actividad.objects.filter(q_del, estado__in=['Ingresado', 'Pendiente', 'En Proceso', 'Atrasado']).count()
         tasa_resolucion_del = round((gestiones_resueltas_del / total_gestiones_del * 100) if total_gestiones_del > 0 else 0, 1)
 
         sociales_del = Actividad.objects.filter(q_del, es_gestion_social=True).count()
 
         total_tubo_del = Compromiso.objects.filter(q_del).count()
-        tubo_del_atrasados = Compromiso.objects.filter(q_del, fecha_compromiso__lt=hoy).exclude(estado='REALIZADO').count()
-        tubo_del_proceso = Compromiso.objects.filter(q_del, estado='EN PROCESO').exclude(fecha_compromiso__lt=hoy).count()
-        tubo_del_pendientes = Compromiso.objects.filter(q_del, estado__in=['PENDIENTE', 'INGRESADO']).exclude(fecha_compromiso__lt=hoy).count()
+        q_vigente_del = Q(fecha_compromiso__isnull=True) | Q(fecha_compromiso__gte=hoy)
+        tubo_del_atrasados = Compromiso.objects.filter(q_del).filter(
+            Q(estado='ATRASADO') | (Q(fecha_compromiso__lt=hoy) & ~Q(estado='REALIZADO'))
+        ).count()
+        tubo_del_proceso = Compromiso.objects.filter(q_del, q_vigente_del, estado='EN PROCESO').count()
+        tubo_del_pendientes = Compromiso.objects.filter(q_del, q_vigente_del, estado__in=['PENDIENTE', 'INGRESADO']).count()
         tubo_del_resueltos = Compromiso.objects.filter(q_del, estado='REALIZADO').count()
         tasa_resolucion_tubo_del = round((tubo_del_resueltos / total_tubo_del * 100) if total_tubo_del > 0 else 0, 1)
 
@@ -204,11 +210,14 @@ def inicio(request):
         mis_gestiones_total = Actividad.objects.filter(q_user_ges).count()
         mis_gestiones_mes = Actividad.objects.filter(q_user_ges, fecha__gte=inicio_mes).count()
         mis_gestiones_resueltas = Actividad.objects.filter(q_user_ges, estado__in=['Realizado', 'Cerrado']).count()
-        mis_gestiones_proceso = Actividad.objects.filter(q_user_ges, estado__in=['En Proceso', 'Pendiente']).count()
+        mis_gestiones_proceso = Actividad.objects.filter(q_user_ges, estado__in=['Ingresado', 'Pendiente', 'En Proceso', 'Atrasado']).count()
 
         mis_tubo_total = Compromiso.objects.filter(q_user_tubo).count()
-        mis_tubo_atrasados = Compromiso.objects.filter(q_user_tubo, fecha_compromiso__lt=hoy).exclude(estado='REALIZADO').count()
-        mis_tubo_proceso = Compromiso.objects.filter(q_user_tubo, estado='EN PROCESO').exclude(fecha_compromiso__lt=hoy).count()
+        q_vigente_user = Q(fecha_compromiso__isnull=True) | Q(fecha_compromiso__gte=hoy)
+        mis_tubo_atrasados = Compromiso.objects.filter(q_user_tubo).filter(
+            Q(estado='ATRASADO') | (Q(fecha_compromiso__lt=hoy) & ~Q(estado='REALIZADO'))
+        ).count()
+        mis_tubo_proceso = Compromiso.objects.filter(q_user_tubo, q_vigente_user, estado='EN PROCESO').count()
         mis_tubo_resueltos = Compromiso.objects.filter(q_user_tubo, estado='REALIZADO').count()
 
         # Tareas / Compromisos prioritarios activos del funcionario

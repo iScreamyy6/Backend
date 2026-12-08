@@ -80,10 +80,11 @@
       <div class="formulario-grupo">
         <label for="estado">Estado Inicial en el Tubo</label>
         <select id="estado" name="estado" required>
-          <option value="INGRESADO" {% if valores.estado == 'INGRESADO' or not valores.estado %}selected{% endif %}>INGRESADO (Revisión de factibilidad)</option>
-          <option value="PENDIENTE" {% if valores.estado == 'PENDIENTE' %}selected{% endif %}>PENDIENTE (En espera de insumos/cuadrilla)</option>
-          <option value="EN PROCESO" {% if valores.estado == 'EN PROCESO' %}selected{% endif %}>EN PROCESO (En ejecución activa)</option>
-          <option value="REALIZADO" {% if valores.estado == 'REALIZADO' %}selected{% endif %}>REALIZADO (Concluido y notificado)</option>
+          <option value="INGRESADO" {% if valores.estado == 'INGRESADO' or not valores.estado %}selected{% endif %}>1. INGRESADO (Revisión de factibilidad)</option>
+          <option value="PENDIENTE" {% if valores.estado == 'PENDIENTE' %}selected{% endif %}>2. PENDIENTE (En espera de insumos/cuadrilla)</option>
+          <option value="EN PROCESO" {% if valores.estado == 'EN PROCESO' %}selected{% endif %}>3. EN PROCESO (En ejecución activa)</option>
+          <option value="ATRASADO" {% if valores.estado == 'ATRASADO' %}selected{% endif %}>4. ATRASADO (Plazo vencido / Requiere reactivación)</option>
+          <option value="REALIZADO" {% if valores.estado == 'REALIZADO' %}selected{% endif %}>5. REALIZADO (Concluido y notificado)</option>
         </select>
       </div>
 

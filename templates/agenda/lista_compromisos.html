@@ -61,8 +61,10 @@
       <td>
         {% if compromiso.estado == "REALIZADO" %}
         <span class="estado estado-optimo"><span class="estado-punto"></span>{{ compromiso.estado }}</span>
-        {% elif compromiso.estado == "PENDIENTE" %}
+        {% elif compromiso.estado == "ATRASADO" %}
         <span class="estado estado-critico"><span class="estado-punto"></span>{{ compromiso.estado }}</span>
+        {% elif compromiso.estado == "PENDIENTE" %}
+        <span class="estado estado-alerta" style="background: #fff3cd; color: #856404; border-color: #ffeeba;"><span class="estado-punto"></span>{{ compromiso.estado }}</span>
         {% elif compromiso.estado == "EN PROCESO" %}
         <span class="estado estado-alerta"><span class="estado-punto"></span>{{ compromiso.estado }}</span>
         {% else %}

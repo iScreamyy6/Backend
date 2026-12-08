@@ -154,15 +154,17 @@ class Actividad(models.Model):
     tercera_gestion = models.CharField(max_length=200, blank=True, null=True, verbose_name='3ª Gestión Social')
     fecha_entrega_beneficio = models.DateField(blank=True, null=True, verbose_name='Fecha Entrega Beneficio')
 
-    # Estado y verificación
+    # Estado y verificación (unificado 1-a-1 con Tubo de Trabajo / Kanban)
     estado = models.CharField(
         max_length=30,
         choices=[
+            ('Ingresado', 'Ingresado'),
             ('Pendiente', 'Pendiente'),
             ('En Proceso', 'En Proceso'),
+            ('Atrasado', 'Atrasado'),
             ('Realizado', 'Realizado'),
         ],
-        default='Pendiente'
+        default='Ingresado'
     )
     codigo_evidencia = models.CharField(
         max_length=50,
@@ -258,10 +260,12 @@ class Actividad(models.Model):
             from agenda.models import Compromiso
             comp = self.id_compromiso or Compromiso.objects.filter(id_actividad=self).first()
             mapa_estados = {
+                'Ingresado': 'INGRESADO',
+                'Pendiente': 'PENDIENTE',
+                'En Proceso': 'EN PROCESO',
+                'Atrasado': 'ATRASADO',
                 'Realizado': 'REALIZADO',
                 'Cerrado': 'REALIZADO',
-                'En Proceso': 'EN PROCESO',
-                'Pendiente': 'PENDIENTE',
             }
             if not comp and self.ingreso_tubo:
                 delegacion_comp = (
@@ -272,8 +276,6 @@ class Actividad(models.Model):
                 )
                 if delegacion_comp:
                     estado_inicial = mapa_estados.get(self.estado, 'INGRESADO')
-                    if self.estado == 'Pendiente':
-                        estado_inicial = 'INGRESADO'
                     comp = Compromiso(
                         usuario_creador=self.usuario_creador,
                         id_delegacion=delegacion_comp,
@@ -303,9 +305,7 @@ class Actividad(models.Model):
                 if comp.id_actividad_id != self.pk:
                     Compromiso.objects.filter(pk=comp.pk).update(id_actividad=self)
 
-                nuevo_estado_comp = mapa_estados.get(self.estado, 'PENDIENTE')
-                if self.estado == 'Pendiente' and comp.estado == 'INGRESADO':
-                    nuevo_estado_comp = 'INGRESADO'
+                nuevo_estado_comp = mapa_estados.get(self.estado, 'INGRESADO')
                 if comp.estado != nuevo_estado_comp:
                     comp.estado = nuevo_estado_comp
                     Compromiso.objects.filter(pk=comp.pk).update(estado=nuevo_estado_comp)
@@ -353,6 +353,28 @@ class Actividad(models.Model):
     @property
     def id(self):
         return self.pk
+
+    @property
+    def estado_efectivo(self):
+        """
+        Retorna el estado visual consistente con el Tablero Kanban:
+        si no está realizado y su fecha límite en Tubo venció, muestra 'Atrasado'.
+        """
+        if self.estado in ('Realizado', 'Cerrado'):
+            return self.estado
+        if self.estado == 'Atrasado':
+            return 'Atrasado'
+        from django.utils import timezone
+        hoy = timezone.now().date()
+        fecha_lim = self.fecha_limite_tubo
+        if not fecha_lim and self.id_compromiso_id:
+            try:
+                fecha_lim = self.id_compromiso.fecha_compromiso
+            except Exception:
+                fecha_lim = None
+        if fecha_lim and fecha_lim < hoy:
+            return 'Atrasado'
+        return self.estado or 'Ingresado'
 
     @property
     def es_subgestion(self):

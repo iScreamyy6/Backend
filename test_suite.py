@@ -1101,6 +1101,47 @@ try:
         assert r_res_fl.status_code == 200
         print('[OK] Funcionario visualiza su progreso en Metas SGR desde Dashboard y menú superior')
 
+    # Sincronización 1-a-1 bidireccional de los 5 estados entre Gestiones y Tubo de Trabajo
+    pares_estados = [
+        ('Ingresado', 'INGRESADO'),
+        ('Pendiente', 'PENDIENTE'),
+        ('En Proceso', 'EN PROCESO'),
+        ('Atrasado', 'ATRASADO'),
+        ('Realizado', 'REALIZADO'),
+    ]
+    comp_sim = act_sim.id_compromiso
+    for est_act, est_comp in pares_estados:
+        r_sync_act = c.post(f'/actividades/editar/{act_sim.pk}/', {
+            'fecha': act_sim.fecha.strftime('%Y-%m-%d'),
+            'estado': est_act,
+            'solicitud': act_sim.solicitud,
+            'accion': act_sim.accion,
+            'item_evaluacion': act_sim.item_evaluacion,
+            'id_funcionario': f_flash.pk,
+            'ingreso_tubo_present': '1',
+            'ingreso_tubo': 'SI',
+            'fecha_compromiso': (timezone.now().date() + timedelta(days=3)).strftime('%Y-%m-%d'),
+            'area_apoyo': 'Operaciones',
+        })
+        assert r_sync_act.status_code == 302
+        act_sim.refresh_from_db()
+        comp_sim.refresh_from_db()
+        assert act_sim.estado == est_act, f'Esperado Actividad {est_act}, obtuvo {act_sim.estado}'
+        assert comp_sim.estado == est_comp, f'Esperado Compromiso {est_comp} tras editar Gestión, obtuvo {comp_sim.estado}'
+
+    for est_act, est_comp in pares_estados:
+        r_sync_comp = c.post(f'/agenda/cambiar-estado/{comp_sim.pk}/{est_comp}/')
+        assert r_sync_comp.status_code == 302
+        comp_sim.refresh_from_db()
+        act_sim.refresh_from_db()
+        assert comp_sim.estado == est_comp, f'Esperado Compromiso {est_comp}, obtuvo {comp_sim.estado}'
+        assert act_sim.estado == est_act, f'Esperado Actividad {est_act} tras mover Tubo a {est_comp}, obtuvo {act_sim.estado}'
+
+    r_lista_sync = c.get('/actividades/')
+    assert r_lista_sync.status_code == 200
+    assert act_sim.codigo in r_lista_sync.content.decode('utf-8')
+    print('[OK] Sincronización 1-a-1 verificada en los 5 estados (Ingresado, Pendiente, En Proceso, Atrasado, Realizado)')
+
 finally:
     # ==============================================================================
     # 17. LIMPIEZA ABSOLUTA Y RESTAURACIÓN EXACTA AL ESTADO INICIAL

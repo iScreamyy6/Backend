@@ -169,13 +169,19 @@
           {% endif %}
         </td>
         <td style="text-align: center;">
-          {% if actividad.estado == 'Realizado' %}
-            <span class="estado estado-optimo" style="font-size: 0.72rem; padding: 2px 6px;"><span class="estado-punto"></span>{{ actividad.estado }}</span>
-          {% elif actividad.estado == 'En Proceso' %}
-            <span class="estado estado-alerta" style="font-size: 0.72rem; padding: 2px 6px;"><span class="estado-punto"></span>{{ actividad.estado }}</span>
+          {% with est=actividad.estado_efectivo %}
+          {% if est == 'Realizado' or est == 'Cerrado' %}
+            <span class="estado estado-optimo" style="font-size: 0.72rem; padding: 2px 6px;"><span class="estado-punto"></span>Realizado</span>
+          {% elif est == 'Atrasado' %}
+            <span class="estado estado-critico" style="font-size: 0.72rem; padding: 2px 6px; font-weight: 700;"><span class="estado-punto"></span>Atrasado</span>
+          {% elif est == 'En Proceso' %}
+            <span class="estado estado-alerta" style="font-size: 0.72rem; padding: 2px 6px;"><span class="estado-punto"></span>En Proceso</span>
+          {% elif est == 'Pendiente' %}
+            <span class="estado estado-alerta" style="font-size: 0.72rem; padding: 2px 6px; background: #fff3cd; color: #856404; border-color: #ffeeba;"><span class="estado-punto"></span>Pendiente</span>
           {% else %}
-            <span class="estado estado-neutral" style="font-size: 0.72rem; padding: 2px 6px;"><span class="estado-punto"></span>{{ actividad.estado }}</span>
+            <span class="estado estado-neutral" style="font-size: 0.72rem; padding: 2px 6px;"><span class="estado-punto"></span>Ingresado</span>
           {% endif %}
+          {% endwith %}
           <div style="margin-top: 4px;">
             {% if actividad.estado_evidencia == 'Aprobada' %}
               {% if actividad.tipo_impacto == 'Cuantitativa' %}

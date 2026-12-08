@@ -62,6 +62,7 @@ class Compromiso(models.Model):
             ('INGRESADO', 'Ingresado'),
             ('PENDIENTE', 'Pendiente'),
             ('EN PROCESO', 'En Proceso'),
+            ('ATRASADO', 'Atrasado'),
             ('REALIZADO', 'Realizado'),
         ],
         default='INGRESADO'
@@ -99,12 +100,13 @@ class Compromiso(models.Model):
                     Actividad.objects.filter(pk=act.pk).update(id_compromiso=self)
 
                 mapa_estados = {
-                    'REALIZADO': 'Realizado',
-                    'EN PROCESO': 'En Proceso',
+                    'INGRESADO': 'Ingresado',
                     'PENDIENTE': 'Pendiente',
-                    'INGRESADO': 'Pendiente',
+                    'EN PROCESO': 'En Proceso',
+                    'ATRASADO': 'Atrasado',
+                    'REALIZADO': 'Realizado',
                 }
-                nuevo_estado = mapa_estados.get((self.estado or '').upper(), 'Pendiente')
+                nuevo_estado = mapa_estados.get((self.estado or '').strip().upper(), 'Ingresado')
                 if act.estado != nuevo_estado:
                     act.estado = nuevo_estado
                     Actividad.objects.filter(pk=act.pk).update(estado=nuevo_estado)

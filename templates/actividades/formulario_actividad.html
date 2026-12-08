@@ -192,9 +192,11 @@
       <div class="formulario-grupo">
         <label for="estado">Estado de la Gestión *</label>
         <select id="estado" name="estado" required>
-          <option value="Pendiente" {% if valores.estado == 'Pendiente' %}selected{% endif %}>Pendiente</option>
-          <option value="En Proceso" {% if valores.estado == 'En Proceso' %}selected{% endif %}>En Proceso</option>
-          <option value="Realizado" {% if valores.estado == 'Realizado' or not valores.estado %}selected{% endif %}>Realizado</option>
+          <option value="Ingresado" {% if valores.estado == 'Ingresado' or not valores.estado %}selected{% endif %}>1. Ingresado</option>
+          <option value="Pendiente" {% if valores.estado == 'Pendiente' %}selected{% endif %}>2. Pendiente</option>
+          <option value="En Proceso" {% if valores.estado == 'En Proceso' %}selected{% endif %}>3. En Proceso</option>
+          <option value="Atrasado" {% if valores.estado == 'Atrasado' %}selected{% endif %}>4. Atrasado</option>
+          <option value="Realizado" {% if valores.estado == 'Realizado' %}selected{% endif %}>5. Realizado</option>
         </select>
       </div>
 

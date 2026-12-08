@@ -210,7 +210,13 @@ SPECTACULAR_SETTINGS = {
     },
     'ENUM_NAME_OVERRIDES': {
         'EstadoDelegacionEnum': [('Activa', 'Activa'), ('Inactiva', 'Inactiva')],
-        'EstadoActividadEnum': [('Pendiente', 'Pendiente'), ('En Proceso', 'En Proceso'), ('Realizado', 'Realizado')],
+        'EstadoActividadEnum': [
+            ('Ingresado', 'Ingresado'),
+            ('Pendiente', 'Pendiente'),
+            ('En Proceso', 'En Proceso'),
+            ('Atrasado', 'Atrasado'),
+            ('Realizado', 'Realizado'),
+        ],
         'EstadoEvidenciaEnum': [
             ('En Revisión', 'En Revisión'),
             ('Aprobada', 'Aprobada'),
