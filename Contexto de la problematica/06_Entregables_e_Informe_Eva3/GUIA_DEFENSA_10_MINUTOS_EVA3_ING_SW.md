@@ -1,7 +1,7 @@
 # GUÍA MAESTRA DE DEFENSA PRESENCIAL (10 MINUTOS)
 ## SISTEMA DE GESTIÓN DE RESULTADOS (SGR) — ILUSTRE MUNICIPALIDAD DE LA SERENA
 ### Asignatura: Ingeniería de Software (TI2043) — Evaluación Sumativa N° 3 (Ponderación 35%)
-#### INACAP Sede La Serena · Área Informática, Ciberseguridad y Telecomunicaciones
+### INACAP Sede La Serena · Área Informática, Ciberseguridad y Telecomunicaciones
 
 ---
 
@@ -69,7 +69,7 @@ flowchart LR
 > 
 > *El problema central que resolvimos fue la dispersión operativa: las delegaciones municipales como Las Compañías o La Antena operaban con planillas desconectadas, duplicando solicitudes y perdiendo el seguimiento de los compromisos vecinales.*
 > 
-> *Para resolverlo, diseñamos una arquitectura cloud moderna bajo el paradigma **IaaS (Infraestructura como Servicio)** sobre una instancia **AWS EC2 Ubuntu 26.04**, sirviendo el backend con **Django 5.x y Python 3.14**, y persistiendo en **MySQL 8.x**. Esta infraestructura permite a la municipalidad evolucionar hacia un modelo **SaaS (Software como Servicio)** interno, donde cada delegación territorial accede de forma centralizada sin requerir servidores locales."*
+> *Para resolverlo, diseñamos una arquitectura cloud moderna bajo el paradigma **IaaS (Infraestructura como Servicio)** sobre una instancia **AWS EC2 Ubuntu 26.04.1 LTS** con Nginx en puerto 80, sirviendo el backend con **Django 6.1.1 y Python 3.14.4**, y persistiendo en **MySQL 8.4.13**. Esta infraestructura permite a la municipalidad evolucionar hacia un modelo **SaaS (Software como Servicio)** interno, donde cada delegación territorial accede de forma centralizada sin requerir servidores locales."*
 
 ---
 
