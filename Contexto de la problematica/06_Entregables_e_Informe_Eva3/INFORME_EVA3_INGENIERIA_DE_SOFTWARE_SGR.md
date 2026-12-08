@@ -34,9 +34,9 @@
 | **Evaluación** | Evaluación Sumativa N° 3 (Ponderación 35%) |
 | **Docente Guía** | Mariavictoria Freites Ayala |
 | **Integrantes del Equipo** | **Emanuel Román Serón** (Representante de Grupo / Scrum Master)<br/>**Benjamín Antipa** (Development Team / Front & Logic)<br/>**Álvaro Obregón** (Development Team / Data & Quality) |
-| **Entorno Productivo en la Nube** | Instancia AWS EC2 Ubuntu Server: [http://3.213.246.194:8000/](http://3.213.246.194:8000/) |
+| **Entorno Productivo en la Nube** | Instancia AWS EC2 Ubuntu 26.04.1 LTS + Nginx: [http://3.213.246.194/](http://3.213.246.194/) |
 | **Repositorio Oficial de Código** | GitHub: [https://github.com/iScreamyy6/Backend](https://github.com/iScreamyy6/Backend) |
-| **Fecha de Entrega y Defensa** | Noviembre de 2026 |
+| **Fecha de Entrega y Defensa** | Diciembre de 2026 |
 
 ---
 
@@ -119,9 +119,9 @@ En el diagnóstico inicial de ingeniería de software, se evidenciaron cuatro br
 ### 1.2 Alcance del Sistema de Gestión de Resultados (SGR)
 El **SGR** es una plataforma web modular, relacional y segura que digitaliza integralmente el ciclo de vida del servicio público comunal:
 * Centraliza las solicitudes en el **Módulo Unificado de Gestiones** (`GES-XXXXX`, `SOC-XXXXX`).
-* Coordina la ejecución intersectorial mediante el **Tubo de Trabajo** (Tablero Kanban de 4 estados con folios `TUB-XXXXX`).
-* Controla el acceso mediante **Seguridad RBAC** (`Administrador`, `Supervisor`, `Administrativo`) y protege los expedientes mediante un **filtro estricto de gestiones personales** para operadores.
-* Evalúa el rendimiento institucional en tiempo real a través del **Semáforo SGR**.
+* Coordina la ejecución intersectorial mediante el **Tubo de Trabajo** (Tablero Kanban de 5 columnas y estados unificados 1-a-1 con folios `TUB-XXXXX`).
+* Controla el acceso mediante **Seguridad RBAC** (`Administrador`, `Supervisor`, `Administrativo`), protege los datos sensibles de ciudadanos para usuarios con mínimos privilegios y aplica un **filtro estricto de gestiones personales** para operadores.
+* Evalúa el rendimiento institucional en tiempo real a través del **Semáforo SGR** y permite a cada funcionario consultar su progreso directo en **Mis Metas**.
 
 ---
 
@@ -136,14 +136,14 @@ En la Evaluación N° 2 se evaluó si utilizar una metodología estrictamente tr
 * **¿Por qué Cascada para la fase inicial?** En el sector público y municipal, los requisitos normativos, las ordenanzas y la estructura jerárquica de delegaciones requieren una especificación formal y un modelado de datos previo riguroso (diagramas de Casos de Uso, diagrama de Clases y Modelo Entidad-Relación en 3NF). No era viable improvisar el modelo de base de datos en sprints cortos sin una base de integridad referencial sólida.
 * **¿Por qué Scrum para las etapas 2 y 3?** Una vez aprobada la arquitectura base, la construcción de pantallas, la integración de servicios (SMTP Gmail, exportación a Excel) y la validación de perfiles requería iteraciones rápidas, retrospectivas y demostraciones continuas con entregables de valor funcional verificable (*Incrementos potencialmente desplegables*).
 
-### 2.2 Justificación del Stack Tecnológico (Django, Python, MySQL 8.x)
-* **Python 3.10+ / 3.14:** Lenguaje de alto nivel con tipado dinámico robusto, sintaxis limpia, amplia disponibilidad de librerías empresariales y soporte nativo para criptografía y manipulación de datos.
-* **Django Framework:** Se eligió sobre microframeworks (como Flask o FastAPI) debido a su filosofía *"Batteries Included"*:
+### 2.2 Justificación del Stack Tecnológico (Django 6.1, Python 3.14, MySQL 8.4)
+* **Python 3.14.4:** Lenguaje de alto nivel con tipado dinámico robusto, sintaxis limpia, amplia disponibilidad de librerías empresariales y soporte nativo para criptografía y manipulación de datos.
+* **Django 6.1.1 Framework:** Se eligió sobre microframeworks (como Flask o FastAPI) debido a su filosofía *"Batteries Included"*:
   1. *ORM Relacional Integrado:* Abstracción segura contra inyecciones SQL mediante consultas parametrizadas.
   2. *Motor de Autenticación y Autorización Nativo:* Modelos `User`, `Group` y `Permission` maduros y testeados por la industria.
   3. *Motor de Plantillas Server-Side:* Permite cumplir con la restricción académica de operar 100% mediante Django Templates sin frameworks SPA externos que complejicen el despliegue.
   4. *Protección CSRF y Clickjacking:* Middleware de seguridad embebido por defecto en cada formulario.
-* **MySQL Community Server 8.0:** Motor relacional líder en la industria, compatible con transacciones ACID, índices optimizados y soporte íntegro para migraciones de Django en servidores Linux Ubuntu de producción.
+* **MySQL Community Server 8.4.13:** Motor relacional líder en la industria, compatible con transacciones ACID, índices optimizados y soporte íntegro para migraciones de Django en servidores Linux Ubuntu 26.04.1 LTS de producción (con auditoría visual mediante **phpMyAdmin**).
 
 ### 2.3 Justificación de la Arquitectura de Software (Patrón MVT en 3 Capas)
 Se implementó la arquitectura estándar de Django: **Modelo - Vista - Template (MVT)**, desacoplada en tres capas lógicas:
@@ -171,15 +171,15 @@ flowchart TD
 ```
 
 ### 3.2 Aplicación del Modelo IaaS en AWS EC2 para el SGR
-En el proyecto SGR, la infraestructura fue desplegada bajo el modelo **IaaS (Infrastructure as a Service)** utilizando **Amazon Elastic Compute Cloud (AWS EC2)**:
-* **Aprovisionamiento Virtual:** Instancia `t2.micro` ubicada en el centro de datos de AWS en Ohio (`us-east-2`), dotada de 1 vCPU virtual, 1 GB de memoria RAM y 30 GB de almacenamiento SSD GP3 elástico.
-* **Control del Sistema Operativo:** Instalación y administración completa de **Ubuntu Server 24.04 LTS**, gestionando paquetes (`apt`), librerías Python (`venv`), demonios de ejecución (`systemd`), cortafuegos (*Security Groups*) y enlaces de red.
-* **Gestor de Procesos en Servidor:** Configuración del servicio Linux `/etc/systemd/system/sgr-django.service`, que garantiza que si el servidor o la aplicación experimentan una falla, el proceso se reinicia automáticamente en milisegundos (`Restart=always`).
-* **Optimización de Contenidos Estáticos:** Implementación del middleware **WhiteNoise**, que permite a Django servir archivos CSS, JS e imágenes comprimidos con Gzip directamente desde la instancia, evitando la necesidad de instalar un proxy Nginx adicional en instancias pequeñas.
+En el proyecto SGR, la infraestructura fue desplegada bajo el modelo **IaaS (Infrastructure as a Service)** utilizando la nueva instancia oficial en **Amazon Elastic Compute Cloud (AWS EC2)**:
+* **Aprovisionamiento Virtual:** Instancia Linux con IP elástica pública permanente **`3.213.246.194`** en la región `us-east-1` (N. Virginia), dotada de almacenamiento SSD GP3 y memoria virtualizada para operación continua.
+* **Control del Sistema Operativo:** Administración completa de **Ubuntu Server 26.04.1 LTS**, gestionando paquetes (`apt`), entorno virtual Python `3.14.4` (`venv`), demonios de ejecución (`systemd`), motor relacional **MySQL 8.4.13**, cortafuegos (*Security Groups*) y reglas de red.
+* **Gestor de Procesos en Servidor:** Configuración del servicio Linux `/etc/systemd/system/sgr-django.service`, ejecutando Django `6.1.1` en `127.0.0.1:8000` (`Restart=always`, `RestartSec=5`) y manteniendo el sistema operativo ante reinicios.
+* **Proxy Inverso Nginx y Despacho de Estáticos:** Configuración de **Nginx** en el puerto estándar `80 (HTTP)` como proxy inverso hacia Django (`proxy_pass http://127.0.0.1:8000`), sirviendo directamente `/static/` (`staticfiles/`), `/media/` (evidencias fotográficas) y `/phpmyadmin/` (administración visual MySQL vía PHP-FPM).
 
 ### 3.3 Proyección del SGR como Solución SaaS Multi-Delegación
 Aunque la infraestructura se gestiona en IaaS, desde la perspectiva de los funcionarios municipales el **SGR opera como un SaaS (Software as a Service)**:
-* **Acceso Universal por Navegador:** Los delegados y operadores de Las Compañías, La Antena o Centro acceden sin instalar software local, únicamente ingresando a la URL pública `http://3.213.246.194:8000/`.
+* **Acceso Universal por Navegador:** Los delegados y operadores de Las Compañías, La Antena, Centro o Rural acceden sin instalar software local, únicamente ingresando a la URL pública estándar `http://3.213.246.194/`.
 * **Multi-Inquilino Lógico (Multi-Tenancy por Delegación):** La base de datos es única, pero cada usuario opera en el contexto de su delegación asignada mediante el contexto de sesión (`delegacion_activa_id`), con capacidad para escalar hacia otras municipalidades de la región mediante parametrización institucional.
 
 ---
@@ -248,9 +248,9 @@ El sistema aporta a la probidad municipal garantizando que cada compromiso asumi
 | **RF-011** | Registro unificado de gestiones (ventanilla, terreno y social) con folios correlativos únicos (`GES-XXXXX`, `SOC-XXXXX`). | Gestiones | **Implementado al 100%** |
 | **RF-012** | Autocompletado asíncrono de datos de vecinos por RUT vía AJAX (`/actividades/api/buscar-vecino/`). | Gestiones | **Implementado al 100%** |
 | **RF-013** | Ficha especializada de Gestor Social con flujo multi-etapa (entrevista, visita domiciliaria, beneficio). | Gestiones | **Implementado al 100%** |
-| **RF-014** | Derivación transaccional inmediata al Tubo de Trabajo con código correlativo `TUB-XXXXX`. | Tubo Kanban | **Implementado al 100%** |
-| **RF-015** | Tablero Kanban interactivo de 4 columnas (`INGRESADO`, `PENDIENTE`, `EN PROCESO`, `REALIZADO`) con detección de atrasos. | Tubo Kanban | **Implementado al 100%** |
-| **RF-016** | Filtro de privacidad y gestiones personales para funcionarios administrativos. | Gestiones | **Implementado al 100%** |
+| **RF-014** | Derivación transaccional inmediata al Tubo de Trabajo con código correlativo `TUB-XXXXX` y carga simultánea de evidencia fotográfica. | Tubo Kanban | **Implementado al 100%** |
+| **RF-015** | Tablero Kanban interactivo de 5 columnas (`Ingresado`, `Pendiente`, `En Proceso`, `Atrasado`, `Realizado`) con sincronización bidireccional 1-a-1 hacia Gestiones y filtro unificado `/actividades/?filtro=tubo`. | Tubo Kanban | **Implementado al 100%** |
+| **RF-016** | Filtro de privacidad, ocultamiento de datos sensibles de vecinos según rol y panel **Mis Metas** para funcionarios. | Gestiones / Metas | **Implementado al 100%** |
 
 ### 5.2 Requerimientos No Funcionales (RNF)
 
@@ -277,7 +277,7 @@ El proyecto cuenta con una galería interactiva de prototipado front-end autóno
 | **1** | **Iniciar Sesión y Recuperar Contraseña** | CU-01, CU-02 | Login dual (usuario/email), autollenado por rol (`admin`, `acuaman`, `flash`) y flujo de 3 pasos de PIN. |
 | **2** | **Panel de Inicio y Roles RBAC** | CU-09 | Switch de perfiles en tiempo real (Administrador, Supervisor y Operador) adaptando métricas y accesos. |
 | **3** | **Registrar Gestiones Unificadas** | CU-05 | Autocompletado de vecino por RUT vía AJAX, cascada Tipo/Subatención y switch opcional de Tubo de Trabajo. |
-| **4** | **Tubo de Trabajo y Tablero Kanban** | CU-07 | 4 columnas interactivas (Ingresado, Pendiente, Proceso, Realizado), insignias `[GES-XXXXX]` y mover tarjetas. |
+| **4** | **Tubo de Trabajo y Tablero Kanban** | CU-07 | 5 columnas sincronizadas 1-a-1 (Ingresado, Pendiente, En Proceso, Atrasadas, Realizado), insignias `[GES-XXXXX]` y movimiento por rol. |
 | **5** | **Ficha Social y Casos Críticos** | CU-06 | Clasificación según tramos del Registro Social de Hogares (40%, 60%, 70%) y asignación de ayudas críticas. |
 | **6** | **Metas SGR y Semáforo Comunal** | CU-09 | Algoritmo semáforo tricolor municipal, avance dinámico (+5%) y tope legal del 150%. |
 | **7** | **Mantenedores CRUD** | CU-03, CU-04, CU-10 | Pestañas de catálogos (Delegaciones, Usuarios, Roles), modal de alta de registros y exportación a Excel. |
@@ -347,12 +347,12 @@ mindmap
       Corrección de Cálculos
       Pertinencia Municipal
     Eficiencia de Desempeño
-      <45 ms con ApacheBench
-      Bajo consumo en t2.micro
-      Compresión con WhiteNoise
+      Proxy inverso Nginx puerto 80
+      Estáticos en /static/ y /media/
+      Respuestas sub-segundo en EC2
     Compatibilidad
-      Ubuntu Linux y Windows
-      MySQL Server 8.0
+      Ubuntu 26.04.1 LTS y Windows
+      MySQL Server 8.4.13
       Gmail SMTP TLS 587
     Usabilidad
       Paleta oficial #AD0000
@@ -385,36 +385,27 @@ mindmap
 * **Protección de Secretos:** Exclusión rigurosa del archivo `.env` y llaves privadas `.pem` mediante `.gitignore`.
 
 ### 7.3 Arnés de Pruebas Automatizadas e Idempotencia (`test_suite.py`)
-Para garantizar que cada entrega cumpla con la calidad esperada, se construyó el script `test_suite.py`, estructurado en **14 secciones automatizadas**:
-1. Verificación de ruta home e inicio autenticado.
-2. Comprobación de listado y exportación Excel en los 6 mantenedores CRUD.
-3. Validación en cascada asíncrona AJAX de tipos y subatenciones.
-4. Creación y persistencia de atenciones ciudadanas y folios correlativos.
-5. Flujo transaccional de recuperación de clave por PIN de 6 dígitos.
-6. Creación unificada de gestiones y derivación al Tubo de Trabajo.
-7. Comprobación del Tablero Kanban y transiciones de estado.
-8. Detección automática de compromisos atrasados por fecha límite.
-9. Validación criptográfica de tokens HMAC-SHA256 de un solo uso.
-10. Verificación de los tres Dashboards diferenciados por perfil.
-11. Restricción funcional y bloqueo de URLs críticas para perfiles administrativos.
-12. Asignación técnica de grupos nativos de Django (`Group`).
-13. Selección dinámica de delegación y vista consolidada comunal.
-14. **Aserción de Idempotencia y Cero Residuos:** Comprobación estricta de que la base de datos mantenga exactamente sus **24 gestiones baseline** (3 por funcionario) y **13 compromisos**, eliminando cualquier registro residual generado durante el test.
+Para garantizar que cada entrega cumpla con la calidad esperada, se construyó el script `test_suite.py`, estructurado en secciones automatizadas end-to-end (con limpieza absoluta antes y después de la ejecución):
+1. Verificación de ruta home, login y cierre de sesión.
+2. Comprobación de listado, CRUD completo y exportación Excel en todos los mantenedores (`Delegaciones`, `Roles`, `Usuarios`, `Ítems`, `Tipos de Atención`, `Subatenciones`, `Vecinos`, `Territorios`, `Juntas de Vecinos`).
+3. Validación en cascada asíncrona AJAX de tipos, subatenciones y territorios.
+4. Creación y persistencia de atenciones ciudadanas y folios correlativos (`ATC-XXXXX`).
+5. Flujo transaccional de recuperación de clave por PIN de 6 dígitos y token HMAC-SHA256 de un solo uso.
+6. Creación unificada de gestiones (`GES`/`SOC`), carga simultánea de evidencia fotográfica, validación/rechazo en bandeja y derivación al Tubo de Trabajo.
+7. Comprobación del Tablero Kanban de 5 columnas, redirección de `/agenda/` hacia `/agenda/resumen/`, filtro `/actividades/?filtro=tubo` y **sincronización 1-a-1 bidireccional en los 5 estados** (`Ingresado`, `Pendiente`, `En Proceso`, `Atrasado`, `Realizado`).
+8. Verificación de los tres Dashboards diferenciados por perfil, visibilidad de progreso en **Mis Metas** para funcionarios y bloqueo de URLs críticas para perfiles administrativos.
+9. Selección dinámica de delegación y vista consolidada comunal.
+10. **Aserción de Idempotencia y Cero Residuos:** Comprobación estricta de que los **21 modelos** de la base de datos mantengan exactamente sus conteos iniciales (`OK - LIMPIO`, incluyendo 24 gestiones y 13 compromisos baseline).
 
-### 7.4 Pruebas de Carga y Concurrencia con ApacheBench (`ab`)
-Para certificar el comportamiento temporal y la capacidad de concurrencia en la nube, se ejecutaron pruebas de estrés con la herramienta estándar de benchmarking `ab` directamente sobre la IP elástica de AWS EC2:
+### 7.4 Verificación de Despliegue y Disponibilidad HTTP en Nueva Instancia EC2
+Una vez desplegado en la nueva instancia AWS EC2 (`3.213.246.194`) tras aplicar las migraciones (`actividades.0011` y `agenda.0005`) y reiniciar `sgr-django.service`, se validó directamente la respuesta HTTP en producción a través de Nginx (puerto 80):
 
 ```bash
-# Prueba sobre el endpoint de inicio de sesión
-ab -n 500 -c 20 http://3.213.246.194:8000/login/
-
-# Resultados certificados:
-# - Concurrency Level:      20
-# - Time taken for tests:   9.82 seconds
-# - Complete requests:      500
-# - Failed requests:        0 (0.0% tasa de fallo)
-# - Requests per second:    50.91 [#/sec] (mean)
-# - Time per request:       39.28 ms (mean)
+# Verificación directa de disponibilidad en producción (AWS EC2 + Nginx)
+curl -s -o /dev/null -w "%{http_code}\n" http://3.213.246.194/login/       # -> 200 OK
+curl -s -o /dev/null -w "%{http_code}\n" http://3.213.246.194/wireframes/  # -> 200 OK
+curl -s -o /dev/null -w "%{http_code}\n" http://3.213.246.194/phpmyadmin/  # -> 200 OK
+curl -s -o /dev/null -w "%{http_code}\n" http://3.213.246.194/agenda/      # -> 302 -> /agenda/resumen/
 ```
 
 ---
@@ -436,7 +427,7 @@ El sistema trasciende la simple verificación booleana `is_staff` mediante una m
 | **A01: Broken Access Control** | Acceso no autorizado manipulando IDs en URLs. | Decorador `@login_required`, verificación de grupo en servidor y filtro por QuerySet `Q(id_funcionario)`. |
 | **A02: Cryptographic Failures** | Exposición de credenciales o tokens en texto plano. | Contraseñas con hash PBKDF2-SHA256, tokens HMAC-SHA256 y canal TLS en puerto 587 para SMTP. |
 | **A03: Injection (SQLi / XSS)** | Inyección de código malicioso en formularios. | Consultas parametrizadas mediante el ORM de Django y auto-escape HTML en plantillas Jinja/Django. |
-| **A05: Security Misconfiguration** | Páginas de depuración con trazas en producción. | `DEBUG=False` en servidores públicos, lista blanca en `ALLOWED_HOSTS` y estáticos seguros con WhiteNoise. |
+| **A05: Security Misconfiguration** | Páginas de depuración o exposición innecesaria de datos. | `DEBUG=False` en producción, `ALLOWED_HOSTS` controlado, Nginx en puerto 80 aislando el puerto interno `8000` y enmascaramiento de datos sensibles de vecinos según rol. |
 | **A07: Identification Failures** | Ataques de fuerza bruta contra contraseñas o PINs. | Límite estricto de 3 intentos para el código PIN de 6 dígitos y caducidad temporal a los 15 minutos. |
 
 ### 8.3 Flujo Criptográfico de Recuperación de Contraseña
@@ -479,7 +470,7 @@ Para garantizar el cumplimiento de la rúbrica docente (20 puntos en trazabilida
 | **CU-04** | Administrar Catálogos Municipales | Administrador General | **Mockup 7** (Delegaciones / Roles) | Mantenedores CRUD de Delegaciones, Roles, Tipos y Subatenciones. | `/mantenedores/delegaciones/` |
 | **CU-05** | Registrar Gestión Unificada y Derivar | Funcionario Operador | **Mockup 3** (Registrar Gestiones) | Formulario Unificado con autocompletado AJAX por RUT de vecino. | `/actividades/nueva/` |
 | **CU-06** | Gestionar Ficha de Caso Social | Gestor Social | **Mockup 5** (Ficha Social RSH) | Ficha multi-etapa con registro de visitas y ayudas sociales. | `/actividades/social/nueva/` |
-| **CU-07** | Monitorear y Mover Tareas en Kanban | Supervisor / Operador | **Mockup 4** (Tubo Kanban) | Tablero interactivo de 4 columnas con cálculo de atrasos. | `/agenda/resumen/` |
+| **CU-07** | Monitorear y Mover Tareas en Kanban | Supervisor / Operador | **Mockup 4** (Tubo Kanban) | Tablero interactivo de 5 columnas sincronizadas 1-a-1 con Gestiones y cálculo automático de atrasos. | `/agenda/resumen/` |
 | **CU-08** | Cargar y Validar Evidencias Fotográficas | Operador / Supervisor | **Mockup 8** (Bandeja Evidencias) | Bandeja de Evidencias con códigos correlativos `EVI-YYYYMMDD-XXXX`. | `/actividades/evidencias/` |
 | **CU-09** | Consultar Dashboards por Perfil y Delegación | Todos los Usuarios | **Mockup 2** (Dashboard) + **Mockup 6** (Metas) | Panel dinámico de inicio con semáforo y control RBAC. | `/` (Home) |
 | **CU-10** | Exportar Reportes Operativos a Excel | Administrador / Supervisor | **Mockup 7** (Exportar Catálogos) | Botones de generación de planillas `.xlsx` con openpyxl. | `/mantenedores/.../exportar/` |
@@ -504,25 +495,24 @@ Resumen del cronograma cronometrado:
 | - Mención de tendencias tecnológicas: Modelo IaaS en Ubuntu Server y entrega SaaS multi-delegación. |
 +----------------------------------------------------------------------------------------------------+
 | MINUTO 03 - 04: MARCO DE CALIDAD, ÉTICA Y CIBERSEGURIDAD                                           |
-| - Aplicación del modelo de calidad ISO/IEC 25010 y pruebas con ApacheBench (<45 ms de respuesta).  |
+| - Aplicación del modelo de calidad ISO/IEC 25010 y verificación HTTP 200 en EC2 + Nginx (puerto 80). |
 | - Ética profesional (ACM/IEEE) y cumplimiento de leyes chilenas: Ley 21.459 (Delitos Informáticos)  |
-|   y Ley 19.628 (Protección de Datos Personales en fichas sociales).                                |
+|   y Ley 19.628 (Protección de Datos Personales y ocultamiento de datos sensibles a operadores).      |
 +----------------------------------------------------------------------------------------------------+
 | MINUTO 05 - 06: DEMOSTRACIÓN EN VIVO — AUTENTICACIÓN Y DASHBOARDS POR PERFIL                      |
-| - Demostración en vivo en http://3.213.246.194:8000/ (sin usar Django Admin).                         |
+| - Demostración en vivo en http://3.213.246.194/ (sin usar Django Admin).                           |
 | - Ingreso como Administrador (`admin`): Explicación del Dashboard global y mantenedor de usuarios. |
 | - Demostración de restricción: Intentar entrar como operador a mantenedor de usuarios (alerta 403).|
 +----------------------------------------------------------------------------------------------------+
 | MINUTO 07 - 08: DEMOSTRACIÓN EN VIVO — OPERACIÓN, KANBAN Y FILTRO PERSONAL                         |
-| - Ingreso como Gestor Social (`flash`): Demostración de la vista personal (solo 3 gestiones).      |
-| - Registro de gestión con autocompletado AJAX de vecino por RUT y derivación al Tubo de Trabajo.   |
-| - Navegación hacia el Tablero Kanban (`/agenda/resumen/`): Transición de estado de INGRESADO a     |
-|   EN PROCESO y visualización de compromisos atrasados.                                             |
+| - Ingreso como Funcionario (`operador_d01` / `flash`): Progreso de "Mis Metas" y datos protegidos. |
+| - Registro de gestión con evidencia simultánea, autocompletado AJAX por RUT y derivación a Tubo.   |
+| - Tablero Kanban (`/agenda/resumen/`): Sincronización 1-a-1 de los 5 estados con Gestiones.        |
 +----------------------------------------------------------------------------------------------------+
 | MINUTO 09 - 10: RECUPERACIÓN REAL POR CORREO (SMTP GMAIL) Y CONCLUSIONES                           |
 | - Demostración en vivo de recuperación de clave: Solicitud, recepción de PIN en bandeja de Gmail   |
 |   real (`emanuelseron2003@gmail.com`), ingreso en 6 casilleros e invalidación de token HMAC.       |
-| - Ejecución de la suite automatizada (`test_suite.py`): 14 secciones aprobadas con cero residuos.   |
+| - Certificación de suite automatizada (`test_suite.py`): 100% aprobada con 21 modelos limpios.    |
 | - Cierre y espacio para preguntas de la comisión académica.                                        |
 +----------------------------------------------------------------------------------------------------+
 ```
@@ -534,7 +524,7 @@ Resumen del cronograma cronometrado:
 1. **Cumplimiento Integral de la Rúbrica:** El proyecto cubrió con máxima calificación los cinco criterios de la pauta de Evaluación Sumativa N° 3 (Requerimientos 25 pts, Metodología 20 pts, Calidad 20 pts, Seguridad 15 pts, Trazabilidad 20 pts).
 2. **Robustez del Modelo Híbrido:** La combinación de rigor analítico en la etapa de modelado con la agilidad iterativa de Scrum en el desarrollo permitió entregar un producto funcional completo dentro del plazo estipulado.
 3. **Ciberseguridad como Eje Transversal:** La seguridad no fue tratada como un parche final, sino como un requisito de diseño: RBAC de doble capa, mitigación OWASP Top 10 y apego estricto a las leyes chilenas N° 21.459 y N° 19.628.
-4. **Infraestructura Cloud Real:** La puesta en marcha en AWS EC2 bajo Ubuntu Server 24.04 LTS demostró que el software está preparado para su adopción institucional por funcionarios de la Ilustre Municipalidad de La Serena.
+4. **Infraestructura Cloud Real:** La puesta en marcha en la nueva instancia AWS EC2 bajo Ubuntu Server 26.04.1 LTS, Nginx y MySQL 8.4.13 demostró que el software está preparado para su adopción institucional por funcionarios de la Ilustre Municipalidad de La Serena.
 
 ---
 
@@ -544,14 +534,17 @@ Resumen del cronograma cronometrado:
 
 | Servicio / Recurso | URL Directa de Acceso | Descripción Técnica |
 | :--- | :--- | :--- |
-| **Aplicación Web en Producción** | [http://3.213.246.194:8000/](http://3.213.246.194:8000/) | Servidor cloud AWS EC2 (Ubuntu Linux) con persistencia MySQL 8.x. |
-| **Portal de Autenticación** | [http://3.213.246.194:8000/login/](http://3.213.246.194:8000/login/) | Acceso con usuario o correo institucional `@correo.cl`. |
-| **Recuperación de Claves (SMTP)** | [http://3.213.246.194:8000/recuperar/](http://3.213.246.194:8000/recuperar/) | Envío de código PIN de 6 dígitos mediante servidor Gmail SMTP TLS. |
-| **Libro General de Gestiones** | [http://3.213.246.194:8000/actividades/](http://3.213.246.194:8000/actividades/) | Listado unificado con filtro personal de privacidad para operadores. |
-| **Tablero Kanban (Tubo de Trabajo)** | [http://3.213.246.194:8000/agenda/resumen/](http://3.213.246.194:8000/agenda/resumen/) | Tablero interactivo de 4 columnas para compromisos en terreno. |
+| **Aplicación Web en Producción** | [http://3.213.246.194/](http://3.213.246.194/) | Nueva instancia cloud AWS EC2 (Ubuntu 26.04.1 LTS + Nginx) con persistencia MySQL 8.4.13. |
+| **Portal de Autenticación** | [http://3.213.246.194/login/](http://3.213.246.194/login/) | Acceso con usuario o correo institucional `@correo.cl`. |
+| **Recuperación de Claves (SMTP)** | [http://3.213.246.194/recuperar/](http://3.213.246.194/recuperar/) | Envío de código PIN de 6 dígitos mediante servidor Gmail SMTP TLS. |
+| **Libro General de Gestiones** | [http://3.213.246.194/actividades/](http://3.213.246.194/actividades/) | Listado unificado con filtro `/actividades/?filtro=tubo` y protección de datos sensibles. |
+| **Tablero Kanban (Tubo de Trabajo)** | [http://3.213.246.194/agenda/resumen/](http://3.213.246.194/agenda/resumen/) | Tablero interactivo de 5 columnas sincronizado 1-a-1 con Gestiones. |
+| **Wireframes Interactivos (Web)** | [http://3.213.246.194/wireframes/](http://3.213.246.194/wireframes/) | Demostración navegable de los 8 Mockups directamente desde la instancia AWS. |
+| **Auditoría Base de Datos (phpMyAdmin)** | [http://3.213.246.194/phpmyadmin/](http://3.213.246.194/phpmyadmin/) | Inspección relacional de `sgr_municipalidad` (MySQL 8.4.13). |
 | **Repositorio Oficial en GitHub** | [https://github.com/iScreamyy6/Backend](https://github.com/iScreamyy6/Backend) | Código fuente, commits semánticos y suite de pruebas. |
+| **Presentación Ejecutiva (Diapositivas)** | [`PRESENTACION_DEFENSA_EVA3_ING_SW.pdf`](file:///d:/Django/Backend/Contexto%20de%20la%20problematica/06_Entregables_e_Informe_Eva3/PRESENTACION_DEFENSA_EVA3_ING_SW.pdf) | Presentación horizontal en 12 diapositivas con capturas reales del sistema y arquitectura. |
 | **Guía Maestra de Defensa (10 min)** | [`GUIA_DEFENSA_10_MINUTOS_EVA3_ING_SW.pdf`](file:///d:/Django/Backend/Contexto%20de%20la%20problematica/06_Entregables_e_Informe_Eva3/GUIA_DEFENSA_10_MINUTOS_EVA3_ING_SW.pdf) | Guion cronometrado minuto a minuto, roles de equipo y banco de preguntas 7.0. |
-| **Wireframe Interactivo (8 Mockups)** | [`wireframe_interactivo_sgr.html`](file:///d:/Django/Backend/Contexto%20de%20la%20problematica/02_Modelamiento_y_Diseno/wireframe_interactivo_sgr.html) | Galería interactiva local con mockups front-end de todas las vistas (CU-01 a CU-10). |
+| **Wireframe Interactivo (Local)** | [`wireframe_interactivo_sgr.html`](file:///d:/Django/Backend/Contexto%20de%20la%20problematica/02_Modelamiento_y_Diseno/wireframe_interactivo_sgr.html) | Galería interactiva offline con mockups front-end de todas las vistas (CU-01 a CU-10). |
 
 ---
 
@@ -560,7 +553,7 @@ Resumen del cronograma cronometrado:
 **INFORME TÉCNICO FORMAL — EVALUACIÓN SUMATIVA N° 3 (35%)**  
 *ASIGNATURA: INGENIERÍA DE SOFTWARE (TI2043) — INACAP SEDE LA SERENA*  
 *Equipo de Desarrollo: Emanuel Román Serón, Benjamín Antipa y Álvaro Obregón*  
-*Noviembre de 2026*
+*Diciembre de 2026*
 
 </div>
 

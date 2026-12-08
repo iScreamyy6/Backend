@@ -241,8 +241,8 @@ def generar_informe_ing_sw_pdf():
     story.append(t_portada)
 
     story.append(Spacer(1, 1.5 * cm))
-    story.append(Paragraph("<b>Servidor en Producción AWS EC2:</b> http://3.213.246.194:8000/ · <b>Repositorio GitHub:</b> https://github.com/iScreamyy6/Backend", style_portada_sub))
-    story.append(Paragraph("La Serena, Chile — Noviembre de 2026", style_portada_sub))
+    story.append(Paragraph("<b>Servidor en Producción AWS EC2:</b> http://3.213.246.194/ · <b>Repositorio GitHub:</b> https://github.com/iScreamyy6/Backend", style_portada_sub))
+    story.append(Paragraph("La Serena, Chile — Diciembre de 2026", style_portada_sub))
     story.append(PageBreak())
 
     # =========================================================================
@@ -284,14 +284,14 @@ def generar_informe_ing_sw_pdf():
             Paragraph("Control exhaustivo de alcance y base de datos relacional, combinado con alta velocidad de entrega y adaptabilidad en la interfaz de usuario.", style_td)
         ],
         [
-            Paragraph("<b>Framework Django 5.x<br/>con Python 3.12</b>", style_td),
+            Paragraph("<b>Framework Django 6.1.1<br/>con Python 3.14.4</b>", style_td),
             Paragraph("Principio <i>'Batteries-Included'</i>: Django provee ORM maduro, motor de plantillas seguro con escape HTML automático (mitigación XSS), middleware CSRF integrado y sistema robusto de autenticación y grupos.", style_td),
             Paragraph("Desarrollo acelerado y seguro sin reinventar primitivas críticas de seguridad ni orquestación de bases de datos.", style_td)
         ],
         [
-            Paragraph("<b>Base de Datos Relacional<br/>MySQL 8.x</b>", style_td),
-            Paragraph("El dominio municipal exige integridad referencial estricta (FK con borrado lógico o CASCADE controlado) y cumplimiento total ACID en transacciones de gestiones y compromisos vecinales.", style_td),
-            Paragraph("Cero inconsistencias en datos ciudadanos, prevención de registros huérfanos y soporte para consultas analíticas complejas.", style_td)
+            Paragraph("<b>Base de Datos Relacional<br/>MySQL 8.4.13</b>", style_td),
+            Paragraph("El dominio municipal exige integridad referencial estricta (FK con borrado lógico o RESTRICT controlado) y cumplimiento total ACID en transacciones de gestiones y compromisos vecinales.", style_td),
+            Paragraph("Cero inconsistencias en datos ciudadanos, prevención de registros huérfanos y auditoría visual directa vía phpMyAdmin.", style_td)
         ],
         [
             Paragraph("<b>Arquitectura MVT<br/>en Tres Capas</b>", style_td),
@@ -316,10 +316,10 @@ def generar_informe_ing_sw_pdf():
     # =========================================================================
     story.append(Paragraph("3. NUEVAS TENDENCIAS TECNOLÓGICAS (CRITERIO 3.1.1: SaaS e IaaS en AWS)", style_h1))
     story.append(Paragraph(
-        "<b>Cloud Computing e Infraestructura como Servicio (IaaS):</b> El sistema opera en una instancia <b>AWS EC2 (Elastic Compute Cloud)</b> con "
-        "sistema operativo Ubuntu Server 24.04 LTS en la región us-east-1 (N. Virginia). Bajo el modelo <b>IaaS</b>, el proveedor AWS gestiona la virtualización, "
-        "servidores físicos, redes y almacenamiento redundante, mientras el equipo de desarrollo asume el control del sistema operativo, runtime Python, "
-        "motor MySQL, servidor de aplicaciones WSGI y reglas del firewall de red (Security Groups).",
+        "<b>Cloud Computing e Infraestructura como Servicio (IaaS):</b> El sistema opera en la nueva instancia oficial <b>AWS EC2 (Elastic Compute Cloud)</b> "
+        "con sistema operativo <b>Ubuntu Server 26.04.1 LTS</b> e IP elástica permanente <b>3.213.246.194</b> en la región us-east-1 (N. Virginia). Bajo el modelo <b>IaaS</b>, "
+        "AWS gestiona la virtualización y hardware redundante, mientras el equipo administra el sistema operativo, entorno Python 3.14.4, MySQL 8.4.13, "
+        "el servicio systemd <code>sgr-django.service</code> (puerto interno 8000) y el proxy inverso <b>Nginx</b> en el puerto 80 HTTP.",
         style_body
     ))
     story.append(Paragraph(
@@ -374,10 +374,10 @@ def generar_informe_ing_sw_pdf():
         [Paragraph("RF-003/004", style_td), Paragraph("Recuperación de credenciales con token seguro y PIN al correo.", style_td), Paragraph("Flujo SMTP Gmail con PIN de 6 dígitos y token HMAC-SHA256.", style_td), Paragraph("<b>100% OK</b>", style_td_code)],
         [Paragraph("RF-005/006", style_td), Paragraph("Dashboards adaptativos según rol (Admin, Supervisor, Operador).", style_td), Paragraph("Métricas, semáforo SGR y widgets por perfil en / (Home).", style_td), Paragraph("<b>100% OK</b>", style_td_code)],
         [Paragraph("RF-007/008", style_td), Paragraph("Mantenedores CRUD completos (Delegaciones, Cargos, Personas).", style_td), Paragraph("Vistas CRUD con validación de formularios y filtros dinámicos.", style_td), Paragraph("<b>100% OK</b>", style_td_code)],
-        [Paragraph("RF-009/010", style_td), Paragraph("Registro y derivación de gestiones con autocompletado de RUT.", style_td), Paragraph("Formulario unificado con AJAX `/api/buscar-persona/`.", style_td), Paragraph("<b>100% OK</b>", style_td_code)],
-        [Paragraph("RF-011/012", style_td), Paragraph("Tubo de Trabajo interactivo (Kanban de 4 columnas) y semáforo.", style_td), Paragraph("Tablero interactivo en `/agenda/resumen/` con cambio de estado.", style_td), Paragraph("<b>100% OK</b>", style_td_code)],
+        [Paragraph("RF-009/010", style_td), Paragraph("Registro y derivación de gestiones con autocompletado de RUT.", style_td), Paragraph("Formulario unificado con AJAX <code>/actividades/api/buscar-vecino/</code>.", style_td), Paragraph("<b>100% OK</b>", style_td_code)],
+        [Paragraph("RF-011/012", style_td), Paragraph("Tubo de Trabajo interactivo (Kanban de 5 columnas sincronizadas 1-a-1).", style_td), Paragraph("Tablero <code>/agenda/resumen/</code> + filtro <code>/actividades/?filtro=tubo</code>.", style_td), Paragraph("<b>100% OK</b>", style_td_code)],
         [Paragraph("RF-013/014", style_td), Paragraph("Módulo Social de Casos Críticos (FIBE, Subsidios) y Expediente.", style_td), Paragraph("Ficha social integral con campos especializados y privacidad.", style_td), Paragraph("<b>100% OK</b>", style_td_code)],
-        [Paragraph("RF-015/016", style_td), Paragraph("Carga de evidencias fotográficas georreferenciadas y exportación Excel.", style_td), Paragraph("Subida de imágenes con previsualización y exportación openpyxl.", style_td), Paragraph("<b>100% OK</b>", style_td_code)],
+        [Paragraph("RF-015/016", style_td), Paragraph("Carga simultánea de evidencias, progreso Mis Metas y exportación Excel.", style_td), Paragraph("Subida de imágenes en gestión/bandeja, KPIs y exportación openpyxl.", style_td), Paragraph("<b>100% OK</b>", style_td_code)],
     ]
     t_rf = Table(datos_rf, colWidths=[2.2 * cm, 6.8 * cm, 6.5 * cm, 2.0 * cm])
     t_rf.setStyle(TableStyle([
@@ -407,7 +407,7 @@ def generar_informe_ing_sw_pdf():
         "• <i>Sprint 1 (Fundaciones y Arquitectura):</i> Modelado MER, configuración de Django, base de datos MySQL y autenticación básica. "
         "• <i>Sprint 2 (Lógica Operativa y Negocio):</i> Registro de gestiones, autocompletado de RUT, Tubo de Trabajo y asignación de compromisos. "
         "• <i>Sprint 3 (Consolidación, Seguridad y Calidad):</i> RBAC con Grupos Django, recuperación SMTP Gmail con PIN 6D, Ficha Social FIBE, "
-        "despliegue en AWS EC2, arnés de pruebas automatizadas (`test_suite.py`) y pruebas de estrés con ApacheBench.",
+        "migración a la nueva instancia AWS EC2 (Nginx + Ubuntu 26.04.1 + MySQL 8.4.13), unificación de los 5 estados Gestiones/Kanban y arnés idempotente (<code>test_suite.py</code>).",
         style_body
     ))
     story.append(Paragraph(
@@ -430,7 +430,7 @@ def generar_informe_ing_sw_pdf():
     datos_iso = [
         [Paragraph("<b>CARACTERÍSTICA ISO 25010</b>", style_th), Paragraph("<b>MECANISMO DE CONTROL EN EL PROYECTO SGR</b>", style_th), Paragraph("<b>EVIDENCIA TÉCNICA VERIFICABLE</b>", style_th)],
         [Paragraph("<b>Adecuación Funcional</b>", style_td), Paragraph("Cobertura exhaustiva de las 16 funciones requeridas para la gestión municipal.", style_td), Paragraph("10 Casos de Uso y 16 RFs 100% implementados.", style_td)],
-        [Paragraph("<b>Eficiencia de Desempeño</b>", style_td), Paragraph("Tiempos de respuesta ultra rápidos y bajo consumo de recursos en servidor cloud.", style_td), Paragraph("ApacheBench: <45 ms por petición a concurrencia 10.", style_td)],
+        [Paragraph("<b>Eficiencia de Desempeño</b>", style_td), Paragraph("Proxy inverso Nginx en puerto 80 para despacho de estáticos y multimedia.", style_td), Paragraph("Verificación HTTP 200 en EC2 y tiempos ágiles en vistas críticas.", style_td)],
         [Paragraph("<b>Compatibilidad</b>", style_td), Paragraph("Interoperabilidad y diseño adaptativo multidispositivo (PC, Tablet, Smartphone).", style_td), Paragraph("Plantillas HTML5 responsivas con Bootstrap 5.", style_td)],
         [Paragraph("<b>Usabilidad</b>", style_td), Paragraph("Interfaces intuitivas, autocompletado en tiempo real y retroalimentación contextual.", style_td), Paragraph("Búsqueda instantánea de vecinos por RUT sin recarga.", style_td)],
         [Paragraph("<b>Fiabilidad</b>", style_td), Paragraph("Tolerancia a fallos, manejo robusto de excepciones y consistencia transaccional ACID.", style_td), Paragraph("Zero crashes; suite de pruebas automatizadas limpia.", style_td)],
@@ -522,7 +522,7 @@ def generar_informe_ing_sw_pdf():
         [Paragraph("<b>CU-04</b>", style_td_code), Paragraph("Administrar Catálogos Municipales", style_td), Paragraph("<b>Mockup 7</b> (Deleg/Roles)", style_td), Paragraph("Admin", style_td), Paragraph("`/mantenedores/delegaciones/`", style_td_code)],
         [Paragraph("<b>CU-05</b>", style_td_code), Paragraph("Registrar Gestión Unificada (RUT AJAX)", style_td), Paragraph("<b>Mockup 3</b> (Gestiones)", style_td), Paragraph("Operador", style_td), Paragraph("`/actividades/nueva/`", style_td_code)],
         [Paragraph("<b>CU-06</b>", style_td_code), Paragraph("Registrar Ficha Social de Vecino RSH", style_td), Paragraph("<b>Mockup 5</b> (Social)", style_td), Paragraph("Gestor", style_td), Paragraph("`/actividades/social/nueva/`", style_td_code)],
-        [Paragraph("<b>CU-07</b>", style_td_code), Paragraph("Gestionar Tubo en Tablero Kanban", style_td), Paragraph("<b>Mockup 4</b> (Kanban)", style_td), Paragraph("Supervisor", style_td), Paragraph("`/agenda/resumen/`", style_td_code)],
+        [Paragraph("<b>CU-07</b>", style_td_code), Paragraph("Gestionar Tubo en Tablero Kanban (5 estados)", style_td), Paragraph("<b>Mockup 4</b> (Kanban)", style_td), Paragraph("Supervisor", style_td), Paragraph("`/agenda/resumen/`", style_td_code)],
         [Paragraph("<b>CU-08</b>", style_td_code), Paragraph("Validar Evidencias Fotográficas (EVI)", style_td), Paragraph("<b>Mockup 8</b> (Evidencias)", style_td), Paragraph("Supervisor", style_td), Paragraph("`/actividades/evidencias/`", style_td_code)],
         [Paragraph("<b>CU-09</b>", style_td_code), Paragraph("Consultar Dashboard y Metas SGR", style_td), Paragraph("<b>Mockup 2 y 6</b>", style_td), Paragraph("Todos", style_td), Paragraph("`/` (Home / Metas)", style_td_code)],
         [Paragraph("<b>CU-10</b>", style_td_code), Paragraph("Exportar Reportes a Planilla Excel", style_td), Paragraph("<b>Mockup 7</b> (Exportar)", style_td), Paragraph("Admin/Sup", style_td), Paragraph("`/mantenedores/.../exportar/`", style_td_code)],
@@ -562,25 +562,25 @@ def generar_informe_ing_sw_pdf():
         [
             Paragraph("<b>Min 03-04</b>", style_td_code),
             Paragraph("<b>Marco de Calidad, Ética y Ciberseguridad</b>", style_td),
-            Paragraph("Explicación de la norma ISO/IEC 25010, pruebas ApacheBench (<45 ms), código de ética ACM/IEEE y leyes chilenas N° 21.459 (Delitos Informáticos) y N° 19.628 (Datos Personales).", style_td),
+            Paragraph("Explicación de la norma ISO/IEC 25010, disponibilidad HTTP 200 en EC2 + Nginx, código de ética ACM/IEEE y leyes chilenas N° 21.459 (Delitos Informáticos) y N° 19.628 (Datos Personales).", style_td),
             Paragraph("Calidad ISO 25010 (20 pts)<br/>Ética y Leyes (3.1.2)", style_td)
         ],
         [
             Paragraph("<b>Min 05-06</b>", style_td_code),
             Paragraph("<b>Demostración en Vivo: Autenticación y Dashboards RBAC</b>", style_td),
-            Paragraph("Ingreso en http://3.213.246.194:8000/ como Administrador (`admin`). Demostración del Dashboard global, mantenedor de usuarios y bloqueo de acceso no autorizado con alerta 403 Forbidden.", style_td),
+            Paragraph("Ingreso en http://3.213.246.194/ como Administrador (<code>admin</code>). Demostración del Dashboard global, mantenedor de usuarios y bloqueo de acceso no autorizado con alerta 403 Forbidden.", style_td),
             Paragraph("Seguridad RBAC (15 pts)<br/>Prototipo (25 pts)", style_td)
         ],
         [
             Paragraph("<b>Min 07-08</b>", style_td_code),
             Paragraph("<b>Demostración en Vivo: Operación, Kanban y Filtro Personal</b>", style_td),
-            Paragraph("Ingreso como Gestor Social (`flash`). Demostración de la vista personal (solo 3 gestiones asignadas), autocompletado AJAX de RUT y transición de estados en el Tablero Kanban.", style_td),
+            Paragraph("Ingreso como Funcionario (<code>operador_d01</code> / <code>flash</code>). Demostración de progreso en Mis Metas, datos protegidos, AJAX de RUT y Kanban de 5 estados sincronizados 1-a-1.", style_td),
             Paragraph("Requerimientos RF (25 pts)<br/>Casos de Uso (20 pts)", style_td)
         ],
         [
             Paragraph("<b>Min 09-10</b>", style_td_code),
             Paragraph("<b>Recuperación Real por Correo y Conclusiones</b>", style_td),
-            Paragraph("Recuperación de contraseña en vivo: envío de PIN de 6 dígitos a bandeja real de Gmail vía SMTP TLS, ingreso de PIN y cambio exitoso de clave. Ejecución de suite automatizada (`test_suite.py`).", style_td),
+            Paragraph("Recuperación de contraseña en vivo: envío de PIN de 6 dígitos a bandeja real de Gmail vía SMTP TLS, ingreso de PIN y cambio exitoso de clave. Ejecución de suite automatizada (<code>test_suite.py</code>).", style_td),
             Paragraph("Seguridad SMTP (15 pts)<br/>Pruebas Automatizadas", style_td)
         ],
     ]
@@ -607,11 +607,13 @@ def generar_informe_ing_sw_pdf():
 
     datos_enlaces = [
         [Paragraph("<b>SERVICIO O REPOSITORIO</b>", style_th), Paragraph("<b>DIRECCIÓN URL PRODUCTIVA</b>", style_th), Paragraph("<b>DESCRIPCIÓN OPERACIONAL</b>", style_th)],
-        [Paragraph("<b>Servidor en Producción AWS</b>", style_td), Paragraph("http://3.213.246.194:8000/", style_td_code), Paragraph("Instancia Ubuntu 26.04 LTS en AWS EC2 con MySQL 8.x.", style_td)],
-        [Paragraph("<b>Portal de Autenticación</b>", style_td), Paragraph("http://3.213.246.194:8000/login/", style_td_code), Paragraph("Acceso con usuario o correo institucional `@correo.cl`.", style_td)],
-        [Paragraph("<b>Recuperación de Clave (SMTP)</b>", style_td), Paragraph("http://3.213.246.194:8000/recuperar/", style_td_code), Paragraph("Envío de PIN de 6 dígitos mediante Gmail SMTP TLS real.", style_td)],
+        [Paragraph("<b>Servidor en Producción AWS</b>", style_td), Paragraph("http://3.213.246.194/", style_td_code), Paragraph("Nueva instancia Ubuntu 26.04.1 LTS + Nginx en AWS EC2 con MySQL 8.4.13.", style_td)],
+        [Paragraph("<b>Portal de Autenticación</b>", style_td), Paragraph("http://3.213.246.194/login/", style_td_code), Paragraph("Acceso con usuario o correo institucional `@correo.cl`.", style_td)],
+        [Paragraph("<b>Recuperación de Clave (SMTP)</b>", style_td), Paragraph("http://3.213.246.194/recuperar/", style_td_code), Paragraph("Envío de PIN de 6 dígitos mediante Gmail SMTP TLS real.", style_td)],
+        [Paragraph("<b>Tablero Kanban (5 Estados)</b>", style_td), Paragraph("http://3.213.246.194/agenda/resumen/", style_td_code), Paragraph("Sincronizado 1-a-1 con Gestiones (/actividades/?filtro=tubo).", style_td)],
+        [Paragraph("<b>Wireframes y phpMyAdmin</b>", style_td), Paragraph("http://3.213.246.194/wireframes/", style_td_code), Paragraph("Mockups en vivo y auditoría SQL en /phpmyadmin/.", style_td)],
         [Paragraph("<b>Repositorio Oficial en GitHub</b>", style_td), Paragraph("https://github.com/iScreamyy6/Backend", style_td_code), Paragraph("Código fuente, commits de Sprints y pruebas automatizadas.", style_td)],
-        [Paragraph("<b>Wireframe Interactivo (8 Mockups)</b>", style_td), Paragraph("wireframe_interactivo_sgr.html", style_td_code), Paragraph("Galería interactiva local con los 8 mockups (CU-01 a CU-10).", style_td)],
+        [Paragraph("<b>Presentación Ejecutiva (PDF)</b>", style_td), Paragraph("PRESENTACION_DEFENSA_EVA3_ING_SW.pdf", style_td_code), Paragraph("Diapositivas horizontales con capturas reales y arquitectura.", style_td)],
         [Paragraph("<b>Guía Maestra de Defensa (10 min)</b>", style_td), Paragraph("GUIA_DEFENSA_10_MINUTOS_EVA3_ING_SW.pdf", style_td_code), Paragraph("Guion cronometrado minuto a minuto, roles y banco de preguntas 7.0.", style_td)],
     ]
     t_enlaces = Table(datos_enlaces, colWidths=[4.5 * cm, 6.0 * cm, 7.0 * cm])

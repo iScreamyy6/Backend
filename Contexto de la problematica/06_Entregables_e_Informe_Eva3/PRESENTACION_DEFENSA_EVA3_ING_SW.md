@@ -7,36 +7,38 @@
 ## DIAPOSITIVA 1: PORTADA Y PRESENTACIÓN DEL PROYECTO (0:00 – 0:45)
 
 **Título:** Sistema de Gestión de Resultados (SGR) Municipalidad de La Serena  
-**Subtítulo:** Validación de Prototipos Interactivos y Defensa de Decisiones de Arquitectura (Etapa 3)  
+**Subtítulo:** Prototipo Funcional, Wireframes Interactivos y Defensa Técnica (Evaluación Sumativa N° 3)  
 **Asignatura:** Ingeniería de Software (TI2043) — Ponderación 35%  
-**Equipo de Desarrollo:** Alumnos Ingeniería en Informática / Ciberseguridad  
+**Docente Guía:** Mariavictoria Freites Ayala  
+**Equipo de Desarrollo:** Emanuel Román Serón (Scrum Master), Benjamín Antipa y Álvaro Obregón  
+**Entorno Productivo (Nueva Instancia AWS EC2):** `http://3.213.246.194/`
 
 ### Mensaje Clave de Apertura (Speech):
-> *"Buenos días profesor y comisión. Hoy presentamos la culminación del Sistema de Gestión de Resultados (SGR) para la Ilustre Municipalidad de La Serena. Demostraremos nuestro prototipo interactivo en vivo y defenderemos técnicamente cómo cada diagrama UML y requerimiento levantado en la Evaluación 2 se materializó en una arquitectura robusta, segura y desplegada en la nube de AWS."*
+> *"Buenos días docente y comisión. Hoy presentamos el Sistema de Gestión de Resultados (SGR) para la Ilustre Municipalidad de La Serena. Mostraremos nuestro prototipo interactivo en vivo sobre nuestra instancia AWS EC2 y defenderemos técnicamente cómo cada diagrama UML y requerimiento de la Evaluación 2 se materializó en una arquitectura segura bajo estándares ISO/IEC 25010, OWASP Top 10 y legislación chilena."*
 
 ---
 
 ## DIAPOSITIVA 2: DIAGNÓSTICO TERRITORIAL Y TENDENCIAS CLOUD (0:45 – 1:30)
 
 ### La Problemática Territorial:
-* **Antes:** 6 delegaciones municipales desconectadas (Las Compañías, La Antena, Centro, Avenida del Mar, Rural, etc.) operando con planillas Excel aisladas.
-* **Consecuencias:** Duplicidad de solicitudes ciudadanas, tiempos de respuesta superiores a 8 minutos y nula trazabilidad gerencial.
+* **Antes:** 4 delegaciones territoriales (`[D01]` Las Compañías, `[D02]` La Antena, `[D03]` Centro y Casco Histórico, `[D04]` Rural) operando con planillas Excel aisladas.
+* **Consecuencias:** Duplicidad de solicitudes ciudadanas, pérdida de compromisos y nula trazabilidad gerencial.
 
 ### Solución Tecnológica: Arquitectura Cloud (IaaS / SaaS)
-* **Paradigma IaaS (Infraestructura como Servicio):** Despliegue en **Amazon Web Services (AWS EC2)** con Ubuntu Server y MySQL 8.4 bajo la IP elástica `3.213.246.194`.
-* **Paradigma SaaS (Software como Servicio):** Acceso multi-delegación centralizado mediante navegador web, sin requerir servidores físicos locales en cada territorio.
+* **Paradigma IaaS (Infraestructura como Servicio):** Despliegue en **Amazon Web Services (AWS EC2)** con **Ubuntu 26.04.1 LTS**, **Nginx** (puerto 80), **MySQL 8.4.13** (`sgr_municipalidad` + phpMyAdmin) y servicio `systemd` `sgr-django.service` bajo la IP elástica **`3.213.246.194`**.
+* **Paradigma SaaS (Software como Servicio):** Acceso multi-delegación centralizado mediante navegador web en `http://3.213.246.194/`, sin requerir servidores locales en cada territorio.
 
 ```
-                      +---------------------------------------+
-                      |       CLIENTES MULTI-TERRITORIO       |
-                      | (Las Compañías / La Antena / Rural)   |
-                      +---------------------------------------+
-                                          | [HTTPS / Nginx]
+                      +----------------------------------------+
+                      |       CLIENTES MULTI-TERRITORIO        |
+                      | (Las Compañías / La Antena / Rural)    |
+                      +----------------------------------------+
+                                          | [HTTP Port 80 / Nginx]
                                           v
-                      +---------------------------------------+
-                      |          AWS EC2 CLUSTER (IaaS)       |
-                      |     Gunicorn + Django 6 + MySQL 8.4   |
-                      +---------------------------------------+
+                      +----------------------------------------+
+                      |         AWS EC2 (3.213.246.194)        |
+                      |  Nginx -> Django 6.1.1 + MySQL 8.4.13  |
+                      +----------------------------------------+
 ```
 
 ---
@@ -71,22 +73,22 @@ class Actividad(models.Model):
     solicitud = models.TextField(verbose_name='Requerimiento Ciudadano')
     accion = models.CharField(max_length=300, verbose_name='Acción Realizada')
     
-    # Enlace relacional al Tubo de Trabajo (Kanban)
+    # Enlace relacional al Tubo de Trabajo y 5 Estados Unificados
     ingreso_tubo = models.BooleanField(default=False)
     id_compromiso = models.ForeignKey('agenda.Compromiso', on_delete=models.SET_NULL, null=True)
-    estado = models.CharField(max_length=30, default='Pendiente')
+    estado = models.CharField(max_length=30, choices=ESTADOS_GESTION, default='Ingresado')
 ```
-* **Defensa Técnica:** Cada campo del wireframe viaja directamente a este modelo estructurado, garantizando integridad referencial y cero pérdida de datos.
+* **Defensa Técnica:** Cada campo del wireframe viaja directamente al modelo normalizado en `MySQL 8.4.13`, manteniendo integridad referencial (`SET_NULL` / `RESTRICT`) y sincronización automática con el Tablero Kanban.
 
 ---
 
 ## DIAPOSITIVA 5: DEMOSTRACIÓN DE WIREFRAMES — MÓDULO GESTIONES (3:30 – 4:30)
 
-### Pantallazo / Evidencia 2: Resumen y Dashboard Comunal
-*Artefacto:* [Resumen.png](file:///d:/Django/Backend/Contexto%20de%20la%20problematica/02_Modelamiento_y_Diseno/Mockups_Galeria/Resumen.png) y [Resumen de la delegación.png](file:///d:/Django/Backend/Contexto%20de%20la%20problematica/02_Modelamiento_y_Diseno/Mockups_Galeria/Resumen%20de%20la%20delegaci%C3%B3n.png)
+### Pantallazo / Evidencia 2: Resumen y Libro Unificado de Gestiones
+*Artefacto:* [Resumen.png](file:///d:/Django/Backend/Contexto%20de%20la%20problematica/02_Modelamiento_y_Diseno/Mockups_Galeria/Resumen.png) y [03_atenciones_lista.png](file:///d:/Django/Backend/Contexto%20de%20la%20problematica/02_Modelamiento_y_Diseno/Pantallazos_Sistema_Real/03_atenciones_lista.png)
 
-### Wireframe Interactivo en Vivo: `http://localhost:8000/wireframes/`
-* **Formulario Unificado (CU-05):** Búsqueda asíncrona de vecinos por RUT. Si el vecino ya existe, autocompleta nombre, teléfono y dirección en menos de 900 ms.
+### Wireframe Interactivo en Producción: `http://3.213.246.194/wireframes/`
+* **Formulario Unificado (CU-05):** Búsqueda asíncrona de vecinos por RUT (`/actividades/api/buscar-vecino/`), cascada Tipo/Subatención, carga simultánea de evidencia fotográfica y filtro unificado `/actividades/?filtro=tubo`.
 * **Código Real de Autocompletado (AJAX en Django):**
 ```python
 # actividades/views.py (Búsqueda Asíncrona de Vecinos)
@@ -107,24 +109,28 @@ def api_buscar_vecino(request):
 
 ## DIAPOSITIVA 6: DEMOSTRACIÓN DE WIREFRAMES — TUBO DE TRABAJO KANBAN (4:30 – 5:30)
 
-### Pantallazo / Evidencia 3: Tablero Kanban (Tubo de Trabajo)
-*Artefacto:* [Tubo de trabajo (agenda colectiva).png](file:///d:/Django/Backend/Contexto%20de%20la%20problematica/02_Modelamiento_y_Diseno/Mockups_Galeria/Tubo%20de%20trabajo%20(agenda%20colectiva).png)
+### Pantallazo / Evidencia 3: Tablero Kanban (5 Columnas Sincronizadas)
+*Artefacto:* [06_tubo_resumen.png](file:///d:/Django/Backend/Contexto%20de%20la%20problematica/02_Modelamiento_y_Diseno/Pantallazos_Sistema_Real/06_tubo_resumen.png)
 
-### Demostración en el Sistema:
-* **4 Columnas Dinámicas:** *Ingresada*, *En Proceso*, *Atrasadas* (cálculo automático por fecha límite) y *Realizado*.
-* **Sincronización Bidireccional en Código Real:**
+### Demostración en el Sistema (`http://3.213.246.194/agenda/resumen/`):
+* **5 Columnas Unificadas 1-a-1 con Gestiones:** *Ingresado*, *Pendiente*, *En Proceso*, *Atrasado* (detección automática por fecha vencida o marca manual) y *Realizado*. Se eliminó la lista duplicada en `/agenda/` usando directamente el filtro `/actividades/?filtro=tubo`.
+* **Sincronización Bidireccional 1-a-1 en Código Real:**
 ```python
-# agenda/views.py (Sincronización Transaccional Tubo -> Gestión)
-if nuevo_estado == 'REALIZADO':
-    compromiso.estado = 'Realizado'
-    compromiso.fecha_cierre = timezone.now().date()
-    compromiso.save()
-    # Sincroniza automáticamente la actividad vinculada
-    if compromiso.id_actividad:
-        compromiso.id_actividad.estado = 'Realizado'
-        compromiso.id_actividad.save()
+# agenda/views.py (Sincronización Transaccional 1-a-1 Tubo <-> Gestión)
+mapa_estados_actividad = {
+    'INGRESADO': 'Ingresado',
+    'PENDIENTE': 'Pendiente',
+    'EN PROCESO': 'En Proceso',
+    'ATRASADO': 'Atrasado',
+    'REALIZADO': 'Realizado',
+}
+compromiso.estado = nuevo_estado
+compromiso.save()
+if compromiso.id_actividad:
+    compromiso.id_actividad.estado = mapa_estados_actividad[nuevo_estado]
+    compromiso.id_actividad.save()
 ```
-* **Defensa Técnica:** La interfaz visual no es estática; está conectada a una máquina de estados relacional que sincroniza compromisos y gestiones en una sola transacción atómica.
+* **Defensa Técnica:** Gestiones y Tablero Kanban comparten exactamente la misma máquina de estados en una transacción atómica, evitando inconsistencias entre vistas.
 
 ---
 
@@ -173,9 +179,9 @@ def delegaciones_filtradas(user):
 
 ### Calidad Comprobada con Arnés de Pruebas:
 Se ejecutó la suite de integración [test_suite.py](file:///d:/Django/Backend/test_suite.py) y [test_api.py](file:///d:/Django/Backend/test_api.py):
-* **14 Suites Unitarias y de Integración:** 100% Aprobadas (0 errores).
+* **Pruebas Integrales y API:** 100% aprobadas (0 errores), incluyendo sincronización 1-a-1 de los 5 estados y filtro `/actividades/?filtro=tubo`.
 * **Validación Matemática:** Bloqueo automático ante intentos de configurar ponderaciones > 100%.
-* **Idempotencia:** La base de datos se limpia automáticamente tras cada ejecución de pruebas, manteniéndose en estado canónico perfecto (24 gestiones, 10 vecinos, 13 compromisos).
+* **Idempotencia:** La base de datos se restaura automáticamente tras cada ejecución, verificando los **21 modelos** en estado `OK - LIMPIO` (24 gestiones, 10 vecinos, 13 compromisos baseline).
 
 ### Fragmento del Test Automatizado en Código:
 ```python
@@ -194,19 +200,22 @@ def test_validacion_bloqueo_ponderacion_excedida(self):
 1. **OWASP Top 10 (A01 - Broken Access Control):** Resuelto mediante roles RBAC y permisos a nivel de vista.
 2. **OWASP Top 10 (A03 - Injection):** Mitigado al 100% mediante consultas ORM parametrizadas en Django (cero concatenación SQL manual).
 3. **Ley N° 21.459 (Delitos Informáticos):** Registro de auditoría inmutable (`usuario_creador`, `usuario_revisor`, `fecha_revision`) que previene el repudio de dictámenes de evidencias.
-4. **Ley N° 19.628 (Protección de Datos Personales):** Enmascaramiento de RUT, teléfonos y correos en APIs y consultas públicas (`15.***.***-3`, `+56 9 ****-****`).
+4. **Ley N° 19.628 (Protección de Datos Personales):** Enmascaramiento de RUT, teléfonos, correo y dirección para usuarios de mínimos privilegios tanto en plantillas CRUD como en API (`15.***.***-3`, `+56 9 ****-****`).
 
 ---
 
-## DIAPOSITIVA 11: CONCLUSIONES Y RETORNO DE INVERSIÓN (9:15 – 10:00)
+## DIAPOSITIVA 11: CONCLUSIONES Y DESPLIEGUE EN PRODUCCIÓN (9:15 – 10:00)
 
 ### Comparativa de Impacto:
 | Dimensión | Proceso Manual Anterior | Sistema SGR Implementado |
 |---|---|---|
-| **Tiempo de Atención Ciudadana** | 8 a 12 minutos por vecino | **Menos de 90 segundos** (Autocompletado AJAX) |
-| **Seguimiento de Compromisos** | Cuadernos / Planillas dispersas | **Tablero Kanban sincronizado en tiempo real** |
-| **Auditoría de Cumplimiento** | Estimaciones informales | **Semáforo algorítmico respaldado con evidencias** |
-| **Infraestructura** | Servidores locales vulnerables | **Cluster Cloud AWS EC2 con MySQL 8.4** |
+| **Tiempo de Atención Ciudadana** | 8 a 12 minutos por vecino | **Registro en segundos** (Autocompletado AJAX por RUT) |
+| **Seguimiento de Compromisos** | Cuadernos / Planillas dispersas | **Kanban de 5 columnas sincronizado 1-a-1** |
+| **Auditoría de Cumplimiento** | Estimaciones informales | **Semáforo algorítmico + "Mis Metas" por funcionario** |
+| **Infraestructura** | Servidores locales vulnerables | **Nueva instancia AWS EC2 `3.213.246.194` (Nginx + MySQL 8.4.13)** |
+
+### Puntos de Acceso en Vivo (Nueva Instancia):
+* **Portal SGR:** `http://3.213.246.194/` | **Wireframes:** `http://3.213.246.194/wireframes/` | **phpMyAdmin:** `http://3.213.246.194/phpmyadmin/`
 
 ### Mensaje de Cierre (Speech):
-> *"Profesor y comisión: hemos demostrado que nuestro diseño de wireframes no es una maqueta vacía, sino el plano de ingeniería de un sistema real, seguro y validado en producción. Cumplimos el 100% de los criterios de calidad, metodología y seguridad exigidos. Muchas gracias y quedamos a su disposición para las preguntas."*
+> *"Docente y comisión: hemos demostrado que nuestro diseño de wireframes es el plano de ingeniería de un sistema real, seguro y desplegado en producción sobre nuestra nueva instancia AWS EC2. Cumplimos el 100% de la rúbrica de calidad ISO 25010, metodología híbrida y seguridad exigida. Muchas gracias y quedamos a su disposición para las preguntas."*

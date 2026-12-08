@@ -28,8 +28,8 @@ En la industria del software, cuando un ingeniero le presenta un mockup a un cli
 
 ## 2. GUÍA DE NAVEGACIÓN EN VIVO DEL WIREFRAME (`/wireframes/`)
 
-Tu proyecto cuenta con el artefacto interactivo oficial en:  
-`http://localhost:8000/wireframes/` (o en la IP de AWS: `http://3.213.246.194/wireframes/`).
+Tu proyecto cuenta con el artefacto interactivo oficial en producción en:  
+`http://3.213.246.194/wireframes/` (y en local: `http://127.0.0.1:8000/wireframes/`).
 
 Al exponer, proyecta esa pestaña en pantalla completa y sigue estos 5 pasos:
 
@@ -60,7 +60,7 @@ Al exponer, proyecta esa pestaña en pantalla completa y sigue estos 5 pasos:
   > *"Aquí resolvemos el dolor principal de los funcionarios: la lentitud en la atención. En este wireframe (CU-05), el funcionario ingresa el RUT del vecino y, en la construcción del sistema, una llamada asíncrona (AJAX/Fetch) consulta la tabla `vecinos`. Si ya existe en el padrón comunal, autocompleta nombre, teléfono y sector en menos de un segundo. Además, incorpora un switch para clasificar si es una Gestión Social con visita a terreno o una derivación directa a la cuadrilla municipal."*
 
 ### Paso 4: Mostrar el Tablero Kanban del Tubo de Trabajo
-* **Qué haces en pantalla:** Ve a la sección del Kanban de 4 columnas (*Ingresada*, *En Proceso*, *Atrasadas*, *Realizado*).
+* **Qué haces en pantalla:** Ve a la sección del Kanban de 5 columnas (*Ingresado*, *Pendiente*, *En Proceso*, *Atrasado*, *Realizado*), que además se pueden filtrar en `/actividades/?filtro=tubo`.
 * **Qué dices (Defensa técnica):**
   > *"El Tubo de Trabajo responde al CU-07. Diseñamos tarjetas visuales con códigos únicos relacionales `[TUB-XXXXX]`. En la construcción del backend, este tablero no es un dibujo: está conectado a una máquina de estados en el modelo `Compromiso`. Cuando un funcionario arrastra o marca una tarea como 'Realizada', el backend actualiza la fecha de cierre, sincroniza el estado con la gestión ciudadana de origen y recalcula el avance de metas en tiempo real."*
 
@@ -79,7 +79,7 @@ Hacia el **minuto 6 de tu presentación**, haz esta transición maestra:
 
 > *"Profesor, la rúbrica nos pide 'defender su construcción futura en un sistema'. Nuestro equipo fue un paso más allá de la teoría: **construimos, probamos y desplegamos el sistema real en producción** para validar empíricamente cada mockup."*
 
-1. **Abre una pestaña nueva y entra a `http://localhost:8000/login/` (o tu IP de AWS):**
+1. **Abre una pestaña nueva y entra a `http://3.213.246.194/login/` (nueva instancia AWS EC2):**
    * Inicia sesión con `admin`.
    * Muestra el Dashboard real con las 24 gestiones cargadas.
    * Ve al Tablero Kanban de Tubo de Trabajo (`/agenda/resumen/`).

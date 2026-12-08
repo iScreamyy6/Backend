@@ -97,7 +97,7 @@ flowchart LR
 > * * **Mockup 1 (CU-01 y CU-02):** Autenticación dual (usuario o email) y recuperación de contraseña en 3 pasos con validación de PIN de 6 dígitos.*
 > * * **Mockup 2 (CU-09):** Dashboard dinámico con control RBAC. Observen cómo al alternar entre Administrador, Supervisor y Operador, la interfaz adapta métricas y oculta menús restringidos.*
 > * * **Mockup 3 (CU-05):** Registro Unificado de Gestiones con autocompletado de vecino por RUT vía AJAX y derivación automática al Tubo de Trabajo.*
-> * * **Mockup 4 (CU-07):** Tablero Kanban del Tubo de Trabajo en 4 columnas. Las tarjetas cuentan con folios relacionales `[GES-XXXXX]` y permiten mover físicamente el compromiso hacia 'Realizado'.*
+> * * **Mockup 4 (CU-07):** Tablero Kanban del Tubo de Trabajo en 5 columnas sincronizadas 1-a-1 con Gestiones (*Ingresado*, *Pendiente*, *En Proceso*, *Atrasado*, *Realizado*). Las tarjetas cuentan con folios relacionales `[GES-XXXXX]` y permiten mover el compromiso manteniendo coherencia bidireccional.*
 > * * **Mockup 5 (CU-06):** Ficha Social con evaluación del Registro Social de Hogares (tramos 40%, 60%, 70%) y asignación de ayudas críticas.*
 > * * **Mockup 6:** Semáforo de Metas SGR con cálculo dinámico de cumplimiento (+5% de avance) y algoritmos tricolor.*
 > * * **Mockup 7 (CU-03, CU-04 y CU-10):** Mantenedores CRUD con pestañas para Delegaciones, Usuarios y Roles, creación modal y simulación de exportación a Excel.*
@@ -189,7 +189,7 @@ flowchart LR
 
 ### Pregunta 4: "¿Por qué eligieron AWS EC2 (IaaS) en lugar de un servicio gratuito como Render o PythonAnywhere?"
 * **Respuesta con nota 7.0:**
-  > *"Porque los servicios PaaS gratuitos suspenden la instancia tras minutos de inactividad ('cold starts' de hasta 60 segundos), imponen límites estrictos de memoria RAM y no permiten configurar servicios demonio en segundo plano. AWS EC2 nos provee cómputo dedicado continuo bajo Ubuntu Linux, permitiendo alojar Apache como proxy inverso, configurar Gunicorn/systemd, ejecutar MySQL 8.x con persistencia real en volumen EBS y garantizar un SLA de respuesta menor a 200 ms exigido para la atención ciudadana."*
+  > *"Porque los servicios PaaS gratuitos suspenden la instancia tras minutos de inactividad ('cold starts' de hasta 60 segundos), imponen límites estrictos de memoria RAM y no permiten configurar servicios demonio en segundo plano. AWS EC2 nos provee cómputo dedicado continuo bajo Ubuntu 26.04.1 LTS, permitiendo alojar Nginx como proxy inverso en puerto 80, administrar `sgr-django.service` con `systemd`, ejecutar MySQL 8.4.13 con persistencia real en volumen EBS y acceder a phpMyAdmin en `/phpmyadmin/`."*
 
 ### Pregunta 5: "¿Cómo aseguran que la ejecución de `test_suite.py` no ensucie la base de datos de producción?"
 * **Respuesta con nota 7.0:**
