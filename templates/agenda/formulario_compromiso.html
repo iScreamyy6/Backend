@@ -8,7 +8,7 @@
     <p class="etiqueta">MÓDULO AGENDA — TUBO DE TRABAJO (EP-04 / HU-12, HU-13)</p>
     <h1>Ingresar Compromiso al Tubo de Trabajo</h1>
   </div>
-  <a href="{% url 'agenda:lista_compromisos' %}" class="btn-secundario">← Volver al Tubo</a>
+  <a href="{% url 'agenda:resumen_agenda' %}" class="btn-secundario">← Volver al Tablero Kanban</a>
 </div>
 
 <div class="form-card">
@@ -95,7 +95,7 @@
     </div>
 
     <div class="form-acciones">
-      <a href="{% url 'agenda:lista_compromisos' %}" class="btn-secundario">Cancelar</a>
+      <a href="{% url 'agenda:resumen_agenda' %}" class="btn-secundario">Cancelar</a>
       <button type="submit" class="btn-primario-sgr">Ingresar al Tubo de Trabajo</button>
     </div>
   </form>

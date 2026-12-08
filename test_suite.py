@@ -591,9 +591,16 @@ try:
 
     r_comp_det = c.get(f'/agenda/compromiso/{nuevo_comp.pk}/')
     assert r_comp_det.status_code == 200
-    r_agenda_list = c.get('/agenda/')
-    assert r_agenda_list.status_code == 200
-    print(f'[OK] Compromiso en Tubo de Trabajo creado, consultado en detalle y listado en agenda: {nuevo_comp.codigo}')
+    r_agenda_redir = c.get('/agenda/')
+    assert r_agenda_redir.status_code == 302 and '/agenda/resumen/' in r_agenda_redir.url
+    r_agenda_kb = c.get('/agenda/resumen/')
+    assert r_agenda_kb.status_code == 200
+    kb_html = r_agenda_kb.content.decode('utf-8')
+    assert 'Lista de Gestiones en Tubo' not in kb_html
+    assert 'Vista Lista' not in kb_html
+    r_gestiones_tubo = c.get('/actividades/?filtro=tubo')
+    assert r_gestiones_tubo.status_code == 200
+    print(f'[OK] Compromiso en Tubo de Trabajo creado, redirige a Kanban y filtra en Gestiones: {nuevo_comp.codigo}')
     nuevo_comp.delete()
 
     # ==============================================================================
