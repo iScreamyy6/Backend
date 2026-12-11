@@ -39,13 +39,13 @@ def login_view(request):
 
         # Mapeo de alias históricos para compatibilidad hacia atrás
         ALIASES_HISTORICOS = {
-            'operador_d01': 'flash',
-            'operador_01': 'flash',
-            'operador_d02': 'acuaman',
-            'operador_02': 'acuaman',
-            'delegado_d01': 'heman',
-            'delegado_01': 'heman',
-            'diserco': 'capitanamarvel',
+            'operador_d01': 'mrojas',
+            'operador_01': 'mrojas',
+            'operador_d02': 'fcontreras',
+            'operador_02': 'fcontreras',
+            'delegado_d01': 'rmorales',
+            'delegado_01': 'rmorales',
+            'diserco': 'cdiaz',
         }
         login_key = login_input.lower().strip()
         if login_key in ALIASES_HISTORICOS:

@@ -92,7 +92,7 @@ Para validar la experiencia real de usuario en navegador y certificar los cambio
 | ID | Caso de Prueba (Selenium E2E) | Tipo / Norma | Pasos Automatizados en DOM | Resultado Obtenido y Tiempo | Estado |
 | :--- | :--- | :--- | :--- | :--- | :---: |
 | **`SEL-01`** | Autenticación UI: rechazo inválido y login Admin | Caja Negra / ISO 27001 A.9 | Abrir `/login/`, enviar usuario `admin` + clave errónea; verificar alerta y permanencia en `/login/`. Iniciar sesión Admin en `/` y verificar barra institucional. | Rechazo correcto; sesión Admin muestra `"Mantenedores CRUD"` (`21.71s`). | **Aprobado** |
-| **`SEL-02`** | Protección de rutas sin sesión y bloqueo RBAC Operador | Seguridad / ISO 27001 A.9 | Sin cookie intentar acceso a mantenedor de usuarios -> redirect `/login/`. Con operador `flash`, intentar acceso restringido -> bloqueo; verificar `"Mis Metas"` en `/`. | Bloqueo efectivo en servidor y visibilidad de `"Mi Progreso en Metas"` (`4.09s`). | **Aprobado** |
+| **`SEL-02`** | Protección de rutas sin sesión y bloqueo RBAC Operador | Seguridad / ISO 27001 A.9 | Sin cookie intentar acceso a mantenedor de usuarios -> redirect `/login/`. Con operador `mrojas` (`Matías Rojas`), intentar acceso restringido -> bloqueo; verificar `"Mis Metas"` en `/`. | Bloqueo efectivo en servidor y visibilidad de `"Mi Progreso en Metas"` (`4.09s`). | **Aprobado** |
 | **`SEL-03`** | Creación UI de Gestión + Derivación a Tubo Kanban | Funcional / Integración BD | En formulario de nueva gestión, llenar RUT, solicitante `Vecino Selenium E2E`, estado `Ingresado`, activar `#toggleTubo`, ingresar fecha y enviar formulario. | Creados `GES-00465` y `TUB-00566` en estado `Ingresado`/`INGRESADO` (`8.11s`). | **Aprobado** |
 | **`SEL-04`** | Tablero Kanban 5 columnas y sync bidireccional 1-a-1 | Funcional / Regresión | Abrir tablero Kanban, verificar 5 columnas (`1. Ingresados`..`5. Realizados`), ausencia de `"Vista Lista"`, transicionar tarjeta a `ATRASADO` y `REALIZADO`. | Sincronización exacta `ATRASADO <-> Atrasado` y `REALIZADO <-> Realizado` (`4.13s`). | **Aprobado** |
 | **`SEL-05`** | Redirección `/agenda/` y filtro de derivadas al Tubo | Regresión / Usabilidad | Navegar a `/agenda/` verificando redirect al tablero resumen. Abrir filtro de derivadas al tubo verificando presencia de `GES-00465`. | Redirección `302 -> /agenda/resumen/` y filtro Tubo operativo (`2.08s`). | **Aprobado** |
@@ -102,7 +102,7 @@ Para validar la experiencia real de usuario en navegador y certificar los cambio
 
 ![Figura 1: SEL-01 — Sesión autenticada Administrador verificada por Selenium en navegador real.](evidencias_selenium/SEL01_dashboard_admin.png)
 
-![Figura 2: SEL-02 — Sesión Administrativo (`flash`) tras validar bloqueo RBAC y acceso a Mis Metas.](evidencias_selenium/SEL02_rbac_flash_metas.png)
+![Figura 2: SEL-02 — Sesión Administrativo (`mrojas`) tras validar bloqueo RBAC y acceso a Mis Metas.](evidencias_selenium/SEL02_rbac_flash_metas.png)
 
 ![Figura 3: SEL-04 — Tablero Kanban de 5 columnas y confirmación SweetAlert2 tras sincronizar `TUB-00566` a `Realizado`.](evidencias_selenium/SEL04_kanban_5_columnas.png)
 

@@ -23,7 +23,14 @@ La solución centraliza el ciclo operativo municipal en cinco subsistemas integr
 - **Administrativo / Operador (`ROL-OPE`, `ROL-GES`, `ROL-TER`, `ROL-DIS`):** operación bajo principio de mínimos privilegios, vista acotada a sus gestiones personales, progreso propio en **Mis Metas** y ocultamiento de datos sensibles de vecinos.
 
 ## 1.4 Estado General y Resultados de Verificación
-El sistema se encuentra **operativo en AWS EC2** (`http://3.213.246.194/`). En la validación final ejecutada sobre la versión entregada: `manage.py check` y `spectacular --validate` cerraron con `0` errores, `test_api.py` aprobó `6/6` pruebas (`OK`), `test_suite.py` aprobó el 100% de sus aserciones manteniendo `21/21` modelos limpios tras la ejecución, y la verificación HTTP pública confirmó código `200` en `/login/` y `302` hacia `/agenda/resumen/` en `/agenda/`.
+El sistema se encuentra **operativo en AWS EC2** (`http://3.213.246.194/`). En la validación final ejecutada sobre la versión entregada: `manage.py check` y `spectacular --validate` cerraron con `0` errores, `test_api.py` aprobó `6/6` pruebas (`OK`), `test_suite.py` aprobó el 100% de sus aserciones manteniendo `21/21` modelos limpios tras la ejecución, `test_selenium.py` aprobó `6/6` flujos E2E en navegador Chrome (`48.83s`), y la verificación HTTP pública confirmó código `200` en `/login/` y `302` hacia `/agenda/resumen/` en `/agenda/`.
+
+## 1.5 Propuesta de Valor e Impacto en la Gestión Municipal
+El valor central del SGR radica en transformar el trabajo territorial disperso en **gestión municipal trazable, auditable y centrada en resultados reales**:
+- **Para la Jefatura y Dirección Municipal:** visibilidad inmediata del cumplimiento de las 4 delegaciones mediante el **Semáforo Comunal**, eliminando consolidaciones manuales en hojas de cálculo y garantizando que cada meta contabilizada cuente con evidencia aprobada.
+- **Para los Supervisores y Delegados:** control en tiempo real de cuellos de botella en el **Tablero Kanban de 5 estados**, segmentación territorial automática y dictamen formal de respaldos fotográficos en un único lugar.
+- **Para los Funcionarios Operativos:** registro guiado sin duplicación (autocompletado de vecinos por RUT), carga simultánea de gestión y evidencia en un solo paso, y transparencia total sobre su avance individual en **Mis Metas**.
+- **Para la Ciudadanía de La Serena:** atención más ordenada y resguardo efectivo de sus datos personales sensibles conforme a la **Ley N° 19.628**.
 
 [[PAGEBREAK]]
 
@@ -232,6 +239,15 @@ Como **limitaciones conocidas** identificadas durante las pruebas se registran: 
 | **3 (Media)** | Incorporar soporte de **adjuntos PDF multipágina** en Ficha Social y Evidencias | Cubre informes socioeconómicos extensos sin conversión previa | **Media** |
 | **4 (Media)** | Agregar paginación asíncrona en Kanban y alertas por correo al vencer plazos | Escala el tablero sobre 200+ tarjetas activas | **Media** |
 
+## 10.3 Propuesta de Plan de Mantención y Continuidad Operativa (Resumen)
+*(El documento completo y proactivo se entrega en el archivo dedicado `PROPUESTA_PLAN_DE_MANTENCION_SGR.pdf` dentro de esta misma carpeta.)*
+
+Para asegurar la vigencia tecnológica, estabilidad operativa y evolución controlada del SGR en la Municipalidad de La Serena, se establece un plan permanente bajo estándar **ISO/IEC 14764** estructurado en cuatro frentes:
+- **Mantenimiento Preventivo (Diario / Semanal / Mensual):** respaldos diarios automatizados de base de datos MySQL (`mysqldump`), revisión de logs del servicio `sgr-django.service` y Nginx, aplicación de parches de seguridad en Ubuntu LTS y validación mensual de restauración en entorno de pruebas.
+- **Mantenimiento Correctivo con SLA:** atención clasificada en 4 niveles de severidad (`P1` Crítico <= 2h, `P2` Alto <= 8h, `P3` Medio <= 48h, `P4` Bajo planificado), respaldada por regresión automatizada (`test_suite.py`, `test_api.py`, `test_selenium.py`) antes de pasar cambios a producción.
+- **Mantenimiento Perfectivo y Optimizaciones (Trimestral):** ajuste de índices MySQL, limpieza de temporales multimedia, actualización controlada de librerías Django/DRF y calibración de semáforo al inicio de cada ciclo trimestral.
+- **Mantenimiento Adaptativo y Escalabilidad:** hoja de ruta en tres fases para habilitar memoria SWAP (`2 GB`), certificado SSL/TLS con dominio municipal, soporte PDF multipágina en fichas sociales y migración a base de datos gestionada (Amazon RDS) + almacenamiento de evidencias (Amazon S3) si el volumen multi-delegación supera las metas iniciales.
+
 [[PAGEBREAK]]
 
 # 11. ANEXOS
@@ -256,6 +272,8 @@ Como **limitaciones conocidas** identificadas durante las pruebas se registran: 
 - **Manual de Usuario:** `MANUAL_DE_USUARIO_SGR.pdf` (y `.md`) + carpeta `capturas_finales/` (16 capturas escritorio/móvil)
 - **Manual de Configuración e Instalación:** `MANUAL_CONFIGURACION_E_INSTALACION_SGR.pdf` (y `.md`) + `.env.example`
 - **Plan y Resultados de Pruebas:** `PLAN_Y_RESULTADOS_DE_PRUEBAS_SGR.pdf` (y `.md`)
+- **Propuesta Plan de Mantención:** `PROPUESTA_PLAN_DE_MANTENCION_SGR.pdf` (y `.md`)
+- **Presentación para Clientes y Guía de Defensa:** `PRESENTACION_CLIENTES_PROYECTO_INTEGRADO_SGR.pdf` y `GUIA_EXPOSICION_Y_DEFENSA_CLIENTES_SGR.pdf`
 
 ## 11.3 Anexo C: Enlaces Oficiales Autorizados
 - **Aplicación en Producción (AWS EC2):** `http://3.213.246.194/`

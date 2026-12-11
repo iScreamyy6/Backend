@@ -104,28 +104,28 @@ def limpiar_residuos_suite():
     Rol.objects.filter(nombre__icontains='Test Auto').delete()
     User.objects.filter(username__in=['nuevo_supervisor_test', 'test_user_suite', 'test_api_suite_user']).delete()
 
-    # 9. Restaurar estado original de demostración de Hulk
-    f_hulk_reset = Funcionario.objects.filter(nombre__icontains='Hulk').first()
-    if f_hulk_reset:
-        act_hulk_reset = Actividad.objects.filter(id_funcionario=f_hulk_reset, item_evaluacion__icontains='VISITA A TERRENO Y PERITAJE').first()
-        if act_hulk_reset:
-            act_hulk_reset.estado_evidencia = 'En Revisión'
-            act_hulk_reset.tipo_impacto = 'Cuantitativa'
-            act_hulk_reset.observacion_revision = 'Expediente social en revisión preliminar.'
-            act_hulk_reset.save()
-            evi_hulk_reset = act_hulk_reset.evidencias.first()
-            if evi_hulk_reset:
-                evi_hulk_reset.estado_validacion = 'En Revisión'
-                evi_hulk_reset.tipo_impacto = 'Cuantitativa'
-                evi_hulk_reset.observacion = 'Expediente social en revisión preliminar.'
-                evi_hulk_reset.imagen_verificada = False
-                evi_hulk_reset.verificador_valido = False
-                evi_hulk_reset.usuario_revisor = None
-                evi_hulk_reset.fecha_revision = None
-                evi_hulk_reset.save()
+    # 9. Restaurar estado original de demostración de Javier Castillo
+    f_javier_reset = Funcionario.objects.filter(user__username='jcastillo').first() or Funcionario.objects.filter(nombre__icontains='Javier Castillo').first()
+    if f_javier_reset:
+        act_javier_reset = Actividad.objects.filter(id_funcionario=f_javier_reset, item_evaluacion__icontains='VISITA A TERRENO Y PERITAJE').first()
+        if act_javier_reset:
+            act_javier_reset.estado_evidencia = 'En Revisión'
+            act_javier_reset.tipo_impacto = 'Cuantitativa'
+            act_javier_reset.observacion_revision = 'Expediente social en revisión preliminar.'
+            act_javier_reset.save()
+            evi_javier_reset = act_javier_reset.evidencias.first()
+            if evi_javier_reset:
+                evi_javier_reset.estado_validacion = 'En Revisión'
+                evi_javier_reset.tipo_impacto = 'Cuantitativa'
+                evi_javier_reset.observacion = 'Expediente social en revisión preliminar.'
+                evi_javier_reset.imagen_verificada = False
+                evi_javier_reset.verificador_valido = False
+                evi_javier_reset.usuario_revisor = None
+                evi_javier_reset.fecha_revision = None
+                evi_javier_reset.save()
 
     # 10. Restaurar claves de usuarios de prueba
-    for uname in ['admin', 'flash', 'heman', 'coordinador', 'operador_d01', 'acuaman']:
+    for uname in ['admin', 'mrojas', 'rmorales', 'coordinador', 'operador_d01', 'fcontreras']:
         u_rst = User.objects.filter(username=uname).first()
         if u_rst:
             u_rst.set_password('admin')
@@ -318,14 +318,14 @@ try:
             activo=False
         )
 
-    f_libre = Funcionario.objects.filter(activo=True).exclude(nombre__icontains='Acuaman').first()
+    f_libre = Funcionario.objects.filter(activo=True).exclude(user__username='fcontreras').first()
 
     # Validación 1: Que la sumatoria no supere 100%
-    f_acuaman = Funcionario.objects.filter(nombre__icontains='Acuaman').first()
+    f_felipe = Funcionario.objects.filter(user__username='fcontreras').first() or Funcionario.objects.filter(nombre__icontains='Felipe Contreras').first()
     p_3er = PeriodoEvaluacion.objects.filter(nombre__icontains='3er Trimestre').first()
-    if f_acuaman and p_3er:
+    if f_felipe and p_3er:
         r_exceso = c.post('/resultados/asignaciones/nueva/', {
-            'funcionario': f_acuaman.pk,
+            'funcionario': f_felipe.pk,
             'periodo': p_3er.pk,
             'item': 'Meta Test Exceso Ponderación',
             'meta_cuantitativa': '25',
@@ -423,29 +423,29 @@ try:
     print(f'[OK] Filtro territorial por delegación ({del_antena.nombre}) verificado')
 
     # Restricciones por Rol
-    u_flash = User.objects.filter(username='flash').first()
-    u_flash.set_password('admin')
-    u_flash.save()
-    f_flash = Funcionario.objects.filter(user=u_flash).first()
-    c_flash = Client(SERVER_NAME='localhost')
-    r_fl_log = c_flash.post('/login/', {'username': 'flash', 'password': 'admin'})
-    assert r_fl_log.status_code == 302
-    r_flash_sem = c_flash.get('/resultados/')
-    assert r_flash_sem.status_code == 200
-    r_flash_otro = c_flash.get(f'/resultados/persona/{f_acuaman.pk}/')
-    assert r_flash_otro.status_code == 302
+    u_oper = User.objects.filter(username='mrojas').first()
+    u_oper.set_password('admin')
+    u_oper.save()
+    f_oper = Funcionario.objects.filter(user=u_oper).first()
+    c_oper = Client(SERVER_NAME='localhost')
+    r_op_log = c_oper.post('/login/', {'username': 'mrojas', 'password': 'admin'})
+    assert r_op_log.status_code == 302
+    r_oper_sem = c_oper.get('/resultados/')
+    assert r_oper_sem.status_code == 200
+    r_oper_otro = c_oper.get(f'/resultados/persona/{f_felipe.pk}/')
+    assert r_oper_otro.status_code == 302
     print('[OK] Restricción de Funcionario: Solo ve sus propias metas y su ficha de desempeño')
 
-    u_heman = User.objects.filter(username='heman').first()
-    u_heman.set_password('admin')
-    u_heman.save()
-    c_heman = Client(SERVER_NAME='localhost')
-    r_hm_log = c_heman.post('/login/', {'username': 'heman', 'password': 'admin'})
-    assert r_hm_log.status_code == 302
-    r_heman_sem = c_heman.get('/resultados/')
-    assert r_heman_sem.status_code == 200
-    r_heman_otro = c_heman.get(f'/resultados/persona/{f_acuaman.pk}/')
-    assert r_heman_otro.status_code == 302
+    u_del = User.objects.filter(username='rmorales').first()
+    u_del.set_password('admin')
+    u_del.save()
+    c_del = Client(SERVER_NAME='localhost')
+    r_del_log = c_del.post('/login/', {'username': 'rmorales', 'password': 'admin'})
+    assert r_del_log.status_code == 302
+    r_del_sem = c_del.get('/resultados/')
+    assert r_del_sem.status_code == 200
+    r_del_otro = c_del.get(f'/resultados/persona/{f_felipe.pk}/')
+    assert r_del_otro.status_code == 302
     print('[OK] Restricción de Supervisor: Solo ve metas y fichas de su delegación asignada')
 
     # ==============================================================================
@@ -527,7 +527,7 @@ try:
     # ==============================================================================
     r_act = c.post('/actividades/nueva/', {
         'fecha': '2026-10-21',
-        'responsable': 'Acuaman',
+        'responsable': 'Felipe Contreras Silva',
         'solicitud': 'Revisión de luminarias en Pasaje Las Rosas',
         'accion': 'Inspección técnica en terreno y reporte',
         'item_evaluacion': 'GESTION TERRITORIAL Y OPERATIVOS',
@@ -551,7 +551,7 @@ try:
     assert r_edit_act_form.status_code == 200
     r_edit_act_post = c.post(f'/actividades/editar/{nueva_ges.pk}/', {
         'fecha': '2026-10-22',
-        'responsable': 'Acuaman',
+        'responsable': 'Felipe Contreras Silva',
         'solicitud': 'Revisión de luminarias en Pasaje Las Rosas (Actualizada)',
         'accion': 'Inspección técnica en terreno concluida',
         'item_evaluacion': 'GESTION TERRITORIAL Y OPERATIVOS',
@@ -578,7 +578,7 @@ try:
         'actividad': 'Instalación de reductores de velocidad en Av. Islón',
         'solicitante': 'Junta de Vecinos El Brillador',
         'territorio': 'Las Compañías Alta',
-        'responsable': 'Capitán América',
+        'responsable': 'Daniela Muñoz Cortés',
         'fecha_compromiso': '2026-11-15',
         'area_apoyo': 'Dirección de Tránsito',
         'estado': 'INGRESADO',
@@ -662,7 +662,7 @@ try:
     # ==============================================================================
     r_fused = c.post('/actividades/nueva/', {
         'fecha': '2026-10-21',
-        'responsable': 'Acuaman',
+        'responsable': 'Felipe Contreras Silva',
         'solicitante': 'Beatriz Ossa Manríquez',
         'rut_solicitante': '14.223.344-5',
         'telefono': '+56 9 7788 9900',
@@ -854,22 +854,22 @@ try:
     assert 'total_evidencias' in r_evi.context and r_evi.context['total_evidencias'] >= 24
     print(f'[OK] Bandeja de Evidencias OK: {r_evi.context["total_evidencias"]} evidencias')
 
-    f_hulk = Funcionario.objects.filter(nombre__icontains='Hulk').first()
-    assert f_hulk is not None
-    meta_hulk = MetaFuncionario.objects.filter(id_funcionario=f_hulk, item__icontains='VISITA A TERRENO Y PERITAJE').first()
-    assert meta_hulk is not None
+    f_javier = Funcionario.objects.filter(user__username='jcastillo').first() or Funcionario.objects.filter(nombre__icontains='Javier Castillo').first()
+    assert f_javier is not None
+    meta_javier = MetaFuncionario.objects.filter(id_funcionario=f_javier, item__icontains='VISITA A TERRENO Y PERITAJE').first()
+    assert meta_javier is not None
 
     from resultados.views import calcular_avance_meta
-    avance_antes = calcular_avance_meta(meta_hulk)['avance_actual']
+    avance_antes = calcular_avance_meta(meta_javier)['avance_actual']
 
-    act_hulk_rev = Actividad.objects.filter(id_funcionario=f_hulk, item_evaluacion__icontains='VISITA A TERRENO Y PERITAJE').first()
-    assert act_hulk_rev is not None
-    evi_hulk = act_hulk_rev.evidencias.first()
-    assert evi_hulk is not None
-    assert act_hulk_rev.estado_evidencia == 'En Revisión'
+    act_javier_rev = Actividad.objects.filter(id_funcionario=f_javier, item_evaluacion__icontains='VISITA A TERRENO Y PERITAJE').first()
+    assert act_javier_rev is not None
+    evi_javier = act_javier_rev.evidencias.first()
+    assert evi_javier is not None
+    assert act_javier_rev.estado_evidencia == 'En Revisión'
 
     # Aprobada + Cuantitativa
-    r_aprob = c.post(f'/actividades/evidencia/{evi_hulk.pk}/', {
+    r_aprob = c.post(f'/actividades/evidencia/{evi_javier.pk}/', {
         'dictamen': 'Aprobada',
         'tipo_impacto': 'Cuantitativa',
         'observaciones': 'Validada en terreno conforme a informe pericial.',
@@ -877,15 +877,15 @@ try:
         'verificador_valido': 'on',
     }, follow=True)
     assert r_aprob.status_code == 200
-    evi_hulk.refresh_from_db()
-    act_hulk_rev.refresh_from_db()
-    assert evi_hulk.estado_validacion == 'Aprobada'
-    avance_despues = calcular_avance_meta(meta_hulk)['avance_actual']
+    evi_javier.refresh_from_db()
+    act_javier_rev.refresh_from_db()
+    assert evi_javier.estado_validacion == 'Aprobada'
+    avance_despues = calcular_avance_meta(meta_javier)['avance_actual']
     assert avance_despues == avance_antes + 1
     print(f'[OK] Validación Aprobada + Cuantitativa incrementa meta: {avance_antes} -> {avance_despues}')
 
     # Aprobada + Cualitativa (no suma)
-    r_cuali = c.post(f'/actividades/evidencia/{evi_hulk.pk}/', {
+    r_cuali = c.post(f'/actividades/evidencia/{evi_javier.pk}/', {
         'dictamen': 'Aprobada',
         'tipo_impacto': 'Cualitativa',
         'observaciones': 'Gestión cualitativa para registro formal sin ponderador.',
@@ -893,62 +893,62 @@ try:
         'verificador_valido': 'on',
     }, follow=True)
     assert r_cuali.status_code == 200
-    act_hulk_rev.refresh_from_db()
-    avance_cualitativa = calcular_avance_meta(meta_hulk)['avance_actual']
+    act_javier_rev.refresh_from_db()
+    avance_cualitativa = calcular_avance_meta(meta_javier)['avance_actual']
     assert avance_cualitativa == avance_antes
     print(f'[OK] Gestión Cualitativa validada no pondera al porcentaje de metas (avance={avance_cualitativa})')
 
     # Requiere Información
-    r_req_con_obs = c.post(f'/actividades/evidencia/{evi_hulk.pk}/', {
+    r_req_con_obs = c.post(f'/actividades/evidencia/{evi_javier.pk}/', {
         'dictamen': 'Requiere Información',
         'tipo_impacto': 'Cuantitativa',
         'observaciones': 'Se solicita informe pericial complementario con firma del vecino.',
     }, follow=True)
     assert r_req_con_obs.status_code == 200
-    act_hulk_rev.refresh_from_db()
-    assert act_hulk_rev.estado_evidencia == 'Requiere Información'
+    act_javier_rev.refresh_from_db()
+    assert act_javier_rev.estado_evidencia == 'Requiere Información'
     print('[OK] Requerimiento de más información validado con observación obligatoria')
 
     # Restricción permisos dictamen
-    u_func = User.objects.filter(username='flash').first()
+    u_func = User.objects.filter(username='mrojas').first()
     if u_func:
         c_func = Client(SERVER_NAME='localhost')
         c_func.force_login(u_func)
-        r_post_func = c_func.post(f'/actividades/evidencia/{evi_hulk.pk}/', {
+        r_post_func = c_func.post(f'/actividades/evidencia/{evi_javier.pk}/', {
             'dictamen': 'Aprobada',
             'tipo_impacto': 'Cuantitativa',
             'observaciones': 'Intento no autorizado',
         }, follow=True)
-        evi_hulk.refresh_from_db()
-        assert evi_hulk.estado_validacion == 'Requiere Información'
+        evi_javier.refresh_from_db()
+        assert evi_javier.estado_validacion == 'Requiere Información'
         print('[OK] Restricción de permisos: Funcionario sin rol supervisor no puede dictaminar evidencias')
 
     # Subsanación de evidencia por el funcionario
-    u_hulk = User.objects.filter(username='hulk').first()
-    c_hulk = Client(SERVER_NAME='localhost')
-    c_hulk.force_login(u_hulk if u_hulk else u_func)
+    u_javier = User.objects.filter(username='jcastillo').first()
+    c_javier = Client(SERVER_NAME='localhost')
+    c_javier.force_login(u_javier if u_javier else u_func)
 
     total_evi_antes_subsanar = Evidencia.objects.count()
-    r_subsanar = c_hulk.post(f'/actividades/evidencia/{evi_hulk.pk}/', {
+    r_subsanar = c_javier.post(f'/actividades/evidencia/{evi_javier.pk}/', {
         'accion': 'subsanar',
         'observacion_subsanacion': 'Se adjunta acta de inspección en terreno firmada por las partes.',
     }, follow=True)
     assert r_subsanar.status_code == 200
     total_evi_despues_subsanar = Evidencia.objects.count()
     assert total_evi_despues_subsanar == total_evi_antes_subsanar, 'Se duplicó la evidencia'
-    evi_hulk.refresh_from_db()
-    assert evi_hulk.estado_validacion == 'En Revisión'
+    evi_javier.refresh_from_db()
+    assert evi_javier.estado_validacion == 'En Revisión'
     print('[OK] Subsanación de evidencia devuelta: Sobreescribe la evidencia existente sin duplicar registros y retorna a En Revisión')
 
-    # Restaurar Hulk
-    evi_hulk.estado_validacion = 'En Revisión'
-    evi_hulk.tipo_impacto = 'Cuantitativa'
-    evi_hulk.observacion = 'Expediente social en revisión preliminar.'
-    evi_hulk.save()
-    act_hulk_rev.estado_evidencia = 'En Revisión'
-    act_hulk_rev.tipo_impacto = 'Cuantitativa'
-    act_hulk_rev.observacion_revision = 'Expediente social en revisión preliminar.'
-    act_hulk_rev.save()
+    # Restaurar evidencia de Javier Castillo
+    evi_javier.estado_validacion = 'En Revisión'
+    evi_javier.tipo_impacto = 'Cuantitativa'
+    evi_javier.observacion = 'Expediente social en revisión preliminar.'
+    evi_javier.save()
+    act_javier_rev.estado_evidencia = 'En Revisión'
+    act_javier_rev.tipo_impacto = 'Cuantitativa'
+    act_javier_rev.observacion_revision = 'Expediente social en revisión preliminar.'
+    act_javier_rev.save()
 
     # ==============================================================================
     # 15. MÓDULO RESULTADOS SGR: METAS, TABLERO, INFORME ALCALDÍA Y API PONDERACIÓN
@@ -1036,11 +1036,11 @@ try:
         b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15c4\x00\x00\x00\rIDATx\x9cc`\x00\x00\x00\x02\x00\x01H\xaf\xa4q\x00\x00\x00\x00IEND\xaeB`\x82',
         content_type='image/png',
     )
-    f_flash = Funcionario.objects.filter(user__username='flash').first() or Funcionario.objects.first()
+    f_matias = Funcionario.objects.filter(user__username='mrojas').first() or Funcionario.objects.first()
     r_sim = c.post('/actividades/nueva/', {
         'fecha': timezone.now().date().strftime('%Y-%m-%d'),
-        'responsable': f_flash.nombre,
-        'id_funcionario': f_flash.pk,
+        'responsable': f_matias.nombre,
+        'id_funcionario': f_matias.pk,
         'solicitante': 'Vecino Evidencia Simultanea',
         'item_evaluacion': 'ATENCION DE USUARIO TELEFONO Y PRESENCIAL',
         'estado': 'Pendiente',
@@ -1080,7 +1080,7 @@ try:
         'solicitud': act_sim.solicitud,
         'accion': act_sim.accion,
         'item_evaluacion': act_sim.item_evaluacion,
-        'id_funcionario': f_flash.pk,
+        'id_funcionario': f_matias.pk,
         'ingreso_tubo_present': '1',
         'ingreso_tubo': 'SI',
         'fecha_compromiso': (timezone.now().date() + timedelta(days=3)).strftime('%Y-%m-%d'),
@@ -1090,22 +1090,22 @@ try:
     act_sim.refresh_from_db()
     assert act_sim.ingreso_tubo is True and act_sim.id_compromiso is not None
 
-    if f_flash.user:
-        c_fl = Client(SERVER_NAME='localhost')
-        c_fl.force_login(f_flash.user)
-        r_kb_fl = c_fl.get('/agenda/resumen/')
-        assert r_kb_fl.status_code == 200
-        assert act_sim.id_compromiso.codigo in r_kb_fl.content.decode('utf-8'), 'No aparece en Kanban del funcionario'
+    if f_matias.user:
+        c_op = Client(SERVER_NAME='localhost')
+        c_op.force_login(f_matias.user)
+        r_kb_op = c_op.get('/agenda/resumen/')
+        assert r_kb_op.status_code == 200
+        assert act_sim.id_compromiso.codigo in r_kb_op.content.decode('utf-8'), 'No aparece en Kanban del funcionario'
         print(f'[OK] Gestión derivada desde Editar visible en Tablero Kanban del funcionario ({act_sim.id_compromiso.codigo})')
 
         # Progreso de metas visible en Dashboard y barra de navegación del funcionario
-        r_home_fl = c_fl.get('/')
-        assert r_home_fl.status_code == 200
-        home_fl_html = r_home_fl.content.decode('utf-8')
-        assert 'Mi Progreso en Metas Institucionales' in home_fl_html
-        assert 'Mis Metas' in home_fl_html
-        r_res_fl = c_fl.get('/resultados/')
-        assert r_res_fl.status_code == 200
+        r_home_op = c_op.get('/')
+        assert r_home_op.status_code == 200
+        home_op_html = r_home_op.content.decode('utf-8')
+        assert 'Mi Progreso en Metas Institucionales' in home_op_html
+        assert 'Mis Metas' in home_op_html
+        r_res_op = c_op.get('/resultados/')
+        assert r_res_op.status_code == 200
         print('[OK] Funcionario visualiza su progreso en Metas SGR desde Dashboard y menú superior')
 
     # Sincronización 1-a-1 bidireccional de los 5 estados entre Gestiones y Tubo de Trabajo
@@ -1124,7 +1124,7 @@ try:
             'solicitud': act_sim.solicitud,
             'accion': act_sim.accion,
             'item_evaluacion': act_sim.item_evaluacion,
-            'id_funcionario': f_flash.pk,
+            'id_funcionario': f_matias.pk,
             'ingreso_tubo_present': '1',
             'ingreso_tubo': 'SI',
             'fecha_compromiso': (timezone.now().date() + timedelta(days=3)).strftime('%Y-%m-%d'),

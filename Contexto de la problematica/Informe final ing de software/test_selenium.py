@@ -156,14 +156,14 @@ def run_selenium_suite():
         time.sleep(0.6)
         assert "/login/" in driver.current_url, "Ruta protegida sin sesion no redirigio a /login/"
 
-        inject_session(driver, base_url, "flash")
+        inject_session(driver, base_url, "mrojas")
         driver.get(f"{base_url}/mantenedores/usuarios/")
         time.sleep(0.8)
         assert "/mantenedores/usuarios/" not in driver.current_url, "Operador Administrativo pudo acceder a Usuarios"
         driver.get(f"{base_url}/")
-        src_flash = driver.page_source
-        assert "Mis Metas" in src_flash, "Menu Mis Metas no visible para Administrativo"
-        assert "Mi Progreso en Metas Institucionales" in src_flash
+        src_oper = driver.page_source
+        assert "Mis Metas" in src_oper, "Menu Mis Metas no visible para Administrativo"
+        assert "Mi Progreso en Metas Institucionales" in src_oper
         driver.save_screenshot(os.path.join(evid_dir, "SEL02_rbac_flash_metas.png"))
         results.append(("SEL-02", "Proteccion RBAC sin sesion, bloqueo Usuarios y Mis Metas", "Aprobado", round(time.time() - t0, 2)))
         print(f"[OK] SEL-02 Aprobado ({results[-1][3]}s)")

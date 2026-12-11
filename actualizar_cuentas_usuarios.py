@@ -1,7 +1,7 @@
 """
-Script para sincronizar y conectar nombres de usuario y correos con el nombre de cada cuenta.
-Asigna a cada funcionario su cuenta con su nombre de superhéroe y dominio @correo.cl.
-Idempotente y seguro ante duplicados.
+Script para sincronizar y conectar nombres de usuario y correos institucionales
+reales con cada funcionario municipal (@laserena.cl), reemplazando cuentas
+legacy o ficticias por nombres reales sin duplicados.
 """
 import os
 import django
@@ -10,9 +10,10 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Municipalidad.settings')
 django.setup()
 
 from django.contrib.auth.models import User, Group
-from organizacion.models import Funcionario, PerfilUsuario, Rol
+from organizacion.models import Funcionario, PerfilUsuario, Rol, Delegacion
 from actividades.models import Actividad
 from agenda.models import Compromiso
+from resultados.models import IndicadorDelegacion
 
 grp_admin = Group.objects.get(name='Administrador')
 grp_super = Group.objects.get(name='Supervisor')
@@ -26,75 +27,166 @@ rol_ges = Rol.objects.filter(codigo='ROL-GES').first() or Rol.objects.filter(cod
 rol_ope = Rol.objects.filter(codigo='ROL-OPE').first()
 rol_dis = Rol.objects.filter(codigo='ROL-DIS').first()
 
-# 1. Renombrar usuarios existentes
-mapeo_existentes = {
-    'operador_d02': {
-        'new_username': 'acuaman',
-        'email': 'acuaman@correo.cl',
-        'first_name': 'Acuaman',
-        'last_name': 'Territorial',
-        'rol': rol_ter,
-        'grupo': grp_adminis,
-        'func_nombre': 'Acuaman',
-    },
-    'operador_d01': {
-        'new_username': 'flash',
-        'email': 'flash@correo.cl',
-        'first_name': 'Flash',
-        'last_name': 'Social',
-        'rol': rol_ges,
-        'grupo': grp_adminis,
-        'func_nombre': 'Flash',
-    },
-    'delegado_d01': {
-        'new_username': 'heman',
-        'email': 'heman@correo.cl',
-        'first_name': 'He-Man',
-        'last_name': 'Delegado',
+# 1. Renombrar Delegaciones a responsables reales
+delegaciones_resp = {
+    1: 'Rodrigo Morales Araya',
+    2: 'Andrés Fuentes Bravo',
+    3: 'Carolina Araya Cortés',
+    4: 'Mauricio Olivares Zepeda',
+}
+for did, resp_real in delegaciones_resp.items():
+    Delegacion.objects.filter(pk=did).update(responsable=resp_real)
+
+IndicadorDelegacion.objects.filter(responsable='He-Man').update(responsable='Rodrigo Morales Araya')
+IndicadorDelegacion.objects.filter(responsable='Thor').update(responsable='Andrés Fuentes Bravo')
+IndicadorDelegacion.objects.filter(responsable='Batman').update(responsable='Carolina Araya Cortés')
+IndicadorDelegacion.objects.filter(responsable='Superman').update(responsable='Mauricio Olivares Zepeda')
+
+# 2. Mapeo completo de los 8 funcionarios reales (incluyendo alias antiguos y nombres previos)
+cuentas_oficiales = [
+    {
+        'aliases': ['heman', 'delegado_d01', 'rmorales'],
+        'new_username': 'rmorales',
+        'email': 'rmorales@laserena.cl',
+        'first_name': 'Rodrigo',
+        'last_name': 'Morales',
         'rol': rol_del,
         'grupo': grp_super,
-        'func_nombre': 'He-Man',
+        'func_id': 1,
+        'func_nombre': 'Rodrigo Morales Araya',
+        'old_func_names': ['He-Man'],
     },
-    'diserco': {
-        'new_username': 'capitanamarvel',
-        'email': 'capitanamarvel@correo.cl',
-        'first_name': 'Capitana',
-        'last_name': 'Marvel',
+    {
+        'aliases': ['acuaman', 'operador_d02', 'fcontreras'],
+        'new_username': 'fcontreras',
+        'email': 'fcontreras@laserena.cl',
+        'first_name': 'Felipe',
+        'last_name': 'Contreras',
+        'rol': rol_ter,
+        'grupo': grp_adminis,
+        'func_id': 2,
+        'func_nombre': 'Felipe Contreras Silva',
+        'old_func_names': ['Acuaman'],
+    },
+    {
+        'aliases': ['flash', 'operador_d01', 'mrojas'],
+        'new_username': 'mrojas',
+        'email': 'mrojas@laserena.cl',
+        'first_name': 'Matías',
+        'last_name': 'Rojas',
+        'rol': rol_ges,
+        'grupo': grp_adminis,
+        'func_id': 3,
+        'func_nombre': 'Matías Rojas Tapia',
+        'old_func_names': ['Flash'],
+    },
+    {
+        'aliases': ['panteranegra', 'palfaro'],
+        'new_username': 'palfaro',
+        'email': 'palfaro@laserena.cl',
+        'first_name': 'Patricio',
+        'last_name': 'Alfaro',
+        'rol': rol_ope,
+        'grupo': grp_adminis,
+        'func_id': 4,
+        'func_nombre': 'Patricio Alfaro Vega',
+        'old_func_names': ['Pantera Negra'],
+    },
+    {
+        'aliases': ['capitanamarvel', 'diserco', 'cdiaz'],
+        'new_username': 'cdiaz',
+        'email': 'cdiaz@laserena.cl',
+        'first_name': 'Camila',
+        'last_name': 'Díaz',
         'rol': rol_dis,
         'grupo': grp_adminis,
-        'func_nombre': 'Capitana Marvel',
+        'func_id': 5,
+        'func_nombre': 'Camila Díaz Muñoz',
+        'old_func_names': ['Capitana Marvel'],
     },
-}
+    {
+        'aliases': ['hulk', 'jcastillo'],
+        'new_username': 'jcastillo',
+        'email': 'jcastillo@laserena.cl',
+        'first_name': 'Javier',
+        'last_name': 'Castillo',
+        'rol': rol_ges,
+        'grupo': grp_adminis,
+        'func_id': 6,
+        'func_nombre': 'Javier Castillo Muñoz',
+        'old_func_names': ['Hulk'],
+    },
+    {
+        'aliases': ['capitanamerica', 'dmunoz'],
+        'new_username': 'dmunoz',
+        'email': 'dmunoz@laserena.cl',
+        'first_name': 'Daniela',
+        'last_name': 'Muñoz',
+        'rol': rol_ges,
+        'grupo': grp_adminis,
+        'func_id': 7,
+        'func_nombre': 'Daniela Muñoz Cortés',
+        'old_func_names': ['Capitán América'],
+    },
+    {
+        'aliases': ['spiderman', 'ssepulveda'],
+        'new_username': 'ssepulveda',
+        'email': 'ssepulveda@laserena.cl',
+        'first_name': 'Sebastián',
+        'last_name': 'Sepúlveda',
+        'rol': rol_ter,
+        'grupo': grp_adminis,
+        'func_id': 8,
+        'func_nombre': 'Sebastián Sepúlveda Toro',
+        'old_func_names': ['Spider-Man'],
+    },
+]
 
-for old_user, info in mapeo_existentes.items():
+for info in cuentas_oficiales:
     target_username = info['new_username']
-    u = User.objects.filter(username=old_user).first()
-    existing_target = User.objects.filter(username=target_username).first()
-
-    if u and existing_target and u.pk != existing_target.pk:
-        # Si existen ambos, eliminar el antiguo o reasignar
-        u.delete()
-        u = existing_target
-    elif not u:
-        u = existing_target
-
+    u = User.objects.filter(username=target_username).first()
+    if not u:
+        for alias in info['aliases']:
+            u = User.objects.filter(username=alias).first()
+            if u:
+                break
     if not u:
         u = User.objects.create(username=target_username)
+    else:
+        # Eliminar otros aliases residuales si no coinciden con u
+        for alias in info['aliases']:
+            if alias != target_username:
+                dup = User.objects.filter(username=alias).exclude(pk=u.pk).first()
+                if dup:
+                    dup.delete()
 
     u.username = target_username
     u.email = info['email']
     u.first_name = info['first_name']
     u.last_name = info['last_name']
     u.set_password('admin')
+    u.is_active = True
     u.save()
 
     u.groups.clear()
     u.groups.add(info['grupo'])
 
-    f = Funcionario.objects.filter(nombre__icontains=info['func_nombre']).first()
+    f = Funcionario.objects.filter(pk=info['func_id']).first()
+    if not f:
+        for old_n in info['old_func_names'] + [info['func_nombre']]:
+            f = Funcionario.objects.filter(nombre__icontains=old_n).first()
+            if f:
+                break
     if f:
+        f.nombre = info['func_nombre']
         f.user = u
         f.save()
+        Actividad.objects.filter(id_funcionario=f).update(responsable=info['func_nombre'], usuario_creador=u)
+        Compromiso.objects.filter(id_responsable=f).update(responsable=info['func_nombre'], usuario_creador=u)
+
+    for old_n in info['old_func_names']:
+        Actividad.objects.filter(responsable__iexact=old_n).update(responsable=info['func_nombre'])
+        Compromiso.objects.filter(responsable__iexact=old_n).update(responsable=info['func_nombre'])
 
     p, _ = PerfilUsuario.objects.get_or_create(user=u)
     p.rol = info['rol']
@@ -103,94 +195,23 @@ for old_user, info in mapeo_existentes.items():
         p.delegaciones_autorizadas.add(f.id_delegacion)
     p.estado = 'Activo'
     p.save()
-    print(f'[OK] Usuario sincronizado: {u.username} | {u.email} -> Funcionario: {f.nombre if f else "None"}')
+    print(f'[OK] Cuenta sincronizada: {u.username} | {u.email} -> Funcionario: {f.nombre if f else "None"}')
 
-# 2. Actualizar coordinador
+# 3. Actualizar coordinador
 u_coord = User.objects.filter(username='coordinador').first()
 if u_coord:
-    u_coord.email = 'coordinador@correo.cl'
+    u_coord.email = 'coordinador@laserena.cl'
+    u_coord.first_name = 'Claudio'
+    u_coord.last_name = 'Alvarado'
     u_coord.set_password('admin')
     u_coord.save()
     print(f'[OK] Usuario coordinador actualizado: {u_coord.username} | {u_coord.email}')
 
-# 3. Crear / vincular cuentas para los 4 funcionarios restantes
-cuentas_nuevas = [
-    {
-        'username': 'spiderman',
-        'email': 'spiderman@correo.cl',
-        'first_name': 'Spider',
-        'last_name': 'Man',
-        'func_nombre': 'Spider-Man',
-        'rol': rol_ter,
-        'grupo': grp_adminis,
-    },
-    {
-        'username': 'capitanamerica',
-        'email': 'capitanamerica@correo.cl',
-        'first_name': 'Capitán',
-        'last_name': 'América',
-        'func_nombre': 'Capitán América',
-        'rol': rol_ges,
-        'grupo': grp_adminis,
-    },
-    {
-        'username': 'panteranegra',
-        'email': 'panteranegra@correo.cl',
-        'first_name': 'Pantera',
-        'last_name': 'Negra',
-        'func_nombre': 'Pantera Negra',
-        'rol': rol_ope,
-        'grupo': grp_adminis,
-    },
-    {
-        'username': 'hulk',
-        'email': 'hulk@correo.cl',
-        'first_name': 'Hulk',
-        'last_name': 'Social',
-        'func_nombre': 'Hulk',
-        'rol': rol_ges,
-        'grupo': grp_adminis,
-    },
-]
-
-for c in cuentas_nuevas:
-    u, created = User.objects.get_or_create(username=c['username'])
-    u.email = c['email']
-    u.first_name = c['first_name']
-    u.last_name = c['last_name']
-    u.set_password('admin')
-    u.is_active = True
-    u.save()
-
-    u.groups.clear()
-    u.groups.add(c['grupo'])
-
-    f = Funcionario.objects.filter(nombre__icontains=c['func_nombre'].split()[0]).first()
-    if f:
-        f.user = u
-        f.save()
-
-    p, _ = PerfilUsuario.objects.get_or_create(user=u)
-    p.rol = c['rol']
-    if f and f.id_delegacion:
-        p.delegacion_activa = f.id_delegacion
-        p.delegaciones_autorizadas.add(f.id_delegacion)
-    p.estado = 'Activo'
-    p.save()
-
-    if f:
-        Actividad.objects.filter(id_funcionario=f).update(usuario_creador=u)
-        Compromiso.objects.filter(id_responsable=f).update(usuario_creador=u)
-
-    print(f'[OK] Cuenta lista: {u.username} | {u.email} -> Funcionario: {f.nombre if f else "None"}')
-
 print('\n=== RESUMEN FINAL DE CUENTAS ===')
 for u in User.objects.all().order_by('id'):
-    f = getattr(u, 'funcionario', None)
-    if not f:
-        f = Funcionario.objects.filter(user=u).first()
+    f = getattr(u, 'funcionario', None) or Funcionario.objects.filter(user=u).first()
     p = getattr(u, 'perfil', None)
     grp = list(u.groups.values_list('name', flat=True))
     rol_cod = p.rol.codigo if p and p.rol else 'N/A'
     del_nom = p.delegacion_activa.nombre if p and p.delegacion_activa else 'N/A'
-    print(f'User: {u.username:<15} | Email: {u.email:<25} | Grupo: {grp} | Rol: {rol_cod} | Del: {del_nom} | Func: {f.nombre if f else "None"}')
+    print(f'User: {u.username:<15} | Email: {u.email:<26} | Grupo: {grp} | Rol: {rol_cod} | Del: {del_nom} | Func: {f.nombre if f else "None"}')

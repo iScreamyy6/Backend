@@ -281,38 +281,38 @@ for d in directivas:
 
 print(f"[OK] {len(directivas)} Directivas de JJVV asignadas.")
 
-# 7. Obtener Funcionarios
-f_acuaman = Funcionario.objects.filter(nombre__icontains='Acuaman').first()
-f_flash = Funcionario.objects.filter(nombre__icontains='Flash').first()
-f_hulk = Funcionario.objects.filter(nombre__icontains='Hulk').first()
-f_heman = Funcionario.objects.filter(nombre__icontains='He-Man').first()
-f_spiderman = Funcionario.objects.filter(nombre__icontains='Spider-Man').first()
-f_capamerica = Funcionario.objects.filter(nombre__icontains='Capitán América').first()
-f_capmarvel = Funcionario.objects.filter(nombre__icontains='Capitana Marvel').first()
-f_pantera = Funcionario.objects.filter(nombre__icontains='Pantera Negra').first()
+# 7. Obtener Funcionarios reales
+f_felipe = Funcionario.objects.filter(user__username='fcontreras').first() or Funcionario.objects.filter(pk=2).first()
+f_matias = Funcionario.objects.filter(user__username='mrojas').first() or Funcionario.objects.filter(pk=3).first()
+f_javier = Funcionario.objects.filter(user__username='jcastillo').first() or Funcionario.objects.filter(pk=6).first()
+f_rodrigo = Funcionario.objects.filter(user__username='rmorales').first() or Funcionario.objects.filter(pk=1).first()
+f_sebastian = Funcionario.objects.filter(user__username='ssepulveda').first() or Funcionario.objects.filter(pk=8).first()
+f_daniela = Funcionario.objects.filter(user__username='dmunoz').first() or Funcionario.objects.filter(pk=7).first()
+f_camila = Funcionario.objects.filter(user__username='cdiaz').first() or Funcionario.objects.filter(pk=5).first()
+f_patricio = Funcionario.objects.filter(user__username='palfaro').first() or Funcionario.objects.filter(pk=4).first()
 
 # 8. Asignacion de Metas a Funcionarios (16 metas en Q4 2026 - 80% ponderacion c/u, dejando 20% disponible para asignaciones)
 metas_data = [
-    # Acuaman (La Antena - D02) -> Total 80% (Disponible 20%)
-    (f_acuaman, 'ATENCIÓN DE USUARIO PRESENCIAL Y TELEFÓNICA', Decimal('20.00'), 40),
-    (f_acuaman, 'INFORMES SOCIALES Y FICHAS FIBE', Decimal('25.00'), 20),
-    (f_acuaman, 'GESTIÓN TERRITORIAL Y OPERATIVOS', Decimal('20.00'), 15),
-    (f_acuaman, 'EMERGENCIAS COMUNALES Y REUNIONES', Decimal('15.00'), 10),
-    # Flash (Las Compañías - D01) -> Total 80% (Disponible 20%)
-    (f_flash, 'ATENCIÓN SOCIAL Y RECEPCIÓN DE SOLICITUDES', Decimal('25.00'), 45),
-    (f_flash, 'VISITAS DOMICILIARIAS Y FICHA FIBE', Decimal('25.00'), 30),
-    (f_flash, 'GESTIÓN DE AYUDAS SOCIALES PALIATIVAS', Decimal('15.00'), 25),
-    (f_flash, 'SEGUIMIENTO CASOS DE ALTA COMPLEJIDAD', Decimal('15.00'), 10),
-    # Hulk (Centro - D03) -> Total 80% (Disponible 20%)
-    (f_hulk, 'ATENCIÓN SOCIAL A USUARIO PRESENCIAL', Decimal('25.00'), 50),
-    (f_hulk, 'VISITA A TERRENO Y PERITAJE', Decimal('25.00'), 30),
-    (f_hulk, 'ENTREGA DE INFORME Y BENEFICIO', Decimal('20.00'), 25),
-    (f_hulk, 'EMERGENCIA SOCIAL INMEDIATA', Decimal('10.00'), 15),
-    # He-Man (Las Compañías - D01) -> Total 80% (Disponible 20%)
-    (f_heman, 'COORDINACIÓN DE OPERATIVOS TERRITORIALES', Decimal('25.00'), 30),
-    (f_heman, 'SUPERVISIÓN Y CONTROL DE COMPROMISOS', Decimal('25.00'), 25),
-    (f_heman, 'MESAS BARRIALES Y REUNIONES CON JJVV', Decimal('15.00'), 15),
-    (f_heman, 'GESTIÓN DE EMERGENCIAS COMUNALES', Decimal('15.00'), 10),
+    # Felipe Contreras (La Antena - D02) -> Total 80% (Disponible 20%)
+    (f_felipe, 'ATENCIÓN DE USUARIO PRESENCIAL Y TELEFÓNICA', Decimal('20.00'), 40),
+    (f_felipe, 'INFORMES SOCIALES Y FICHAS FIBE', Decimal('25.00'), 20),
+    (f_felipe, 'GESTIÓN TERRITORIAL Y OPERATIVOS', Decimal('20.00'), 15),
+    (f_felipe, 'EMERGENCIAS COMUNALES Y REUNIONES', Decimal('15.00'), 10),
+    # Matias Rojas (Las Compañías - D01) -> Total 80% (Disponible 20%)
+    (f_matias, 'ATENCIÓN SOCIAL Y RECEPCIÓN DE SOLICITUDES', Decimal('25.00'), 45),
+    (f_matias, 'VISITAS DOMICILIARIAS Y FICHA FIBE', Decimal('25.00'), 30),
+    (f_matias, 'GESTIÓN DE AYUDAS SOCIALES PALIATIVAS', Decimal('15.00'), 25),
+    (f_matias, 'SEGUIMIENTO CASOS DE ALTA COMPLEJIDAD', Decimal('15.00'), 10),
+    # Javier Castillo (Centro - D03) -> Total 80% (Disponible 20%)
+    (f_javier, 'ATENCIÓN SOCIAL A USUARIO PRESENCIAL', Decimal('25.00'), 50),
+    (f_javier, 'VISITA A TERRENO Y PERITAJE', Decimal('25.00'), 30),
+    (f_javier, 'ENTREGA DE INFORME Y BENEFICIO', Decimal('20.00'), 25),
+    (f_javier, 'EMERGENCIA SOCIAL INMEDIATA', Decimal('10.00'), 15),
+    # Rodrigo Morales (Las Compañías - D01) -> Total 80% (Disponible 20%)
+    (f_rodrigo, 'COORDINACIÓN DE OPERATIVOS TERRITORIALES', Decimal('25.00'), 30),
+    (f_rodrigo, 'SUPERVISIÓN Y CONTROL DE COMPROMISOS', Decimal('25.00'), 25),
+    (f_rodrigo, 'MESAS BARRIALES Y REUNIONES CON JJVV', Decimal('15.00'), 15),
+    (f_rodrigo, 'GESTIÓN DE EMERGENCIAS COMUNALES', Decimal('15.00'), 10),
 ]
 
 for func, item, pond, meta in metas_data:
@@ -347,8 +347,8 @@ compromisos_datos = [
         'actividad': 'Coordinación de operativo municipal integral en Las Compañías Bajas',
         'solicitante': 'Carmen Gloria Valenzuela',
         'territorio': 'Sector Las Compañías Bajas',
-        'responsable': f_heman.nombre if f_heman else 'He-Man',
-        'id_responsable': f_heman,
+        'responsable': f_rodrigo.nombre if f_rodrigo else 'Rodrigo Morales Araya',
+        'id_responsable': f_rodrigo,
         'id_delegacion': d_comp,
         'area_apoyo': 'Delegación Las Compañías',
         'estado': 'EN PROCESO',
@@ -361,8 +361,8 @@ compromisos_datos = [
         'actividad': 'Nivelación de calzada y bacheo preventivo en Pasaje Los Conquistadores',
         'solicitante': 'Héctor Villalobos Tapia',
         'territorio': 'Sector La Florida y Pan de Azúcar',
-        'responsable': f_spiderman.nombre if f_spiderman else 'Spider-Man',
-        'id_responsable': f_spiderman,
+        'responsable': f_sebastian.nombre if f_sebastian else 'Sebastián Sepúlveda Toro',
+        'id_responsable': f_sebastian,
         'id_delegacion': d_antena,
         'area_apoyo': 'Operaciones y Vialidad',
         'estado': 'EN PROCESO',
@@ -375,8 +375,8 @@ compromisos_datos = [
         'actividad': 'Operativo de desmalezado y perfilado de aceras en Villa Lambert',
         'solicitante': 'Marcela Patricia Núñez',
         'territorio': 'Sector El Brillador y Viña del Mar',
-        'responsable': f_acuaman.nombre if f_acuaman else 'Acuaman',
-        'id_responsable': f_acuaman,
+        'responsable': f_felipe.nombre if f_felipe else 'Felipe Contreras Silva',
+        'id_responsable': f_felipe,
         'id_delegacion': d_antena,
         'area_apoyo': 'Operaciones',
         'estado': 'EN PROCESO',
@@ -389,8 +389,8 @@ compromisos_datos = [
         'actividad': 'Gestión de beneficio catastrófico y postulación habitacional',
         'solicitante': 'Fernando Javier Godoy',
         'territorio': 'Sector Rural El Romero',
-        'responsable': f_capamerica.nombre if f_capamerica else 'Capitán América',
-        'id_responsable': f_capamerica,
+        'responsable': f_daniela.nombre if f_daniela else 'Daniela Muñoz Cortés',
+        'id_responsable': f_daniela,
         'id_delegacion': d_rural,
         'area_apoyo': 'DIDECO / Asistencia Social',
         'estado': 'EN PROCESO',
@@ -403,8 +403,8 @@ compromisos_datos = [
         'actividad': 'Tramitación de subsidio de agua potable y canasta familiar',
         'solicitante': 'Mario Alberto Cortés',
         'territorio': 'Sector Las Compañías Bajas',
-        'responsable': f_flash.nombre if f_flash else 'Flash',
-        'id_responsable': f_flash,
+        'responsable': f_matias.nombre if f_matias else 'Matías Rojas Tapia',
+        'id_responsable': f_matias,
         'id_delegacion': d_comp,
         'area_apoyo': 'DIDECO / Asistencia Social',
         'estado': 'EN PROCESO',
@@ -418,8 +418,8 @@ compromisos_datos = [
         'actividad': 'Levantamiento planimétrico de accesibilidad peatonal en Centro',
         'solicitante': 'Francisca Belén Santander',
         'territorio': 'Sector Casco Histórico y Colina El Pino',
-        'responsable': f_pantera.nombre if f_pantera else 'Pantera Negra',
-        'id_responsable': f_pantera,
+        'responsable': f_patricio.nombre if f_patricio else 'Patricio Alfaro Vega',
+        'id_responsable': f_patricio,
         'id_delegacion': d_centro,
         'area_apoyo': 'Planificación y Obras',
         'estado': 'EN PROCESO',
@@ -432,8 +432,8 @@ compromisos_datos = [
         'actividad': 'Poda preventiva y despeje de ramas sobre tendido eléctrico',
         'solicitante': 'Silvia Inés Pastén',
         'territorio': 'Sector Altovalsol y Las Rojas',
-        'responsable': f_capmarvel.nombre if f_capmarvel else 'Capitana Marvel',
-        'id_responsable': f_capmarvel,
+        'responsable': f_camila.nombre if f_camila else 'Camila Díaz Muñoz',
+        'id_responsable': f_camila,
         'id_delegacion': d_rural,
         'area_apoyo': 'Aseo y Ornato / DISERCO',
         'estado': 'EN PROCESO',
@@ -447,8 +447,8 @@ compromisos_datos = [
         'actividad': 'Operativo de retiro de voluminosos y limpieza en Quebrada',
         'solicitante': 'Oscar Armando Galleguillos',
         'territorio': 'Sector Rural El Romero',
-        'responsable': f_capmarvel.nombre if f_capmarvel else 'Capitana Marvel',
-        'id_responsable': f_capmarvel,
+        'responsable': f_camila.nombre if f_camila else 'Camila Díaz Muñoz',
+        'id_responsable': f_camila,
         'id_delegacion': d_rural,
         'area_apoyo': 'Aseo y Ornato / DISERCO',
         'estado': 'REALIZADO',
@@ -461,8 +461,8 @@ compromisos_datos = [
         'actividad': 'Mantención y mejoramiento de luminarias LED en Calle 18 de Septiembre',
         'solicitante': 'Andrés Sebastián Barraza',
         'territorio': 'Sector La Antena y Santa Inés',
-        'responsable': f_acuaman.nombre if f_acuaman else 'Acuaman',
-        'id_responsable': f_acuaman,
+        'responsable': f_felipe.nombre if f_felipe else 'Felipe Contreras Silva',
+        'id_responsable': f_felipe,
         'id_delegacion': d_antena,
         'area_apoyo': 'Alumbrado Público',
         'estado': 'REALIZADO',
@@ -475,8 +475,8 @@ compromisos_datos = [
         'actividad': 'Reparación y reposición de luminarias LED viales en Las Compañías',
         'solicitante': 'Juan Carlos Carvajal',
         'territorio': 'Sector Las Compañías Bajas',
-        'responsable': f_spiderman.nombre if f_spiderman else 'Spider-Man',
-        'id_responsable': f_spiderman,
+        'responsable': f_sebastian.nombre if f_sebastian else 'Sebastián Sepúlveda Toro',
+        'id_responsable': f_sebastian,
         'id_delegacion': d_comp,
         'area_apoyo': 'Alumbrado Público',
         'estado': 'REALIZADO',
@@ -490,8 +490,8 @@ compromisos_datos = [
         'actividad': 'Visita de verificación social por vulnerabilidad de adulto mayor',
         'solicitante': 'Raúl Hernán Castillo',
         'territorio': 'Sector Casco Histórico y Colina El Pino',
-        'responsable': f_hulk.nombre if f_hulk else 'Hulk',
-        'id_responsable': f_hulk,
+        'responsable': f_javier.nombre if f_javier else 'Javier Castillo Muñoz',
+        'id_responsable': f_javier,
         'id_delegacion': d_centro,
         'area_apoyo': 'DIDECO / Adulto Mayor',
         'estado': 'PENDIENTE',
@@ -504,8 +504,8 @@ compromisos_datos = [
         'actividad': 'Visita domiciliaria urgente por situación de postración',
         'solicitante': 'Teresa Silva Monardez',
         'territorio': 'Sector Las Compañías Bajas',
-        'responsable': f_flash.nombre if f_flash else 'Flash',
-        'id_responsable': f_flash,
+        'responsable': f_matias.nombre if f_matias else 'Matías Rojas Tapia',
+        'id_responsable': f_matias,
         'id_delegacion': d_comp,
         'area_apoyo': 'DIDECO',
         'estado': 'PENDIENTE',
@@ -518,8 +518,8 @@ compromisos_datos = [
         'actividad': 'Retiro de escombros y ramas caídas en Plaza La Antena',
         'solicitante': 'Lorena Andrea Vega',
         'territorio': 'Sector La Antena y Santa Inés',
-        'responsable': f_spiderman.nombre if f_spiderman else 'Spider-Man',
-        'id_responsable': f_spiderman,
+        'responsable': f_sebastian.nombre if f_sebastian else 'Sebastián Sepúlveda Toro',
+        'id_responsable': f_sebastian,
         'id_delegacion': d_antena,
         'area_apoyo': 'Aseo y Ornato',
         'estado': 'PENDIENTE',
@@ -554,8 +554,8 @@ gestiones_datos = [
     # 13 Gestiones enlazadas a los 13 compromisos
     {
         'fecha': date(2026, 11, 2),
-        'responsable': f_heman.nombre if f_heman else 'He-Man',
-        'id_funcionario': f_heman,
+        'responsable': f_rodrigo.nombre if f_rodrigo else 'Rodrigo Morales Araya',
+        'id_funcionario': f_rodrigo,
         'id_delegacion': d_comp,
         'solicitante': 'Carmen Gloria Valenzuela',
         'rut': '13.210.987-7',
@@ -573,8 +573,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 11, 2),
-        'responsable': f_spiderman.nombre if f_spiderman else 'Spider-Man',
-        'id_funcionario': f_spiderman,
+        'responsable': f_sebastian.nombre if f_sebastian else 'Sebastián Sepúlveda Toro',
+        'id_funcionario': f_sebastian,
         'id_delegacion': d_antena,
         'solicitante': 'Héctor Villalobos Tapia',
         'rut': '14.521.890-3',
@@ -592,8 +592,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 11, 2),
-        'responsable': f_acuaman.nombre if f_acuaman else 'Acuaman',
-        'id_funcionario': f_acuaman,
+        'responsable': f_felipe.nombre if f_felipe else 'Felipe Contreras Silva',
+        'id_funcionario': f_felipe,
         'id_delegacion': d_antena,
         'solicitante': 'Marcela Patricia Núñez',
         'rut': '12.789.456-2',
@@ -611,8 +611,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 11, 2),
-        'responsable': f_capamerica.nombre if f_capamerica else 'Capitán América',
-        'id_funcionario': f_capamerica,
+        'responsable': f_daniela.nombre if f_daniela else 'Daniela Muñoz Cortés',
+        'id_funcionario': f_daniela,
         'id_delegacion': d_rural,
         'solicitante': 'Fernando Javier Godoy',
         'rut': '15.432.109-8',
@@ -630,8 +630,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 11, 1),
-        'responsable': f_flash.nombre if f_flash else 'Flash',
-        'id_funcionario': f_flash,
+        'responsable': f_matias.nombre if f_matias else 'Matías Rojas Tapia',
+        'id_funcionario': f_matias,
         'id_delegacion': d_comp,
         'solicitante': 'Mario Alberto Cortés',
         'rut': '16.543.210-9',
@@ -649,8 +649,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 11, 1),
-        'responsable': f_pantera.nombre if f_pantera else 'Pantera Negra',
-        'id_funcionario': f_pantera,
+        'responsable': f_patricio.nombre if f_patricio else 'Patricio Alfaro Vega',
+        'id_funcionario': f_patricio,
         'id_delegacion': d_centro,
         'solicitante': 'Francisca Belén Santander',
         'rut': '11.876.543-9',
@@ -668,8 +668,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 11, 1),
-        'responsable': f_capmarvel.nombre if f_capmarvel else 'Capitana Marvel',
-        'id_funcionario': f_capmarvel,
+        'responsable': f_camila.nombre if f_camila else 'Camila Díaz Muñoz',
+        'id_funcionario': f_camila,
         'id_delegacion': d_rural,
         'solicitante': 'Silvia Inés Pastén',
         'rut': '18.234.567-1',
@@ -687,8 +687,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 10, 30),
-        'responsable': f_capmarvel.nombre if f_capmarvel else 'Capitana Marvel',
-        'id_funcionario': f_capmarvel,
+        'responsable': f_camila.nombre if f_camila else 'Camila Díaz Muñoz',
+        'id_funcionario': f_camila,
         'id_delegacion': d_rural,
         'solicitante': 'Oscar Armando Galleguillos',
         'rut': '15.432.109-8',
@@ -706,8 +706,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 10, 29),
-        'responsable': f_acuaman.nombre if f_acuaman else 'Acuaman',
-        'id_funcionario': f_acuaman,
+        'responsable': f_felipe.nombre if f_felipe else 'Felipe Contreras Silva',
+        'id_funcionario': f_felipe,
         'id_delegacion': d_antena,
         'solicitante': 'Andrés Sebastián Barraza',
         'rut': '14.521.890-3',
@@ -725,8 +725,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 10, 28),
-        'responsable': f_spiderman.nombre if f_spiderman else 'Spider-Man',
-        'id_funcionario': f_spiderman,
+        'responsable': f_sebastian.nombre if f_sebastian else 'Sebastián Sepúlveda Toro',
+        'id_funcionario': f_sebastian,
         'id_delegacion': d_comp,
         'solicitante': 'Juan Carlos Carvajal',
         'rut': '16.543.210-9',
@@ -744,8 +744,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 10, 28),
-        'responsable': f_hulk.nombre if f_hulk else 'Hulk',
-        'id_funcionario': f_hulk,
+        'responsable': f_javier.nombre if f_javier else 'Javier Castillo Muñoz',
+        'id_funcionario': f_javier,
         'id_delegacion': d_centro,
         'solicitante': 'Raúl Hernán Castillo',
         'rut': '11.876.543-9',
@@ -763,8 +763,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 10, 27),
-        'responsable': f_flash.nombre if f_flash else 'Flash',
-        'id_funcionario': f_flash,
+        'responsable': f_matias.nombre if f_matias else 'Matías Rojas Tapia',
+        'id_funcionario': f_matias,
         'id_delegacion': d_comp,
         'solicitante': 'Teresa Silva Monardez',
         'rut': '14.238.901-2',
@@ -782,8 +782,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 10, 26),
-        'responsable': f_spiderman.nombre if f_spiderman else 'Spider-Man',
-        'id_funcionario': f_spiderman,
+        'responsable': f_sebastian.nombre if f_sebastian else 'Sebastián Sepúlveda Toro',
+        'id_funcionario': f_sebastian,
         'id_delegacion': d_antena,
         'solicitante': 'Lorena Andrea Vega',
         'rut': '13.904.551-8',
@@ -802,8 +802,8 @@ gestiones_datos = [
     # 11 Gestiones directas adicionales para totalizar 24
     {
         'fecha': date(2026, 11, 3),
-        'responsable': f_capmarvel.nombre if f_capmarvel else 'Capitana Marvel',
-        'id_funcionario': f_capmarvel,
+        'responsable': f_camila.nombre if f_camila else 'Camila Díaz Muñoz',
+        'id_funcionario': f_camila,
         'id_delegacion': d_rural,
         'solicitante': 'Gonzalo Andrés Pizarro',
         'rut': '14.521.890-3',
@@ -821,8 +821,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 11, 3),
-        'responsable': f_pantera.nombre if f_pantera else 'Pantera Negra',
-        'id_funcionario': f_pantera,
+        'responsable': f_patricio.nombre if f_patricio else 'Patricio Alfaro Vega',
+        'id_funcionario': f_patricio,
         'id_delegacion': d_centro,
         'solicitante': 'Cristián Eduardo Araya',
         'rut': '11.876.543-9',
@@ -840,8 +840,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 11, 3),
-        'responsable': f_capamerica.nombre if f_capamerica else 'Capitán América',
-        'id_funcionario': f_capamerica,
+        'responsable': f_daniela.nombre if f_daniela else 'Daniela Muñoz Cortés',
+        'id_funcionario': f_daniela,
         'id_delegacion': d_antena,
         'solicitante': 'Paola Verónica Zepeda',
         'rut': '13.904.551-8',
@@ -859,8 +859,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 11, 3),
-        'responsable': f_acuaman.nombre if f_acuaman else 'Acuaman',
-        'id_funcionario': f_acuaman,
+        'responsable': f_felipe.nombre if f_felipe else 'Felipe Contreras Silva',
+        'id_funcionario': f_felipe,
         'id_delegacion': d_antena,
         'solicitante': 'Patricio Rojas Castro',
         'rut': '15.312.890-4',
@@ -878,8 +878,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 11, 3),
-        'responsable': f_heman.nombre if f_heman else 'He-Man',
-        'id_funcionario': f_heman,
+        'responsable': f_rodrigo.nombre if f_rodrigo else 'Rodrigo Morales Araya',
+        'id_funcionario': f_rodrigo,
         'id_delegacion': d_comp,
         'solicitante': 'Esteban Pizarro Campusano',
         'rut': '14.238.901-2',
@@ -897,8 +897,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 11, 2),
-        'responsable': f_hulk.nombre if f_hulk else 'Hulk',
-        'id_funcionario': f_hulk,
+        'responsable': f_javier.nombre if f_javier else 'Javier Castillo Muñoz',
+        'id_funcionario': f_javier,
         'id_delegacion': d_centro,
         'solicitante': 'Valeria Soledad Pinto',
         'rut': '11.876.543-9',
@@ -916,8 +916,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 10, 31),
-        'responsable': f_capamerica.nombre if f_capamerica else 'Capitán América',
-        'id_funcionario': f_capamerica,
+        'responsable': f_daniela.nombre if f_daniela else 'Daniela Muñoz Cortés',
+        'id_funcionario': f_daniela,
         'id_delegacion': d_antena,
         'solicitante': 'Mónica Andrea Espinoza',
         'rut': '13.904.551-8',
@@ -935,8 +935,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 10, 30),
-        'responsable': f_pantera.nombre if f_pantera else 'Pantera Negra',
-        'id_funcionario': f_pantera,
+        'responsable': f_patricio.nombre if f_patricio else 'Patricio Alfaro Vega',
+        'id_funcionario': f_patricio,
         'id_delegacion': d_centro,
         'solicitante': 'Manuel Alejandro Cerda',
         'rut': '12.789.456-2',
@@ -954,8 +954,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 10, 30),
-        'responsable': f_flash.nombre if f_flash else 'Flash',
-        'id_funcionario': f_flash,
+        'responsable': f_matias.nombre if f_matias else 'Matías Rojas Tapia',
+        'id_funcionario': f_matias,
         'id_delegacion': d_comp,
         'solicitante': 'Gladys del Carmen Ramos',
         'rut': '16.543.210-9',
@@ -973,8 +973,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 10, 29),
-        'responsable': f_hulk.nombre if f_hulk else 'Hulk',
-        'id_funcionario': f_hulk,
+        'responsable': f_javier.nombre if f_javier else 'Javier Castillo Muñoz',
+        'id_funcionario': f_javier,
         'id_delegacion': d_centro,
         'solicitante': 'Jorge Antonio Miranda',
         'rut': '11.876.543-9',
@@ -992,8 +992,8 @@ gestiones_datos = [
     },
     {
         'fecha': date(2026, 10, 29),
-        'responsable': f_heman.nombre if f_heman else 'He-Man',
-        'id_funcionario': f_heman,
+        'responsable': f_rodrigo.nombre if f_rodrigo else 'Rodrigo Morales Araya',
+        'id_funcionario': f_rodrigo,
         'id_delegacion': d_comp,
         'solicitante': 'Rodrigo Morales Araya',
         'rut': '14.238.901-2',
@@ -1169,7 +1169,7 @@ for sd in sociales_datos:
         fecha_entrega_beneficio=sd['f_ben'],
         estado=sd['est'],
         ingreso_tubo=False,
-        id_funcionario=f_flash,
+        id_funcionario=f_matias,
         id_delegacion=d_comp
     )
 
@@ -1177,10 +1177,10 @@ print(f"[OK] {len(sociales_datos)} Casos de Gestor Social creados.")
 
 # 14. Indicadores de Delegacion (4 delegaciones para Q4 2026)
 indicadores_datos = [
-    {'del': d_comp, 'area': 'Área Territorial y Comunitaria', 'resp': 'He-Man', 'av': Decimal('88.5'), 'lic': 2, 'vac': 3, 'em': 1, 'comp': 1},
-    {'del': d_antena, 'area': 'Área Social y Operaciones', 'resp': 'Thor', 'av': Decimal('91.2'), 'lic': 1, 'vac': 2, 'em': 2, 'comp': 0},
-    {'del': d_centro, 'area': 'Área Centro y Casco Histórico', 'resp': 'Batman', 'av': Decimal('84.0'), 'lic': 3, 'vac': 1, 'em': 0, 'comp': 2},
-    {'del': d_rural, 'area': 'Área Valles y Cuenca Rural', 'resp': 'Superman', 'av': Decimal('86.7'), 'lic': 1, 'vac': 2, 'em': 1, 'comp': 1},
+    {'del': d_comp, 'area': 'Área Territorial y Comunitaria', 'resp': 'Rodrigo Morales Araya', 'av': Decimal('88.5'), 'lic': 2, 'vac': 3, 'em': 1, 'comp': 1},
+    {'del': d_antena, 'area': 'Área Social y Operaciones', 'resp': 'Andrés Fuentes Bravo', 'av': Decimal('91.2'), 'lic': 1, 'vac': 2, 'em': 2, 'comp': 0},
+    {'del': d_centro, 'area': 'Área Centro y Casco Histórico', 'resp': 'Carolina Araya Cortés', 'av': Decimal('84.0'), 'lic': 3, 'vac': 1, 'em': 0, 'comp': 2},
+    {'del': d_rural, 'area': 'Área Valles y Cuenca Rural', 'resp': 'Mauricio Olivares Zepeda', 'av': Decimal('86.7'), 'lic': 1, 'vac': 2, 'em': 1, 'comp': 1},
 ]
 
 for idata in indicadores_datos:

@@ -1,6 +1,6 @@
 """
 test_personal_filter.py
-Verifica que las cuentas estén conectadas con sus nombres de superhéroes y dominios @correo.cl,
+Verifica que las cuentas institucionales estén conectadas con dominios @laserena.cl,
 y que usuarios Administrativos solo vean sus propias gestiones.
 """
 import os
@@ -50,18 +50,18 @@ print('='*60)
 total_gestiones = Actividad.objects.filter(id_gestion_padre__isnull=True).count()
 print(f'\n{INFO} Total gestiones principales en DB: {total_gestiones}')
 
-# ── Test 1: Autenticación por Nombre y por Correo @correo.cl ──
-print('\n--- Autenticación por Username y por Correo @correo.cl ---')
+# ── Test 1: Autenticación por Nombre y por Correo @laserena.cl ──
+print('\n--- Autenticación por Username y por Correo @laserena.cl ---')
 cuentas_a_probar = [
-    ('acuaman', 'acuaman@correo.cl', 'Acuaman'),
-    ('flash', 'flash@correo.cl', 'Flash'),
-    ('heman', 'heman@correo.cl', 'He-Man'),
-    ('capitanamarvel', 'capitanamarvel@correo.cl', 'Capitana Marvel'),
-    ('spiderman', 'spiderman@correo.cl', 'Spider-Man'),
-    ('hulk', 'hulk@correo.cl', 'Hulk'),
-    ('capitanamerica', 'capitanamerica@correo.cl', 'Capitán América'),
-    ('panteranegra', 'panteranegra@correo.cl', 'Pantera Negra'),
-    ('coordinador', 'coordinador@correo.cl', None),
+    ('fcontreras', 'fcontreras@laserena.cl', 'Felipe Contreras'),
+    ('mrojas', 'mrojas@laserena.cl', 'Matías Rojas'),
+    ('rmorales', 'rmorales@laserena.cl', 'Rodrigo Morales'),
+    ('cdiaz', 'cdiaz@laserena.cl', 'Camila Díaz'),
+    ('ssepulveda', 'ssepulveda@laserena.cl', 'Sebastián Sepúlveda'),
+    ('jcastillo', 'jcastillo@laserena.cl', 'Javier Castillo'),
+    ('dmunoz', 'dmunoz@laserena.cl', 'Daniela Muñoz'),
+    ('palfaro', 'palfaro@laserena.cl', 'Patricio Alfaro'),
+    ('coordinador', 'coordinador@laserena.cl', None),
 ]
 
 for usr, email, func_esperado in cuentas_a_probar:
@@ -85,16 +85,16 @@ for usr, email, func_esperado in cuentas_a_probar:
 # ── Test 2: Compatibilidad de Aliases Históricos (operador_02, etc.) ──
 print('\n--- Compatibilidad con Aliases Históricos ---')
 c_alias, r_alias = login_post('operador_02', 'admin')
-check('Login con alias "operador_02" autentica como acuaman',
-      bool(c_alias.session.get('_auth_user_id')) and int(c_alias.session.get('_auth_user_id')) == User.objects.get(username='acuaman').id)
+check('Login con alias "operador_02" autentica como fcontreras',
+      bool(c_alias.session.get('_auth_user_id')) and int(c_alias.session.get('_auth_user_id')) == User.objects.get(username='fcontreras').id)
 
 c_alias2, r_alias2 = login_post('operador_d01', 'admin')
-check('Login con alias "operador_d01" autentica como flash',
-      bool(c_alias2.session.get('_auth_user_id')) and int(c_alias2.session.get('_auth_user_id')) == User.objects.get(username='flash').id)
+check('Login con alias "operador_d01" autentica como mrojas',
+      bool(c_alias2.session.get('_auth_user_id')) and int(c_alias2.session.get('_auth_user_id')) == User.objects.get(username='mrojas').id)
 
 # ── Test 3: Filtro Personal de Gestiones para Administrativos ──
 print('\n--- Filtro Personal en Módulo de Gestiones (/actividades/) ---')
-for usr_adm in ['flash', 'acuaman', 'capitanamarvel', 'spiderman', 'hulk']:
+for usr_adm in ['mrojas', 'fcontreras', 'cdiaz', 'ssepulveda', 'jcastillo']:
     c, u = get_client(usr_adm)
     r = c.get('/actividades/')
     check(f'GET /actividades/ como {usr_adm} responde 200', r.status_code == 200)
@@ -118,19 +118,19 @@ c_coord, _ = get_client('coordinador')
 r_coord = c_coord.get('/actividades/')
 check('coordinador ve /actividades/ con status 200', r_coord.status_code == 200)
 
-c_heman, _ = get_client('heman')
-r_heman = c_heman.get('/actividades/')
-check('heman (Supervisor) ve /actividades/ con status 200', r_heman.status_code == 200)
+c_rmorales, _ = get_client('rmorales')
+r_rmorales = c_rmorales.get('/actividades/')
+check('rmorales (Supervisor) ve /actividades/ con status 200', r_rmorales.status_code == 200)
 
 # ── Test 5: Tablero Kanban (/agenda/resumen/) con Filtro Personal ──
 print('\n--- Tablero Kanban Tubo de Trabajo (/agenda/resumen/) ---')
-c_flash, _ = get_client('flash')
-r_kan = c_flash.get('/agenda/resumen/')
-check('flash en Kanban responde 200', r_kan.status_code == 200)
+c_mrojas, _ = get_client('mrojas')
+r_kan = c_mrojas.get('/agenda/resumen/')
+check('mrojas en Kanban responde 200', r_kan.status_code == 200)
 
-c_spid, _ = get_client('spiderman')
-r_kan_s = c_spid.get('/agenda/resumen/')
-check('spiderman en Kanban responde 200', r_kan_s.status_code == 200)
+c_ssep, _ = get_client('ssepulveda')
+r_kan_s = c_ssep.get('/agenda/resumen/')
+check('ssepulveda en Kanban responde 200', r_kan_s.status_code == 200)
 
 # ── Resumen ──
 print('\n' + '='*60)
