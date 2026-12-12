@@ -9,11 +9,15 @@ import django
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Municipalidad.settings')
 django.setup()
 
+from django.db import connection
 from django.contrib.auth.models import User, Group
 from organizacion.models import Funcionario, PerfilUsuario, Rol, Delegacion
 from actividades.models import Actividad
 from agenda.models import Compromiso
 from resultados.models import IndicadorDelegacion
+
+print(f"[DB ACTIVA] Motor: {connection.vendor} | Base: {connection.settings_dict.get('NAME')}")
+User.objects.filter(username__in=['test_supervisor_eva3', 'nuevo_supervisor_test', 'test_user_suite', 'test_api_suite_user']).delete()
 
 grp_admin = Group.objects.get(name='Administrador')
 grp_super = Group.objects.get(name='Supervisor')

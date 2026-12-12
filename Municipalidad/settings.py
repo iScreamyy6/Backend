@@ -7,6 +7,21 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Cargar variables de entorno desde .env
 load_dotenv(BASE_DIR / '.env')
 
+# En servidor Ubuntu AWS EC2 sin archivo .env, cargar Environment= desde sgr-django.service
+# para que scripts ejecutados por SSH apunten siempre a MySQL y no a db.sqlite3.
+_SYSTEMD_UNIT = Path('/etc/systemd/system/sgr-django.service')
+if not os.getenv('DB_ENGINE') and _SYSTEMD_UNIT.exists():
+    try:
+        for _line in _SYSTEMD_UNIT.read_text(encoding='utf-8').splitlines():
+            _s = _line.strip()
+            if _s.startswith('Environment='):
+                _pair = _s[len('Environment='):].strip().strip('"').strip("'")
+                if '=' in _pair:
+                    _k, _v = _pair.split('=', 1)
+                    os.environ.setdefault(_k.strip(), _v.strip())
+    except OSError:
+        pass
+
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-default-key-for-dev')
 
 DEBUG = os.getenv('DEBUG', 'True').lower() in ('true', '1', 'yes')
