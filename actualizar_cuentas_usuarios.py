@@ -12,9 +12,9 @@ django.setup()
 from django.db import connection
 from django.contrib.auth.models import User, Group
 from organizacion.models import Funcionario, PerfilUsuario, Rol, Delegacion
-from actividades.models import Actividad
+from actividades.models import Actividad, AtencionCiudadana, Evidencia
 from agenda.models import Compromiso
-from resultados.models import IndicadorDelegacion
+from resultados.models import IndicadorDelegacion, MetaFuncionario
 
 print(f"[DB ACTIVA] Motor: {connection.vendor} | Base: {connection.settings_dict.get('NAME')}")
 User.objects.filter(username__in=['test_supervisor_eva3', 'nuevo_supervisor_test', 'test_user_suite', 'test_api_suite_user']).delete()
@@ -157,11 +157,17 @@ for info in cuentas_oficiales:
     if not u:
         u = User.objects.create(username=target_username)
     else:
-        # Eliminar otros aliases residuales si no coinciden con u
+        # Eliminar otros aliases residuales reasignando referencias FK primero
         for alias in info['aliases']:
             if alias != target_username:
                 dup = User.objects.filter(username=alias).exclude(pk=u.pk).first()
                 if dup:
+                    AtencionCiudadana.objects.filter(id_usuario_responsable=dup).update(id_usuario_responsable=u)
+                    Actividad.objects.filter(usuario_creador=dup).update(usuario_creador=u)
+                    Compromiso.objects.filter(usuario_creador=dup).update(usuario_creador=u)
+                    MetaFuncionario.objects.filter(usuario_registro=dup).update(usuario_registro=u)
+                    Evidencia.objects.filter(usuario_validador=dup).update(usuario_validador=u)
+                    Funcionario.objects.filter(user=dup).update(user=u)
                     dup.delete()
 
     u.username = target_username
@@ -201,7 +207,16 @@ for info in cuentas_oficiales:
     p.save()
     print(f'[OK] Cuenta sincronizada: {u.username} | {u.email} -> Funcionario: {f.nombre if f else "None"}')
 
-# 3. Actualizar coordinador
+# 3. Actualizar admin y coordinador con nombres normales institucionales
+u_admin = User.objects.filter(username='admin').first()
+if u_admin:
+    u_admin.email = 'admin@laserena.cl'
+    u_admin.first_name = 'Ricardo'
+    u_admin.last_name = 'Valdivia'
+    u_admin.set_password('admin')
+    u_admin.save()
+    print(f'[OK] Usuario admin actualizado: {u_admin.username} ({u_admin.get_full_name()}) | {u_admin.email}')
+
 u_coord = User.objects.filter(username='coordinador').first()
 if u_coord:
     u_coord.email = 'coordinador@laserena.cl'
@@ -209,7 +224,31 @@ if u_coord:
     u_coord.last_name = 'Alvarado'
     u_coord.set_password('admin')
     u_coord.save()
-    print(f'[OK] Usuario coordinador actualizado: {u_coord.username} | {u_coord.email}')
+    print(f'[OK] Usuario coordinador actualizado: {u_coord.username} ({u_coord.get_full_name()}) | {u_coord.email}')
+
+# 4. Eliminar cualquier cuenta o funcionario residual con nombres de superheroes
+patrones_superheroes = [
+    'heman', 'he-man', 'flash', 'acuaman', 'aquaman', 'spider',
+    'capitan', 'capitán', 'pantera', 'marvel', 'hulk', 'batman', 'superman', 'thor'
+]
+fallback_user = u_admin or User.objects.order_by('id').first()
+for u_extra in list(User.objects.all()):
+    texto_u = f"{u_extra.username} {u_extra.first_name} {u_extra.last_name} {u_extra.email}".lower()
+    if any(p in texto_u for p in patrones_superheroes):
+        AtencionCiudadana.objects.filter(id_usuario_responsable=u_extra).update(id_usuario_responsable=fallback_user)
+        Actividad.objects.filter(usuario_creador=u_extra).update(usuario_creador=fallback_user)
+        Compromiso.objects.filter(usuario_creador=u_extra).update(usuario_creador=fallback_user)
+        MetaFuncionario.objects.filter(usuario_registro=u_extra).update(usuario_registro=fallback_user)
+        Evidencia.objects.filter(usuario_validador=u_extra).update(usuario_validador=fallback_user)
+        Funcionario.objects.filter(user=u_extra).update(user=None)
+        u_extra.delete()
+
+for f_extra in list(Funcionario.objects.all()):
+    if any(p in (f_extra.nombre or '').lower() for p in patrones_superheroes):
+        MetaFuncionario.objects.filter(id_funcionario=f_extra).delete()
+        Actividad.objects.filter(id_funcionario=f_extra).delete()
+        Compromiso.objects.filter(id_responsable=f_extra).delete()
+        f_extra.delete()
 
 print('\n=== RESUMEN FINAL DE CUENTAS ===')
 for u in User.objects.all().order_by('id'):

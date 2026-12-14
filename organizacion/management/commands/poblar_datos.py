@@ -165,9 +165,9 @@ class Command(BaseCommand):
         usuarios_data = [
             {
                 'username': 'admin',
-                'email': 'admin@correo.cl',
-                'first_name': 'Administrador',
-                'last_name': 'General',
+                'email': 'admin@laserena.cl',
+                'first_name': 'Ricardo',
+                'last_name': 'Valdivia',
                 'password': 'admin',
                 'is_staff': True,
                 'is_superuser': True,
@@ -177,9 +177,9 @@ class Command(BaseCommand):
             },
             {
                 'username': 'coordinador',
-                'email': 'coordinador@correo.cl',
-                'first_name': 'Coordinador',
-                'last_name': 'Comunal',
+                'email': 'coordinador@laserena.cl',
+                'first_name': 'Claudio',
+                'last_name': 'Alvarado',
                 'password': 'admin',
                 'is_staff': False,
                 'is_superuser': False,

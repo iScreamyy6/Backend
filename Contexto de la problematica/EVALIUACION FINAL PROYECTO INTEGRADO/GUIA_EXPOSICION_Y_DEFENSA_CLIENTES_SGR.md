@@ -1,71 +1,58 @@
-# 1. ESTRATEGIA DE EXPOSICIÓN ORAL PARA CLIENTES (12–15 MINUTOS)
+# 1. PAUTA DE EXPOSICIÓN EN 10 MINUTOS (ORIENTADA AL CLIENTE MUNICIPAL)
 
-## 1.1 Principios Clave para Hablarle al Cliente Municipal
-Esta presentación está diseñada para que **directivos municipales, delegados territoriales y la comisión evaluadora** comprendan el valor real del sistema sin abrumarse con tecnicismos de programación:
-- **Traducir código a beneficios concretos:** en lugar de hablar de "serializadores o consultas ORM", explicar *"cada perfil solo ve lo que necesita y los datos privados del vecino quedan protegidos por ley"*.
-- **Hilo conductor claro (Diagnóstico -> Plan de Mejora -> Diseño -> Resultados -> Mantención):** demostrar que cada pantalla responde a un problema real de las 4 delegaciones (`[D01]` Las Compañías, `[D02]` La Antena, `[D03]` Centro, `[D04]` Rural).
-- **Respaldo cuantificable:** apoyar las afirmaciones con las cifras reales medidas en el cierre (`9/12` requerimientos completos, `2` parciales, `1` pendiente de infraestructura, `21` tablas integradas, `6/6` pruebas Selenium aprobadas y `0` fallos críticos abiertos).
+## 1.1 Enfoque de Comunicación y Cumplimiento de la Estructura Oficial
+La presentación final (`PRESENTACION_CLIENTES_PROYECTO_INTEGRADO_SGR.pdf`, 10 diapositivas) está estructurada exactamente con los **5 bloques exigidos en el correo oficial de la asignatura**, ajustada para completarse dentro del **límite estricto de 10 minutos**, con participación activa de los **3 integrantes** y lenguaje claro para autoridades o equipos municipales que no participaron en el desarrollo del código:
+- **Lenguaje comprensible y profesional:** reemplazar jerga interna por beneficios municipales concretos (por ejemplo, explicar *"el sistema oculta automáticamente RUT, domicilio y teléfono a los perfiles operativos según la Ley N° 19.628"* en lugar de hablar solo de *"serializadores REST"*).
+- **Datos ficticios verosímiles:** todos los ejemplos emplean nombres realistas (`Matías Rojas Tapia`, `Rodrigo Morales Araya`, `Camila Díaz Muñoz`, `Juana de Lourdes Rojas Pérez`) y metas trimestrales coherentes con la gestión municipal (*«Visitas domiciliarias y Ficha FIBE: 30 atenciones en el trimestre»*, *«Atención social y recepción de solicitudes: 45 atenciones en el trimestre»*).
 
-## 1.2 Distribución Recomendada del Equipo (3 Integrantes)
+## 1.2 Distribución Exacta del Tiempo (Total: `9 min 30 s` — Margen seguro `<= 10 min`)
 
-| Bloque / Diapositivas | Expositor Recomendado | Duración | Ideas Centrales a Comunicar |
-| :--- | :--- | :---: | :--- |
-| **Slides 1 a 3** (Portada, Diagnóstico y Plan de Mejora) | **Emanuel Román Serón** | `3 min` | Presentar el desafío municipal de las 4 delegaciones, los 4 dolores detectados y cómo el SGR transforma planillas dispersas en trazabilidad real. |
-| **Slides 4 a 8** (Flujo 5 Pasos, Roles/Privacidad, Kanban, Semáforo y Uso Móvil) | **Benjamín Antipa** | `4 min` | Explicar con las capturas reales lo simple que es registrar una gestión con foto, usar el tablero de 5 columnas, aprobar evidencias y consultar desde el celular. |
-| **Demo en Vivo** (Slide 12 en paralelo en el navegador) | **Emanuel + Benjamín** | `4 min` | Ejecutar el recorrido guiado de 5 pasos en vivo sin errores (ver Sección 2). |
-| **Slides 9 a 11 y 13** (Resultados, Normativas y Plan de Mantención) | **Álvaro Obregón** | `3 min` | Mostrar los gráficos cuantificables (`0` fallos abiertos), cumplimiento de Ley N° 19.628 / ISO 27001 y el Plan de Mantención Proactivo con SLA y escalabilidad. |
-
-[[PAGEBREAK]]
-
-# 2. GUION DE DEMOSTRACIÓN EN VIVO FLUIDA (CRITERIO 4.1.2.2)
-
-## 2.1 Checklist Obligatorio 15 Minutos Antes de Entrar
-1. **Encender la instancia AWS EC2** desde la consola AWS Academy y verificar que `http://3.213.246.194/login/` responda con código `200` (dejar como respaldo local un servidor Django preparado solo en caso de caída de red del aula).
-2. **Tener dos pestañas preparadas** en Chrome antes de proyectar:
-   - *Pestaña 1:* Sesión Administrador (para mostrar selector multi-delegación, Kanban, Bandeja de Evidencias y Semáforo).
-   - *Pestaña 2 (o ventana incógnito):* Sesión Operador / Administrativo (para demostrar al instante el acceso mínimo y el ocultamiento de datos vecinales + **Mis Metas**).
-3. **Verificar pantalla limpia:** zoom al `100%`, barra de marcadores oculta y una gestión de ejemplo lista para transicionar sin escribir textos largos improvisados.
-
-## 2.2 Secuencia Guiada de 5 Minutos
-
-| Paso | Acción Exacta en Pantalla | Qué Decir en Voz Alta al Cliente |
-| :---: | :--- | :--- |
-| **1** | Mostrar `/login/` -> ingresar como Administrador -> alternar selector superior entre `[D01] Las Compañías` y `Todas`. Luego mostrar brevemente ventana con usuario Administrativo (`Mis Metas` y listado protegido). | *"El sistema identifica automáticamente la oficina de cada funcionario. Como jefatura puedo ver toda la comuna, mientras que un funcionario operativo ve únicamente sus gestiones, su avance propio en Mis Metas y no expone teléfonos ni direcciones privadas de los vecinos."* |
-| **2** | Ir a `+ Nueva Gestión`, digitar RUT de vecino existente (autocompletado automático), activar derivación al Tubo, adjuntar imagen de prueba y guardar. | *"Si el vecino ya vino antes a otra delegación, sus datos se completan solos. Y en el mismo formulario el funcionario puede derivar al tablero y subir la foto de respaldo sin dar pasos extra."* |
-| **3** | Abrir `Tubo de Trabajo` (`/agenda/resumen/`), mostrar las 5 columnas exactas y cambiar de estado una tarjeta (`En Proceso` -> `Realizado`), luego abrir `Gestiones -> Derivadas al Tubo`. | *"Todo el equipo ve las mismas 5 etapas. Cuando terreno marca una gestión como Realizada en el tablero, el Libro General de Gestiones se actualiza al instante sin duplicar planillas."* |
-| **4** | Abrir `Gestiones -> Evidencias`, mostrar una evidencia pendiente y explicar la diferencia entre `Aprobar`, `Requiere Información` y `Rechazar`, luego abrir `Metas SGR -> Semáforo`. | *"Aquí evitamos que las metas se inflen solas: únicamente una evidencia aprobada por el supervisor suma avance en el Semáforo Comunal."* |
-| **5** | Descargar un Excel desde `Mantenedores CRUD` y mostrar vista móvil (`F12 -> 390×844` o captura móvil). | *"Cada catálogo se exporta a Excel con un clic para cuentas públicas y el tablero funciona sin problemas desde el celular del inspector en terreno."* |
+| Bloque Oficial | Diapositivas | Expositor(es) | Tiempo | Mensaje Clave que Debe Quedar Claro |
+| :--- | :---: | :--- | :---: | :--- |
+| **1. Problema municipal** | **Slides 1 y 2** | **Emanuel Román Serón** | `1 min 30 s` | Qué dificultad tenían las 4 delegaciones (planillas sueltas, sin trazabilidad, metas sin evidencia conectada y datos vecinales expuestos) y por qué urgía resolverlo. |
+| **2. Solución y usuarios** | **Slides 3, 4 y 5** | **Benjamín Antipa** | `2 min 00 s` | Qué permite hacer el SGR, quiénes lo usan (`Administrador`, `Supervisor/Delegado`, `Operador`) y qué mejora concreta aporta (autocompletado RUT, Tubo de 5 etapas, Semáforo y privacidad). |
+| **3. Demostración en vivo (AWS)** | **Slide 6 + Navegador AWS** | **Emanuel + Benjamín** | `3 min 30 s` | **Un caso municipal representativo** en Las Compañías (`[D01]`): quién registra, cómo se sigue en el Tubo Kanban y dónde se consulta el resultado en Dashboard / Semáforo / Mis Metas (**sin recorrer todos los mantenedores**). |
+| **4. Resultados, estado y mantención** | **Slides 7, 8 y 9** | **Álvaro Obregón** | `1 min 45 s` | Resultado relevante de pruebas (`0` fallos abiertos, paridad 5 estados y privacidad verificada), qué está operativo vs limitaciones pendientes (`HTTPS/SWAP`, `PDF multipágina`), normativas y Plan de Mantención con SLA. |
+| **5. Cierre participativo** | **Slide 10** | **Los 3 Integrantes** | `0 min 45 s` | Qué tarea concreta facilita al funcionario/supervisor y qué decisión estratégica ayuda a tomar a los delegados y dirección municipal. |
 
 [[PAGEBREAK]]
 
-# 3. BANCO DE PREGUNTAS CRÍTICAS DE DEFENSA (CRITERIO 4.1.3.8)
+# 2. GUION PASO A PASO DE LA DEMOSTRACIÓN EN VIVO (3 MIN 30 S)
 
-## 3.1 Preguntas de Clientes / Directivos Municipales (En Lenguaje Claro)
+## 2.1 Verificación Obligatoria Antes de Entrar a Sala
+1. **Confirmar que la instancia AWS EC2 está encendida** y que el enlace oficial abre sin demora (si AWS Academy asignó una nueva IP pública al iniciar el laboratorio, actualizar `ALLOWED_HOSTS` y tener abierta esa URL exacta).
+2. **Dejar listas 2 ventanas del navegador al 100% de zoom:**
+   - **Ventana Normal:** sesión iniciada como **Funcionario Operativo / Gestor Social** de Las Compañías (`mrojas` — *Matías Rojas Tapia*).
+   - **Ventana Incógnito:** sesión iniciada como **Supervisor / Delegado** de Las Compañías (`rmorales` — *Rodrigo Morales Araya*) o Administrador (`admin`).
+3. **Regla de oro del correo docente:** **NO recorrer los 9 mantenedores CRUD**. Mostrar **un único caso municipal representativo de principio a fin**, integrando el Tubo Kanban y el Dashboard/Semáforo.
 
-1. **¿Qué tan difícil es para un funcionario con poca experiencia aprender a usar el sistema?**  
-   *Respuesta:* El sistema replica la estructura municipal real (Atenciones, Gestiones, Tablero Visual y Mis Metas) con botones claros, alertas comprensibles ante errores y autocompletado por RUT. Además entregamos un Manual de Usuario ilustrado paso a paso por cada perfil.
-2. **¿Cómo evitan que un funcionario sume avances a sus metas sin haber realizado el trabajo?**  
-   *Respuesta:* Subir una foto no suma avance por sí solo. Toda evidencia queda *"En Revisión"* hasta que un Supervisor o Delegado la evalúa en la Bandeja de Evidencias y la marca como *"Aprobada"*; si falta respaldo, exige ingresar una observación obligatoria. Además, el sistema bloquea superar el `100%` de ponderación.
-3. **¿Un funcionario de Las Compañías puede ver o editar casos de la delegación Rural?**  
-   *Respuesta:* No. El sistema filtra automáticamente la información en el servidor según la delegación asignada al usuario; solo el Administrador General tiene visibilidad comunal transversal.
-4. **¿Qué pasa si se cae la luz o falla el servidor donde está alojado el sistema?**  
-   *Respuesta:* El sistema corre en la nube AWS con reinicio automático del servicio ante fallas y respaldo diario automático de la base de datos a las `02:00 AM`, con un tiempo de respuesta ante incidentes críticos de máximo `15 minutos` y recuperación objetivo en hasta `2 horas`.
-5. **¿Qué nos falta implementar para pasar a operación masiva con dominio oficial del municipio?**  
-   *Respuesta:* Solo dos tareas de infraestructura planificadas en el Plan de Mantención (Etapa 1): asignar el dominio `.laserena.cl` con certificado HTTPS y configurar `2 GB` de memoria SWAP; más dos mejoras evolutivas documentadas (adjuntos PDF multipágina y avisos por correo Kanban).
+## 2.2 Secuencia del Caso Representativo en Vivo
 
-## 3.2 Preguntas Técnicas de la Comisión Evaluadora (Con Respaldo de Ingeniería)
+| Minuto | Quién Actúa en el Caso | Acción en Pantalla (Versión AWS) | Explicación Clara para la Municipalidad |
+| :---: | :--- | :--- | :--- |
+| **`0:00 - 1:00`** | **Gestor Social** (`Matías Rojas Tapia`, Las Compañías) | En la sesión de `Matías Rojas`, mostrar en 10 segundos su inicio con **Mis Metas**, abrir `+ Nueva Gestión`, escribir el RUT de la vecina **Juana de Lourdes Rojas Pérez** (se autocompleta), elegir atención social, estado `Ingresado`, activar **Derivar al Tubo**, adjuntar fotografía de respaldo y guardar. | *"Mostramos un caso real de Las Compañías: el gestor Matías Rojas atiende a doña Juana Rojas. Al digitar su RUT, el sistema reconoce su ficha sin duplicarla. En un solo paso registra la gestión, sube la foto de evidencia y la envía al Tubo de Trabajo, manteniendo protegidos los datos sensibles de otros vecinos."* |
+| **`1:00 - 2:00`** | **Gestor Social** (`Matías Rojas Tapia`) | Ir a **Tubo de Trabajo** (`/agenda/resumen/`), ubicar la tarjeta recién derivada en las 5 columnas y avanzarla a `En Proceso` y luego a `Realizado`. Mostrar en **Gestiones -> Derivadas al Tubo** que el estado cambió automáticamente. | *"Así hacemos el seguimiento: el funcionario mueve su propia tarjeta en el Tubo Kanban a medida que avanza el caso en terreno, y el Libro de Gestiones se actualiza al instante con las mismas 5 etapas, sin llevar listas duplicadas."* |
+| **`2:00 - 2:50`** | **Delegado / Supervisor** (`Rodrigo Morales Araya`) | Cambiar a la ventana del Supervisor `Rodrigo Morales`, abrir **Gestiones -> Evidencias**, revisar la foto subida por Matías Rojas y marcar dictamen **Aprobada**. | *"Ahora interviene la jefatura territorial: don Rodrigo Morales revisa la evidencia fotográfica en su bandeja. Ninguna gestión suma puntaje por sí sola; recién al aprobarse aquí queda validada."* |
+| **`2:50 - 3:30`** | **Jefatura y Funcionario** (Consulta del resultado) | Abrir **Dashboard / Metas SGR (Semáforo)** en la ventana del Supervisor y volver un segundo a **Mis Metas** en la ventana de `Matías Rojas`. | *"¿Dónde se consulta el resultado? El supervisor ve de inmediato el impacto en el Semáforo de su delegación para tomar decisiones, y el propio funcionario ve actualizado su avance trimestral en Mis Metas."* |
 
-6. **¿Cómo garantizan realmente la privacidad de datos sensibles (Ley N° 19.628) más allá de ocultar columnas HTML?**  
-   *Respuesta:* La protección se aplica en el servidor: en las vistas web se condicionan los campos entregados según el grupo RBAC (`Administrador`, `Supervisor`, `Administrativo`), y en la capa API RESTful (`api/serializers.py`) existen serializadores diferenciados que omiten `rut`, `telefono`, `correo` y `direccion` en la salida JSON del operador y los preservan intactos en BD durante ediciones parciales `PUT`/`PATCH`.
-7. **¿Por qué eliminaron la vista lista de compromisos y sincronizaron 5 estados entre Gestiones y Kanban?**  
-   *Respuesta:* Durante las pruebas de regresión detectamos redundancia y desfase entre los 3 estados originales de `Actividad` y las 5 columnas de `Compromiso`. Mediante migraciones (`actividades.0011` y `agenda.0005`) unificamos 5 estados 1-a-1, implementamos actualización bidireccional y redirigimos `/agenda/` hacia `/agenda/resumen/`, manteniendo la vista de tabla exclusivamente en `/actividades/?filtro=tubo`.
-8. **¿Cómo previenen vulnerabilidades tipo BOLA/IDOR o acceso no autorizado?**  
-   *Respuesta:* Todas las rutas web exigen sesión (`@login_required`) y validan membresía RBAC + filtro `delegacion_context()`. En la API REST (`/api/v1/`), cada petición requiere token `JWT Bearer`, el handler `obtener_delegaciones_autorizadas_api()` bloquea consultas o mutaciones a delegaciones ajenas con `403 Forbidden`, y `custom_exception_handler()` impide filtrar trazas SQL devolviendo códigos JSON controlados (`400`, `401`, `403`, `404`, `409`).
-9. **¿Qué decisiones tomaron para evitar pérdida de integridad en MySQL (`21` tablas en 3NF)?**  
-   *Respuesta:* Normalizamos a 3NF separando catálogos maestros (`organizacion`), padrón ciudadano (`Vecino`) y tablas transaccionales (`actividades`, `agenda`, `resultados`). Las llaves foráneas maestras usan `on_delete=RESTRICT/PROTECT` (evitando borrados en cascada accidentales), los campos de estado usan enumeraciones consistentes y las consultas de listados emplean `select_related()`/`prefetch_related()` para evitar consultas N+1.
-10. **¿Cómo probaron la versión final y qué dejaron sin ejecutar deliberadamente?**  
-    *Respuesta:* Ejecutamos `manage.py check` (`0` errores), `spectacular --validate` (`exit code 0`), `test_api.py` (`6/6 OK`), `test_suite.py` (`21/21` tablas limpias al finalizar) y `test_selenium.py` (`6/6` flujos en Chrome real en `48.83s`, `0` residuos). Por transparencia metodológica, documentamos que el test de carga `ab` en vivo sobre la micro-instancia actual (`951 MiB` sin SWAP) no se re-ejecutó sobre AWS para resguardar su estabilidad antes de la defensa.
-11. **¿Qué incluye exactamente la Propuesta del Plan de Mantención (`4.1.4.4`)?**  
-    *Respuesta:* Se rige por **ISO/IEC 14764** cubriendo mantenimiento preventivo (diario, semanal, mensual), correctivo (SLA `P1`..`P4`), perfectivo (trimestral) y adaptativo (anual), definiendo 3 roles responsables, herramientas concretas (`cron`, `mysqldump`, `systemd`, `Nginx`, `GitHub`, suites automatizadas) y escalabilidad en 3 etapas hasta RDS y S3.
-12. **¿Cuál fue la contribución verificable de cada integrante en el repositorio?**  
-    *Respuesta:* **Emanuel Román Serón** lideró arquitectura Django, seguridad RBAC/JWT, recuperación SMTP, fixes finales, AWS EC2 y documentación (`6cfafb9`, `620d3db`, `833273e`, `f44901b`, `14efec4`); **Benjamín Antipa** lideró diseño UI municipal, plantillas responsivas y wireframes (`c6f3e62`, `f11e79f`, `c4f4ae4`); y **Álvaro Obregón** lideró el MER de MySQL (`20+` tablas), scripts de datos y baterías de prueba QA (`210fb22`, `c8b0c4e`, `48291b0`).
+[[PAGEBREAK]]
+
+# 3. CIERRE Y DEFENSA ANTE PREGUNTAS (TODOS LOS INTEGRANTES)
+
+## 3.1 Guion Breve de Cierre (45 Segundos — Participan los 3)
+- **Benjamín Antipa (Qué tarea facilita):** *"En síntesis, el SGR facilita el trabajo diario de ventanilla y terreno porque elimina la doble digitación en planillas sueltas, autocompleta la ficha vecinal y une en un solo flujo la gestión, la evidencia y el tablero Kanban."*
+- **Álvaro Obregón (Calidad y continuidad):** *"Todo esto opera sobre una base de datos verificada sin errores abiertos y respaldada por un Plan de Mantención Proactivo con copias diarias y tiempos de respuesta definidos."*
+- **Emanuel Román Serón (Qué decisión ayuda a tomar):** *"Y para la Municipalidad, el sistema permite decidir con datos reales dónde reforzar equipos ante atrasos territoriales y evaluar metas trimestrales únicamente sobre trabajo comprobado. Muchas gracias, quedamos atentos a sus preguntas."*
+
+## 3.2 Respuestas Claras para Preguntas de la Comisión y Clientes Municipales
+
+1. **¿Qué está 100% operativo hoy en AWS y qué limitaciones siguen pendientes?**  
+   *Respuesta:* Están 100% operativos el acceso por roles y delegación, recuperación de clave con PIN al correo, los 9 catálogos con exportación Excel, el registro unificado con autocompletado RUT y foto simultánea, el Tubo Kanban sincronizado en 5 estados, la Bandeja de Evidencias, el Semáforo, **Mis Metas**, la protección de datos sensibles (Ley N° 19.628) y la API REST documentada. Quedan pendientes dos tareas de infraestructura para paso a dominio municipal definitivo (**certificado HTTPS con dominio propio** y **2 GB de memoria SWAP**) y dos mejoras evolutivas (**adjuntos PDF multipágina**, ya que hoy valida fotografías, y **notificaciones automáticas por correo al mover tarjetas Kanban**).
+2. **¿Cuál fue el hallazgo más importante que detectaron y corrigieron gracias a las pruebas?**  
+   *Respuesta:* Detectamos tres mejoras clave que hoy están 100% resueltas: unificamos los **5 estados exactos 1-a-1** entre el Libro de Gestiones y el Tablero Kanban eliminando una lista redundante (`DEF-03`/`DEF-04`), unificamos en una sola transacción el guardado de gestión con evidencia fotográfica (`DEF-01`), y blindamos el ocultamiento de datos personales vecinales tanto en pantallas web como en la API REST (`DEF-05`).
+3. **¿Cómo aseguran que un funcionario no vea ni modifique información que no le corresponde?**  
+   *Respuesta:* Mediante control de acceso en servidor: cada cuenta está atada a su delegación territorial y a uno de los 3 niveles (`Administrador`, `Supervisor`, `Administrativo`). Un operador solo puede mover sus propias tarjetas Kanban, no puede aprobar sus propias evidencias ni entrar a mantenedores de usuarios, y recibe los datos sensibles de los vecinos ocultos conforme a la **Ley N° 19.628**.
+4. **¿Cómo garantizan que el sistema siga funcionando bien después de la entrega (Plan de Mantención)?**  
+   *Respuesta:* Definimos un Plan de Mantención bajo norma **ISO/IEC 14764** con 3 roles responsables, respaldos diarios automáticos de MySQL a las `02:00 AM`, simulacro mensual de restauración, acuerdos SLA de respuesta (`15 min` y solución `<= 2 h` ante incidentes críticos `P1`), pruebas automatizadas obligatorias antes de cada actualización y una hoja de ruta en 3 etapas hasta Amazon RDS y S3.
+5. **¿Cómo se distribuyó el trabajo técnico entre los tres integrantes?**  
+   *Respuesta:* **Emanuel Román Serón** lideró la arquitectura backend Django, seguridad RBAC/JWT, sincronización de estados, despliegue en AWS EC2 y consolidación documental; **Benjamín Antipa** lideró el diseño de interfaz con identidad municipal, adaptación móvil responsiva y flujos visuales; y **Álvaro Obregón** lideró el modelo relacional MySQL de 21 tablas, los conjuntos de datos municipales representativos y la ejecución/bitácora de pruebas de calidad.

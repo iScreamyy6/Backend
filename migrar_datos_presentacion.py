@@ -16,9 +16,9 @@ django.setup()
 from django.db import connection
 from django.contrib.auth.models import User
 from organizacion.models import Funcionario, Delegacion
-from actividades.models import Vecino, Actividad
+from actividades.models import Vecino, Actividad, AtencionCiudadana, GestionSocial
 from agenda.models import Compromiso
-from resultados.models import IndicadorDelegacion
+from resultados.models import IndicadorDelegacion, MetaFuncionario, ItemMeta
 
 
 def run_step(args):
@@ -58,6 +58,11 @@ if __name__ == '__main__':
         ('Compromiso.responsable', Compromiso.objects.values_list('responsable', flat=True)),
         ('Compromiso.solicitante', Compromiso.objects.values_list('solicitante', flat=True)),
         ('IndicadorDelegacion.responsable', IndicadorDelegacion.objects.values_list('responsable', flat=True)),
+        ('MetaFuncionario.funcionario', MetaFuncionario.objects.values_list('id_funcionario__nombre', flat=True)),
+        ('MetaFuncionario.item', MetaFuncionario.objects.values_list('item', flat=True)),
+        ('ItemMeta.nombre', ItemMeta.objects.values_list('nombre', flat=True)),
+        ('AtencionCiudadana.solicitante', AtencionCiudadana.objects.values_list('solicitante', flat=True)),
+        ('GestionSocial.usuario', GestionSocial.objects.values_list('usuario', flat=True)),
     ]
     for origen, valores in revisiones:
         for v in valores:

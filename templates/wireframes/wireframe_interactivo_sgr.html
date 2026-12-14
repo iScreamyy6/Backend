@@ -414,12 +414,12 @@
         <div style="padding: 24px;">
           <div style="margin-bottom: 12px; display: flex; gap: 6px; justify-content: center;">
             <button onclick="autollenarLogin('admin', 'admin')" class="btn-sgr btn-sgr-outline btn-sgr-sm">Auto: Admin</button>
-            <button onclick="autollenarLogin('acuaman', 'admin')" class="btn-sgr btn-sgr-outline btn-sgr-sm">Auto: Supervisor</button>
-            <button onclick="autollenarLogin('flash', 'admin')" class="btn-sgr btn-sgr-outline btn-sgr-sm">Auto: Operador</button>
+            <button onclick="autollenarLogin('rmorales', 'admin')" class="btn-sgr btn-sgr-outline btn-sgr-sm">Auto: Supervisor</button>
+            <button onclick="autollenarLogin('mrojas', 'admin')" class="btn-sgr btn-sgr-outline btn-sgr-sm">Auto: Operador</button>
           </div>
           <div class="form-group">
             <label class="form-label">Usuario o Correo Institucional</label>
-            <input type="text" id="login-user" class="form-input" placeholder="ej: admin o acuaman@correo.cl" value="admin">
+            <input type="text" id="login-user" class="form-input" placeholder="ej: admin o rmorales@laserena.cl" value="admin">
           </div>
           <div class="form-group">
             <label class="form-label">Contraseña</label>
@@ -493,7 +493,7 @@
         <span class="sgr-delegacion-chip" id="chip-del-actual">Contexto: [TODAS] Todas las Delegaciones</span>
       </div>
       <div class="sgr-user-chip">
-        <span id="user-display-name">Emanuel Román (admin)</span>
+        <span id="user-display-name">Ricardo Valdivia (admin)</span>
         <span class="sgr-rol-tag" id="user-display-rol">ADMINISTRADOR</span>
       </div>
     </div>
@@ -521,8 +521,8 @@
       <div style="display: flex; align-items: center; gap: 8px;">
         <span style="font-size: 0.80rem; font-weight: 700; color: #334155;">Simular Perfil de Usuario:</span>
         <button onclick="cambiarPerfilSimulado('admin')" class="btn-sgr btn-sgr-sm btn-sgr-primary" id="btn-perfil-admin">Administrador</button>
-        <button onclick="cambiarPerfilSimulado('supervisor')" class="btn-sgr btn-sgr-sm btn-sgr-outline" id="btn-perfil-sup">Supervisor (Acuaman)</button>
-        <button onclick="cambiarPerfilSimulado('operador')" class="btn-sgr btn-sgr-sm btn-sgr-outline" id="btn-perfil-ope">Operador (Flash)</button>
+        <button onclick="cambiarPerfilSimulado('supervisor')" class="btn-sgr btn-sgr-sm btn-sgr-outline" id="btn-perfil-sup">Supervisor (R. Morales)</button>
+        <button onclick="cambiarPerfilSimulado('operador')" class="btn-sgr btn-sgr-sm btn-sgr-outline" id="btn-perfil-ope">Operador (M. Rojas)</button>
       </div>
       <div style="display: flex; align-items: center; gap: 8px;">
         <span style="font-size: 0.80rem; font-weight: 700; color: #334155;">Filtrar Delegación:</span>
@@ -1170,38 +1170,38 @@
     // Base de datos simulada para dinamismo
     // -------------------------------------------------------------
     const gestionesDemo = [
-      { cod: 'GES-00132', vecino: 'Marta Henríquez', del: 'D02', delNom: 'La Antena', tipo: 'Infraestructura', estado: 'Ingresado', resp: 'acuaman' },
-      { cod: 'GES-00133', vecino: 'Carmen Valenzuela', del: 'D01', delNom: 'Las Compañías', tipo: 'Operativo', estado: 'Pendiente', resp: 'acuaman' },
-      { cod: 'SOC-00134', vecino: 'Guillermo Cortés', del: 'D03', delNom: 'Centro Histórico', tipo: 'Social (FIBE)', estado: 'En Proceso', resp: 'flash' },
+      { cod: 'GES-00132', vecino: 'Marta Henríquez', del: 'D02', delNom: 'La Antena', tipo: 'Infraestructura', estado: 'Ingresado', resp: 'rmorales' },
+      { cod: 'GES-00133', vecino: 'Carmen Valenzuela', del: 'D01', delNom: 'Las Compañías', tipo: 'Operativo', estado: 'Pendiente', resp: 'rmorales' },
+      { cod: 'SOC-00134', vecino: 'Guillermo Cortés', del: 'D03', delNom: 'Centro Histórico', tipo: 'Social (FIBE)', estado: 'En Proceso', resp: 'mrojas' },
       { cod: 'GES-00120', vecino: 'JJVV Centro', del: 'D03', delNom: 'Centro Histórico', tipo: 'Vialidad', estado: 'En Proceso', resp: 'admin' },
-      { cod: 'GES-00115', vecino: 'Carlos Muñoz', del: 'D01', delNom: 'Las Compañías', tipo: 'Aseo y Ornato', estado: 'Realizado', resp: 'flash' }
+      { cod: 'GES-00115', vecino: 'Carlos Muñoz', del: 'D01', delNom: 'Las Compañías', tipo: 'Aseo y Ornato', estado: 'Realizado', resp: 'mrojas' }
     ];
 
     let metasDemo = [
-      { id: 1, area: 'Delegación Las Compañías [D01]', resp: 'Arthur Curry (Acuaman)', ponderacion: 25, avance: 92, estado: 'optimo' },
-      { id: 2, area: 'Delegación La Antena [D02]', resp: 'Barry Allen (Flash)', ponderacion: 20, avance: 88, estado: 'optimo' },
-      { id: 3, area: 'Delegación Centro Histórico [D03]', resp: 'Emanuel Román (Admin)', ponderacion: 20, avance: 95, estado: 'optimo' },
-      { id: 4, area: 'Delegación Rural [D04]', resp: 'Carol Danvers (Cap. Marvel)', ponderacion: 15, avance: 82, estado: 'optimo' },
-      { id: 5, area: 'Dirección de Operaciones Comunitarias', resp: 'Peter Parker (Spider-Man)', ponderacion: 10, avance: 74, estado: 'alerta' },
-      { id: 6, area: 'Gestión Social y Emergencias FIBE', resp: 'Steve Rogers (Cap. América)', ponderacion: 10, avance: 52, estado: 'critico' }
+      { id: 1, area: 'Delegación Las Compañías [D01]', resp: 'Rodrigo Morales Araya', ponderacion: 25, avance: 92, estado: 'optimo' },
+      { id: 2, area: 'Delegación La Antena [D02]', resp: 'Andrés Fuentes Bravo', ponderacion: 20, avance: 88, estado: 'optimo' },
+      { id: 3, area: 'Delegación Centro Histórico [D03]', resp: 'Carolina Araya Cortés', ponderacion: 20, avance: 95, estado: 'optimo' },
+      { id: 4, area: 'Delegación Rural [D04]', resp: 'Mauricio Olivares Zepeda', ponderacion: 15, avance: 82, estado: 'optimo' },
+      { id: 5, area: 'Dirección de Operaciones Comunitarias', resp: 'Sebastián Sepúlveda Toro', ponderacion: 10, avance: 74, estado: 'alerta' },
+      { id: 6, area: 'Gestión Social y Emergencias FIBE', resp: 'Matías Rojas Tapia', ponderacion: 10, avance: 52, estado: 'critico' }
     ];
 
     let catDelegaciones = [
-      { cod: 'D01', nombre: 'Delegación Municipal Las Compañías', dir: 'Esmeralda #2451', comuna: 'La Serena', ambito: 'Sector Norte', resp: 'Arthur Curry (Acuaman)', estado: 'Activa' },
-      { cod: 'D02', nombre: 'Delegación Municipal La Antena', dir: '11 de Septiembre #520', comuna: 'La Serena', ambito: 'Sector Oriente', resp: 'Barry Allen (Flash)', estado: 'Activa' },
-      { cod: 'D03', nombre: 'Delegación Centro y Casco Histórico', dir: 'Los Carrera #301', comuna: 'La Serena', ambito: 'Zona Cívica', resp: 'Emanuel Román', estado: 'Activa' },
-      { cod: 'D04', nombre: 'Delegación Municipal Rural', dir: 'Ruta 41 Km 12', comuna: 'La Serena', ambito: 'Cuenca del Elqui', resp: 'Carol Danvers', estado: 'Activa' }
+      { cod: 'D01', nombre: 'Delegación Municipal Las Compañías', dir: 'Esmeralda #2451', comuna: 'La Serena', ambito: 'Sector Norte', resp: 'Rodrigo Morales Araya', estado: 'Activa' },
+      { cod: 'D02', nombre: 'Delegación Municipal La Antena', dir: '11 de Septiembre #520', comuna: 'La Serena', ambito: 'Sector Oriente', resp: 'Andrés Fuentes Bravo', estado: 'Activa' },
+      { cod: 'D03', nombre: 'Delegación Centro y Casco Histórico', dir: 'Los Carrera #301', comuna: 'La Serena', ambito: 'Zona Cívica', resp: 'Carolina Araya Cortés', estado: 'Activa' },
+      { cod: 'D04', nombre: 'Delegación Municipal Rural', dir: 'Ruta 41 Km 12', comuna: 'La Serena', ambito: 'Cuenca del Elqui', resp: 'Mauricio Olivares Zepeda', estado: 'Activa' }
     ];
 
     let catUsuarios = [
-      { user: 'admin', nombre: 'Emanuel Román', email: 'admin@correo.cl', del: '[D03] Centro', grupo: 'Administrador', estado: 'Activo' },
-      { user: 'coordinador', nombre: 'Coordinador General', email: 'coordinador@correo.cl', del: '[D01] Las Compañías', grupo: 'Supervisor', estado: 'Activo' },
-      { user: 'acuaman', nombre: 'Arthur Curry', email: 'acuaman@correo.cl', del: '[D01] Las Compañías', grupo: 'Supervisor', estado: 'Activo' },
-      { user: 'flash', nombre: 'Barry Allen', email: 'flash@correo.cl', del: '[D02] La Antena', grupo: 'Operador', estado: 'Activo' },
-      { user: 'spiderman', nombre: 'Peter Parker', email: 'spiderman@correo.cl', del: '[D01] Las Compañías', grupo: 'Operador', estado: 'Activo' },
-      { user: 'capitanamerica', nombre: 'Steve Rogers', email: 'capitanamerica@correo.cl', del: '[D02] La Antena', grupo: 'Operador', estado: 'Activo' },
-      { user: 'panteranegra', nombre: "T'Challa", email: 'panteranegra@correo.cl', del: '[D03] Centro', grupo: 'Operador', estado: 'Activo' },
-      { user: 'hulk', nombre: 'Bruce Banner', email: 'hulk@correo.cl', del: '[D03] Centro', grupo: 'Operador', estado: 'Activo' }
+      { user: 'admin', nombre: 'Ricardo Valdivia', email: 'admin@laserena.cl', del: '[D03] Centro', grupo: 'Administrador', estado: 'Activo' },
+      { user: 'coordinador', nombre: 'Claudio Alvarado', email: 'coordinador@laserena.cl', del: '[D01] Las Compañías', grupo: 'Supervisor', estado: 'Activo' },
+      { user: 'rmorales', nombre: 'Rodrigo Morales Araya', email: 'rmorales@laserena.cl', del: '[D01] Las Compañías', grupo: 'Supervisor', estado: 'Activo' },
+      { user: 'mrojas', nombre: 'Matías Rojas Tapia', email: 'mrojas@laserena.cl', del: '[D01] Las Compañías', grupo: 'Operador', estado: 'Activo' },
+      { user: 'ssepulveda', nombre: 'Sebastián Sepúlveda Toro', email: 'ssepulveda@laserena.cl', del: '[D01] Las Compañías', grupo: 'Operador', estado: 'Activo' },
+      { user: 'dmunoz', nombre: 'Daniela Muñoz Cortés', email: 'dmunoz@laserena.cl', del: '[D02] La Antena', grupo: 'Operador', estado: 'Activo' },
+      { user: 'palfaro', nombre: 'Patricio Alfaro Vega', email: 'palfaro@laserena.cl', del: '[D03] Centro', grupo: 'Operador', estado: 'Activo' },
+      { user: 'jcastillo', nombre: 'Javier Castillo Muñoz', email: 'jcastillo@laserena.cl', del: '[D03] Centro', grupo: 'Operador', estado: 'Activo' }
     ];
 
     let catRoles = [
@@ -1241,7 +1241,7 @@
     // Interacción Mockup 1: Login
     // -------------------------------------------------------------
     function autollenarLogin(usuario, pass) {
-      document.getElementById('login-user').value = (usuario === 'admin') ? 'admin' : (usuario + '@correo.cl');
+      document.getElementById('login-user').value = (usuario === 'admin') ? 'admin' : (usuario + '@laserena.cl');
       document.getElementById('login-pass').value = pass;
     }
 
@@ -1253,16 +1253,16 @@
       }
 
       let rol = 'ADMINISTRADOR';
-      let nombre = 'Emanuel Román (admin)';
+      let nombre = 'Ricardo Valdivia (admin)';
       let perfilId = 'admin';
 
-      if (user.includes('acuaman')) {
+      if (user.includes('rmorales')) {
         rol = 'SUPERVISOR';
-        nombre = 'Arthur Curry (acuaman)';
+        nombre = 'Rodrigo Morales Araya (rmorales)';
         perfilId = 'supervisor';
-      } else if (user.includes('flash')) {
+      } else if (user.includes('mrojas')) {
         rol = 'OPERADOR';
-        nombre = 'Barry Allen (flash)';
+        nombre = 'Matías Rojas Tapia (mrojas)';
         perfilId = 'operador';
       }
 
@@ -1347,7 +1347,7 @@
       btnOpe.className = 'btn-sgr btn-sgr-sm ' + (perfil === 'operador' ? 'btn-sgr-primary' : 'btn-sgr-outline');
 
       if (perfil === 'admin') {
-        userDisplay.innerText = 'Emanuel Román (admin)';
+        userDisplay.innerText = 'Ricardo Valdivia (admin)';
         rolDisplay.innerText = 'ADMINISTRADOR';
         rolDisplay.style.background = '#ffda6a';
         bannerPersonal.style.display = 'none';
@@ -1356,7 +1356,7 @@
         document.getElementById('kpi-tubo').innerText = '13';
         renderTablaDash(gestionesDemo);
       } else if (perfil === 'supervisor') {
-        userDisplay.innerText = 'Arthur Curry (acuaman)';
+        userDisplay.innerText = 'Rodrigo Morales Araya (rmorales)';
         rolDisplay.innerText = 'SUPERVISOR';
         rolDisplay.style.background = '#bae6fd';
         bannerPersonal.style.display = 'none';
@@ -1365,14 +1365,14 @@
         document.getElementById('kpi-tubo').innerText = '8';
         renderTablaDash(gestionesDemo.filter(g => g.del === 'D01' || g.del === 'D02'));
       } else {
-        userDisplay.innerText = 'Barry Allen (flash)';
+        userDisplay.innerText = 'Matías Rojas Tapia (mrojas)';
         rolDisplay.innerText = 'OPERADOR';
         rolDisplay.style.background = '#dcfce7';
         bannerPersonal.style.display = 'block';
         navMantenedores.style.display = 'none'; // Restricción RBAC
         document.getElementById('kpi-gestiones').innerText = '3';
         document.getElementById('kpi-tubo').innerText = '2';
-        renderTablaDash(gestionesDemo.filter(g => g.resp === 'flash'));
+        renderTablaDash(gestionesDemo.filter(g => g.resp === 'mrojas'));
       }
     }
 
@@ -1498,7 +1498,7 @@
         folioGes: 'GES-00120',
         tipoAdjunto: 'Posterior (Término de Obra)',
         titulo: 'Bacheo asfáltico finalizado en Calle Brasil',
-        funcionario: 'Barry Allen (flash)',
+        funcionario: 'Matías Rojas Tapia (mrojas)',
         delegacion: '[D03] Centro',
         fecha: '02/11/2026 16:30',
         estado: 'Aprobada',
@@ -1512,7 +1512,7 @@
         folioGes: 'GES-00132',
         tipoAdjunto: 'Inicial (Foto al Ingreso)',
         titulo: 'Reductor de velocidad deteriorado',
-        funcionario: 'Peter Parker (spiderman)',
+        funcionario: 'Sebastián Sepúlveda Toro (ssepulveda)',
         delegacion: '[D02] La Antena',
         fecha: '04/11/2026 10:15',
         estado: 'Pendiente',
@@ -1526,7 +1526,7 @@
         folioGes: 'SOC-00126',
         tipoAdjunto: 'Posterior (Entrega de Beneficio)',
         titulo: 'Acta de firma subsidio de agua potable',
-        funcionario: 'Barry Allen (flash)',
+        funcionario: 'Matías Rojas Tapia (mrojas)',
         delegacion: '[D01] Las Compañías',
         fecha: '04/11/2026 11:45',
         estado: 'Aprobada',
@@ -1540,7 +1540,7 @@
         folioGes: 'GES-00133',
         tipoAdjunto: 'Inicial (Denuncia Vecinal)',
         titulo: 'Escombros acumulados en multicancha',
-        funcionario: 'Arthur Curry (acuaman)',
+        funcionario: 'Rodrigo Morales Araya (rmorales)',
         delegacion: '[D01] Las Compañías',
         fecha: '05/11/2026 09:00',
         estado: 'Pendiente',
@@ -2063,12 +2063,12 @@
 
     function resetearMetasDemo() {
       metasDemo = [
-        { id: 1, area: 'Delegación Las Compañías [D01]', resp: 'Arthur Curry (Acuaman)', ponderacion: 25, avance: 92, estado: 'optimo' },
-        { id: 2, area: 'Delegación La Antena [D02]', resp: 'Barry Allen (Flash)', ponderacion: 20, avance: 88, estado: 'optimo' },
-        { id: 3, area: 'Delegación Centro Histórico [D03]', resp: 'Emanuel Román (Admin)', ponderacion: 20, avance: 95, estado: 'optimo' },
-        { id: 4, area: 'Delegación Rural [D04]', resp: 'Carol Danvers (Cap. Marvel)', ponderacion: 15, avance: 82, estado: 'optimo' },
-        { id: 5, area: 'Dirección de Operaciones Comunitarias', resp: 'Peter Parker (Spider-Man)', ponderacion: 10, avance: 74, estado: 'alerta' },
-        { id: 6, area: 'Gestión Social y Emergencias FIBE', resp: 'Steve Rogers (Cap. América)', ponderacion: 10, avance: 52, estado: 'critico' }
+        { id: 1, area: 'Delegación Las Compañías [D01]', resp: 'Rodrigo Morales Araya', ponderacion: 25, avance: 92, estado: 'optimo' },
+        { id: 2, area: 'Delegación La Antena [D02]', resp: 'Andrés Fuentes Bravo', ponderacion: 20, avance: 88, estado: 'optimo' },
+        { id: 3, area: 'Delegación Centro Histórico [D03]', resp: 'Carolina Araya Cortés', ponderacion: 20, avance: 95, estado: 'optimo' },
+        { id: 4, area: 'Delegación Rural [D04]', resp: 'Mauricio Olivares Zepeda', ponderacion: 15, avance: 82, estado: 'optimo' },
+        { id: 5, area: 'Dirección de Operaciones Comunitarias', resp: 'Sebastián Sepúlveda Toro', ponderacion: 10, avance: 74, estado: 'alerta' },
+        { id: 6, area: 'Gestión Social y Emergencias FIBE', resp: 'Matías Rojas Tapia', ponderacion: 10, avance: 52, estado: 'critico' }
       ];
       renderTablaMetas(metasDemo);
       Swal.fire('Valores Restaurados', 'Los indicadores han vuelto a su línea base comunal.', 'success');
