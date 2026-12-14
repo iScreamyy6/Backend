@@ -166,7 +166,7 @@ for info in cuentas_oficiales:
                     Actividad.objects.filter(usuario_creador=dup).update(usuario_creador=u)
                     Compromiso.objects.filter(usuario_creador=dup).update(usuario_creador=u)
                     MetaFuncionario.objects.filter(usuario_registro=dup).update(usuario_registro=u)
-                    Evidencia.objects.filter(usuario_validador=dup).update(usuario_validador=u)
+                    Evidencia.objects.filter(usuario_revisor=dup).update(usuario_revisor=u)
                     Funcionario.objects.filter(user=dup).update(user=u)
                     dup.delete()
 
@@ -239,7 +239,7 @@ for u_extra in list(User.objects.all()):
         Actividad.objects.filter(usuario_creador=u_extra).update(usuario_creador=fallback_user)
         Compromiso.objects.filter(usuario_creador=u_extra).update(usuario_creador=fallback_user)
         MetaFuncionario.objects.filter(usuario_registro=u_extra).update(usuario_registro=fallback_user)
-        Evidencia.objects.filter(usuario_validador=u_extra).update(usuario_validador=fallback_user)
+        Evidencia.objects.filter(usuario_revisor=u_extra).update(usuario_revisor=fallback_user)
         Funcionario.objects.filter(user=u_extra).update(user=None)
         u_extra.delete()
 
