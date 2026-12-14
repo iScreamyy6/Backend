@@ -97,7 +97,7 @@
     {% if evidencia.fecha_revision or evidencia.usuario_revisor %}
     <div style="margin-top: 20px; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px;">
       <span class="etiqueta" style="color: #475569;">ÚLTIMA REVISIÓN REGISTRADA</span>
-      <p style="margin: 6px 0 2px; font-size: 0.85rem;"><strong>Revisado por:</strong> {{ evidencia.usuario_revisor.get_full_name|default:evidencia.usuario_revisor.username|default:"Supervisor SGR" }}</p>
+      <p style="margin: 6px 0 2px; font-size: 0.85rem;"><strong>Revisado por:</strong> {% if evidencia.usuario_revisor %}{{ evidencia.usuario_revisor.get_full_name|default:evidencia.usuario_revisor.username }}{% else %}Supervisor SGR{% endif %}</p>
       <p style="margin: 0; font-size: 0.82rem; color: var(--muted);"><strong>Fecha:</strong> {{ evidencia.fecha_revision|date:"d/m/Y H:i"|default:evidencia.fecha_revision }}</p>
       {% if evidencia.observacion %}
       <div style="margin-top: 8px; font-size: 0.85rem; background: white; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 4px; white-space: pre-wrap;"><strong>Historial / Observaciones:</strong><br>{{ evidencia.observacion }}</div>

@@ -5,6 +5,7 @@ from django.db import transaction, IntegrityError
 from django.db.models import Q
 from django.utils import timezone
 from django.http import JsonResponse
+import datetime
 import os
 
 from .models import Actividad, Evidencia, TipoAtencion, SubAtencion, AtencionCiudadana, GestionSocial, Vecino
@@ -705,9 +706,16 @@ def editar_actividad(request, actividad_id):
             return redirect('actividades:lista_actividades')
 
     funcionarios = Funcionario.objects.filter(activo=True).order_by('nombre')
-    items_metas = ItemMeta.objects.filter(estado='Activo').order_by('nombre')
+    items_metas = list(ItemMeta.objects.filter(estado='Activo').order_by('nombre'))
+    nombres_items = {it.nombre for it in items_metas}
+    item_actual_fuera_catalogo = (
+        actividad.item_evaluacion
+        if (actividad.item_evaluacion and actividad.item_evaluacion not in nombres_items)
+        else None
+    )
     tipos = TipoAtencion.objects.filter(estado='Activo').order_by('nombre')
     subatenciones = SubAtencion.objects.filter(id_tipo=actividad.id_tipo, estado='Activo') if actividad.id_tipo else SubAtencion.objects.none()
+    es_operador_minimo = not es_supervisor
 
     if request.method == 'POST':
         solicitud = request.POST.get('solicitud', '').strip()
@@ -723,17 +731,27 @@ def editar_actividad(request, actividad_id):
             actividad.item_evaluacion = item_evaluacion
             actividad.estado = estado
 
-            fecha_post = request.POST.get('fecha')
+            fecha_post = (request.POST.get('fecha') or '').strip()
             if fecha_post:
-                actividad.fecha = fecha_post
+                try:
+                    actividad.fecha = datetime.date.fromisoformat(fecha_post)
+                except ValueError:
+                    actividad.fecha = fecha_post
 
-            # Solicitante y datos de contacto
-            actividad.solicitante = request.POST.get('solicitante', '').strip()
-            actividad.rut_solicitante = request.POST.get('rut_solicitante', '').strip()
-            actividad.telefono = request.POST.get('telefono', '').strip()
-            actividad.correo = request.POST.get('correo', '').strip()
-            actividad.direccion = request.POST.get('direccion', '').strip()
-            actividad.territorio = request.POST.get('territorio', '').strip()
+            # Solicitante y datos de contacto (preservando datos sensibles si el rol tiene mínimos privilegios)
+            if 'solicitante' in request.POST:
+                actividad.solicitante = request.POST.get('solicitante', '').strip()
+            if 'territorio' in request.POST:
+                actividad.territorio = request.POST.get('territorio', '').strip()
+            if not es_operador_minimo:
+                if 'rut_solicitante' in request.POST:
+                    actividad.rut_solicitante = request.POST.get('rut_solicitante', '').strip()
+                if 'telefono' in request.POST:
+                    actividad.telefono = request.POST.get('telefono', '').strip()
+                if 'correo' in request.POST:
+                    actividad.correo = request.POST.get('correo', '').strip()
+                if 'direccion' in request.POST:
+                    actividad.direccion = request.POST.get('direccion', '').strip()
 
             # Tipo y subatención
             tipo_id = request.POST.get('id_tipo')
@@ -753,7 +771,13 @@ def editar_actividad(request, actividad_id):
 
             # Derivación o actualización de Tubo de Trabajo
             ingreso_tubo_post = bool(request.POST.get('ingreso_tubo') in ('SI', 'si', 'on', 'true', '1'))
-            fecha_compromiso_post = request.POST.get('fecha_compromiso') or None
+            fecha_comp_raw = (request.POST.get('fecha_compromiso') or '').strip()
+            fecha_compromiso_post = None
+            if fecha_comp_raw:
+                try:
+                    fecha_compromiso_post = datetime.date.fromisoformat(fecha_comp_raw)
+                except ValueError:
+                    fecha_compromiso_post = None
             area_apoyo_post = request.POST.get('area_apoyo', '').strip()
             if 'ingreso_tubo_present' in request.POST:
                 actividad.ingreso_tubo = ingreso_tubo_post
@@ -761,7 +785,7 @@ def editar_actividad(request, actividad_id):
                 actividad.area_apoyo_tubo = area_apoyo_post
 
             # Sincronización con Tubo de Trabajo (Compromiso)
-            if actividad.id_compromiso:
+            if actividad.id_compromiso_id and actividad.id_compromiso:
                 comp = actividad.id_compromiso
                 comp.actividad = f"[{actividad.codigo}] {actividad.solicitud}"
                 comp.solicitante = actividad.solicitante or comp.solicitante
@@ -787,13 +811,32 @@ def editar_actividad(request, actividad_id):
             messages.success(request, f'¡Gestión [{actividad.codigo}] actualizada exitosamente!')
             return redirect('actividades:lista_actividades')
 
+    fecha_compromiso_val = ''
+    if actividad.fecha_limite_tubo:
+        fecha_compromiso_val = (
+            actividad.fecha_limite_tubo.strftime('%Y-%m-%d')
+            if hasattr(actividad.fecha_limite_tubo, 'strftime')
+            else str(actividad.fecha_limite_tubo)
+        )
+    elif actividad.id_compromiso_id and actividad.id_compromiso and actividad.id_compromiso.fecha_compromiso:
+        fc = actividad.id_compromiso.fecha_compromiso
+        fecha_compromiso_val = fc.strftime('%Y-%m-%d') if hasattr(fc, 'strftime') else str(fc)
+
+    area_apoyo_val = actividad.area_apoyo_tubo or (
+        actividad.id_compromiso.area_apoyo if (actividad.id_compromiso_id and actividad.id_compromiso) else ''
+    ) or ''
+
     return render(request, 'actividades/formulario_editar_actividad.html', {
         'actividad': actividad,
         'funcionarios': funcionarios,
         'items_metas': items_metas,
+        'item_actual_fuera_catalogo': item_actual_fuera_catalogo,
         'tipos': tipos,
         'subatenciones': subatenciones,
         'es_admin': es_admin,
+        'es_operador_minimo': es_operador_minimo,
+        'fecha_compromiso_val': fecha_compromiso_val,
+        'area_apoyo_val': area_apoyo_val,
     })
 
 
